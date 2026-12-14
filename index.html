@@ -56,17 +56,37 @@
     html.light .text-white { color: #09090b !important; }
     html.light .text-amber-400,
     html.light .text-amber-300,
-    html.light .text-amber-200 { color: #b45309 !important; }
+    html.light .text-amber-200,
+    html.light .text-amber-200\/90,
+    html.light .text-amber-200\/80,
+    html.light .text-amber-200\/70 { color: #b45309 !important; }
     html.light .text-emerald-400,
     html.light .text-emerald-300,
-    html.light .text-emerald-200 { color: #047857 !important; }
+    html.light .text-emerald-200,
+    html.light .text-emerald-200\/90,
+    html.light .text-emerald-200\/80 { color: #047857 !important; }
     html.light .text-sky-400,
     html.light .text-sky-300,
-    html.light .text-sky-200 { color: #0369a1 !important; }
+    html.light .text-sky-200,
+    html.light .text-sky-200\/80 { color: #0369a1 !important; }
     html.light .text-rose-400,
     html.light .text-rose-300,
-    html.light .text-rose-200 { color: #be123c !important; }
+    html.light .text-rose-200,
+    html.light .text-rose-200\/80 { color: #be123c !important; }
+    html.light .text-red-400,
+    html.light .text-red-300,
+    html.light .text-red-200 { color: #b91c1c !important; }
+    html.light .text-blue-400,
+    html.light .text-blue-300,
+    html.light .text-blue-200 { color: #1d4ed8 !important; }
+    html.light .text-yellow-300,
+    html.light .text-yellow-200 { color: #a16207 !important; }
     html.light .text-purple-300 { color: #6d28d9 !important; }
+    html.light .border-t-amber-400 { border-top-color: #d97706 !important; }
+    html.light .border-b-amber-400 { border-bottom-color: #d97706 !important; }
+    html.light .border-l-amber-400 { border-left-color: #d97706 !important; }
+    html.light .border-r-amber-400 { border-right-color: #d97706 !important; }
+    html.light .maze-start-dot { background-color: #0284c7 !important; border: 2px solid #09090b; }
     html.light .bg-emerald-950\/45,
     html.light .bg-emerald-950\/40,
     html.light .bg-emerald-950\/35,
@@ -91,6 +111,10 @@
     html.light .bg-blue-600,
     html.light .bg-purple-600,
     html.light .bg-rose-500 { color: #ffffff !important; }
+
+    /* Mobile overflow & grid-item shrink safety */
+    body { overflow-x: clip; }
+    main section { min-width: 0; }
 
     /* Keypad sprite sheet symbols (681x534 sheet, 64x64 inset cell slices) */
     .keypad-sprite {
@@ -161,6 +185,8 @@
             <span id="summary-bat-tag" class="text-amber-400 font-bold">0 BAT</span>
             <span class="text-zinc-600">•</span>
             <span id="summary-ind-tag" class="text-emerald-400">NO LIT IND</span>
+            <span class="text-zinc-600">•</span>
+            <span id="summary-port-tag" class="text-zinc-400">NO PAR</span>
           </div>
         </div>
 
@@ -373,7 +399,7 @@
           </button>
           <button type="button" data-jump="#module-simple-wires" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Simple Wires</button>
           <button type="button" data-jump="#module-the-button" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">The Button</button>
-          <button type="button" data-jump="#module-keypads" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Keypads</button>
+          <button type="button" data-jump="#module-keypads" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Keypad</button>
           <button type="button" data-jump="#module-simon-says" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Simon Says</button>
           <button type="button" data-jump="#module-whos-on-first" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Who's On First</button>
           <button type="button" data-jump="#module-memory" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Memory</button>
@@ -417,7 +443,7 @@
             data-jump="#module-keypads"
             class="jump-btn shrink-0 px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold transition cursor-pointer"
           >
-            Keypads
+            Keypad
           </button>
 
           <button
@@ -582,7 +608,7 @@
             <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">
               Add Next Wire (Top → Bottom)
             </div>
-            <div class="grid grid-cols-5 gap-2">
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
               <button
                 type="button"
                 data-add-wire="red"
@@ -624,7 +650,7 @@
                 data-add-wire="black"
                 class="wire-add-btn group flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-zinc-800/90 hover:bg-zinc-700/90 active:scale-95 border border-zinc-600 transition cursor-pointer"
               >
-                <span class="w-6 h-2.5 rounded-full bg-zinc-950 border border-zinc-500 shadow-sm mb-1.5"></span>
+                <span class="w-6 h-2.5 rounded-full bg-black border border-zinc-500 shadow-sm mb-1.5"></span>
                 <span class="font-mono text-xs font-extrabold text-zinc-300">BLACK</span>
               </button>
             </div>
@@ -729,7 +755,7 @@
             <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">
               1. Button Color
             </div>
-            <div id="button-color-grid" class="grid grid-cols-5 gap-2">
+            <div id="button-color-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
               <!-- Populated by JS -->
             </div>
           </div>
@@ -739,7 +765,7 @@
             <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-2">
               2. Button Text Label
             </div>
-            <div id="button-label-grid" class="grid grid-cols-5 gap-2">
+            <div id="button-label-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
               <!-- Populated by JS -->
             </div>
           </div>
@@ -758,7 +784,7 @@
               <span class="text-[11px] font-mono text-amber-200/70">Release on Timer Digit</span>
             </div>
 
-            <div id="strip-color-grid" class="grid grid-cols-4 gap-2">
+            <div id="strip-color-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <!-- Populated by JS -->
             </div>
 
@@ -782,7 +808,7 @@
               href="https://www.bombmanual.com/print/KeepTalkingAndNobodyExplodes-BombDefusalManual-v1.pdf#page=7"
               target="_blank"
               rel="noopener noreferrer"
-              title="Open Official Manual — Keypads (Page 7)"
+              title="Open Official Manual — Keypad (Page 7)"
               class="module-icon-link w-9 h-9 rounded-xl bg-zinc-800 hover:bg-amber-500/20 border border-zinc-700 hover:border-amber-400/60 flex items-center justify-center text-amber-400 transition active:scale-95 shrink-0"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -793,7 +819,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Keypads</h3>
+              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Keypad</h3>
               <p class="text-xs text-zinc-400">Select the <strong class="text-zinc-200">4 symbols</strong> shown on the keypad — incompatible symbols dim out automatically</p>
             </div>
           </div>
@@ -985,18 +1011,18 @@
               <!-- Populated dynamically by JS -->
             </div>
 
-            <!-- Live Color Translation Matrix for Current Vowel + Strikes -->
+            <!-- Live Signal-Routing Patchbay for Current Vowel + Strikes -->
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2.5">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                  Active Mapping Rule
+                  Active Signal-Routing Patchbay
                 </span>
-                <span id="simon-rule-subtitle" class="text-[11px] font-mono text-amber-400">
+                <span id="simon-rule-subtitle" class="text-[11px] font-mono text-amber-400 font-bold">
                   —
                 </span>
               </div>
 
-              <div id="simon-mapping-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div id="simon-mapping-cards" class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 flex flex-col items-center">
                 <!-- Populated dynamically by JS -->
               </div>
             </div>
@@ -1034,9 +1060,9 @@
           <button
             id="btn-wof-clear"
             type="button"
-            class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition cursor-pointer"
+            class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:scale-95 text-zinc-950 text-xs font-extrabold uppercase tracking-wide transition cursor-pointer shadow"
           >
-            Clear Round
+            Next Stage →
           </button>
         </div>
 
@@ -1044,9 +1070,9 @@
           
           <!-- STEP 1: DISPLAY WORD -> POSITION INITIALS (TL, TR, ML, MR, BL, BR) (6 cols) -->
           <div class="lg:col-span-6 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 min-h-[30px]">
               <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
-                1. Display Word → Position (TL / TR / ML / MR / BL / BR)
+                1. Display Word → Position
               </span>
               <input
                 id="wof-display-search"
@@ -1062,17 +1088,22 @@
               <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-2">
                 Select Display Word (Shows Position Initials Directly)
               </div>
-              <div id="wof-display-word-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-64 overflow-y-auto pr-1">
+              <div id="wof-display-word-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
                 <!-- Populated dynamically by JS -->
               </div>
+            </div>
+
+            <!-- Visual 2x3 Button Position Map Callout (shown when Display Word selected) -->
+            <div id="wof-position-callout" class="hidden">
+              <!-- Populated dynamically by JS -->
             </div>
           </div>
 
           <!-- STEP 2: BUTTON LABEL -> PRIORITY WORD LIST (6 cols) -->
           <div class="lg:col-span-6 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 min-h-[30px]">
               <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
-                2. Word on Read Button → Press First Match
+                2. Button Label → Press First Match
               </span>
               <input
                 id="wof-button-search"
@@ -1088,7 +1119,7 @@
               <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mb-2">
                 Select Label Written on That Button (28 Words)
               </div>
-              <div id="wof-button-word-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-h-48 overflow-y-auto pr-1">
+              <div id="wof-button-word-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
                 <!-- Populated dynamically by JS -->
               </div>
             </div>
@@ -1199,7 +1230,7 @@
                   maxlength="6"
                   placeholder="e.g. ... or -.-"
                   autocomplete="off"
-                  class="flex-1 bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl px-3 py-2.5 font-mono text-xl font-black tracking-[0.25em] text-amber-300 placeholder-zinc-600 outline-none"
+                  class="flex-1 min-w-0 bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl px-3 py-2.5 font-mono text-xl font-black tracking-[0.25em] text-amber-300 placeholder-zinc-600 outline-none"
                 />
 
                 <div id="morse-live-letter-badge" class="w-16 h-12 rounded-xl bg-zinc-900 border border-zinc-700 flex flex-col items-center justify-center shrink-0">
@@ -1291,7 +1322,7 @@
               </span>
             </div>
 
-            <div id="morse-candidates-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-[430px] overflow-y-auto pr-1">
+            <div id="morse-candidates-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <!-- Populated dynamically by JS -->
             </div>
           </div>
@@ -1330,6 +1361,13 @@
               0 / 6 Wires
             </span>
             <button
+              id="btn-comp-wires-undo"
+              type="button"
+              class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition cursor-pointer disabled:opacity-40"
+            >
+              Undo Last
+            </button>
+            <button
               id="btn-comp-wires-clear"
               type="button"
               class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-semibold transition cursor-pointer"
@@ -1354,13 +1392,18 @@
 
           <!-- Wire Builder Staging Bar (Set Parameters First -> Click Add) -->
           <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
                 1. Configure Next Wire Attributes
               </span>
-              <span id="cw-draft-preview-label" class="font-mono text-[11px] text-zinc-400">
-                White Wire (Plain)
-              </span>
+              <div class="flex items-center gap-2">
+                <span id="cw-draft-preview-label" class="font-mono text-[11px] text-zinc-400">
+                  White Wire (Plain)
+                </span>
+                <span id="cw-draft-verdict-pill" class="font-mono text-[11px] font-black px-2 py-0.5 rounded bg-emerald-500 text-zinc-950">
+                  ✂ CUT
+                </span>
+              </div>
             </div>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -1419,7 +1462,7 @@
             </a>
             <div>
               <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Wire Sequences</h3>
-              <p class="text-xs text-zinc-400">Select <strong class="text-zinc-200">Wire Color</strong> &amp; <strong class="text-zinc-200">Letter (A / B / C)</strong> — tracks cumulative color counts and previews the next occurrence</p>
+              <p class="text-xs text-zinc-400">Tap any <strong class="text-zinc-200">Color + Letter</strong> tile once to log it — each tile previews <strong class="text-emerald-300">CUT</strong> or <strong class="text-zinc-400">SKIP</strong> for that color's next occurrence</p>
             </div>
           </div>
 
@@ -1441,70 +1484,29 @@
           </div>
         </div>
 
-        <div class="p-5 space-y-5">
-
-          <!-- Running Color Totals + Next-Wire Look-Ahead Cards -->
-          <div id="wire-seq-lookahead-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <!-- Populated dynamically by JS -->
-          </div>
-
-          <!-- Wire Sequence Builder + Instant Cut / Don't Cut Verdict -->
+        <div class="p-5">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             
-            <!-- Left: Select Color & Letter + Add Wire Button (7 cols) -->
-            <div class="lg:col-span-7 bg-zinc-950 border border-zinc-800 rounded-xl p-4 flex flex-col justify-between gap-4">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
-                    1. Select Wire Color &amp; Connected Letter
-                  </span>
-                  <span id="ws-draft-occurrence-hint" class="font-mono text-[11px] text-zinc-400">
-                    Next Red: #1
-                  </span>
-                </div>
-
-                <!-- Color & Letter 2-Column Layout (Colors on Y-axis, Letters A/B/C in next column) -->
-                <div class="grid grid-cols-2 gap-3">
-                  <!-- Left Column (Y-axis): Wire Colors -->
-                  <div class="space-y-1.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">
-                      Wire Color
-                    </span>
-                    <div id="ws-color-grid" class="flex flex-col gap-2">
-                      <!-- Populated by JS -->
-                    </div>
-                  </div>
-
-                  <!-- Right Column: Connected Letter (A, B, C) -->
-                  <div class="space-y-1.5">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">
-                      Connected To
-                    </span>
-                    <div id="ws-letter-grid" class="flex flex-col gap-2">
-                      <!-- Populated by JS -->
-                    </div>
-                  </div>
-                </div>
+            <!-- Left: 1-Tap 3x3 Color x Letter Grid (7 cols) -->
+            <div class="lg:col-span-7 bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                  1. Tap Wire Seen on Module (Logs in 1 Click)
+                </span>
+                <span class="font-mono text-[11px] text-zinc-400">Next occurrence shown per row</span>
               </div>
 
-              <!-- Instant Live Decision Preview & Add Button -->
-              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 border-t border-zinc-800/80">
-                <div id="ws-draft-verdict-box" class="flex-1 rounded-xl border px-3.5 py-2.5 flex items-center justify-between">
-                  <!-- Populated by JS -->
-                </div>
-
-                <button
-                  id="btn-wire-seq-add"
-                  type="button"
-                  class="py-3 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-zinc-950 font-extrabold text-xs uppercase tracking-wider transition cursor-pointer shadow shrink-0"
-                >
-                  + Add &amp; Log Wire
-                </button>
+              <div id="ws-onetap-grid" class="space-y-2.5 font-mono">
+                <!-- Populated dynamically by JS -->
               </div>
             </div>
 
-            <!-- Right: Logged Wire History & Last Added Verdict (5 cols) -->
-            <div class="lg:col-span-5 bg-zinc-950 border border-zinc-800 rounded-xl p-4 flex flex-col justify-between gap-3">
+            <!-- Right: Last Action Banner + Seen Wires History (5 cols) -->
+            <div class="lg:col-span-5 bg-zinc-950 border border-zinc-800 rounded-xl p-4 flex flex-col gap-3">
+              <div id="ws-last-verdict-banner" class="hidden">
+                <!-- Populated dynamically by JS -->
+              </div>
+
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                   2. Seen Wires History
@@ -1514,13 +1516,12 @@
                 </span>
               </div>
 
-              <div id="ws-history-list" class="space-y-1.5 max-h-56 overflow-y-auto pr-1 flex-1">
+              <div id="ws-history-list" class="space-y-1.5 flex-1">
                 <!-- Populated by JS -->
               </div>
             </div>
 
           </div>
-
         </div>
       </section>
 
@@ -1680,7 +1681,7 @@
               </span>
             </div>
 
-            <div id="pw-candidates-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
+            <div id="pw-candidates-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
               <!-- Populated dynamically by JS -->
             </div>
           </div>
@@ -1817,7 +1818,7 @@
             </a>
             <div>
               <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Needy Modules</h3>
-              <p class="text-xs text-zinc-400">Quick reference &amp; <strong class="text-amber-300">Needy Knob</strong> left-half LED shortcut solver</p>
+              <p class="text-xs text-zinc-400">Quick reference &amp; <strong class="text-amber-300">Knob</strong> left-bank LED solver</p>
             </div>
           </div>
 
@@ -1832,55 +1833,57 @@
 
         <div class="p-5 space-y-5">
           
-          <!-- Top Row: Needy Dialog & Needy Capacitor ("Lever") -->
+          <!-- Top Row: Venting Gas & Capacitor Discharge -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             
-            <!-- Needy Dialog -->
+            <!-- Venting Gas -->
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold tracking-tight text-zinc-100">Needy Dialog</span>
+                <span class="text-sm font-extrabold tracking-tight text-zinc-100">Venting Gas</span>
                 <span class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 font-mono text-[10px] font-bold text-amber-300">
-                  VENT GAS? / DETONATE?
+                  Y / N PROMPT
                 </span>
               </div>
-              <p class="text-xs text-zinc-300 leading-relaxed">
-                The question can be <strong class="text-white">“Vent gas?”</strong> or <strong class="text-rose-400">“Detonate?”</strong>.
-              </p>
-              <div class="rounded-lg bg-zinc-900/90 border border-zinc-800 p-3 text-xs text-zinc-300 leading-relaxed space-y-1.5">
-                <p>
-                  To be sure, press <strong class="text-emerald-300 font-mono">“No”</strong> first. When the question is <strong>“Vent gas?”</strong> the module will remind you that <em>“Venting prevents explosions”</em>.
-                </p>
-                <p class="text-rose-300 font-semibold">
-                  However, when you answer “Yes” to “Detonate?” the bomb will explode without warning.
-                </p>
+              <div class="space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-zinc-900/90 border border-zinc-800">
+                  <span class="font-mono font-bold text-zinc-200">“VENT GAS?”</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-mono text-[11px] font-black">PRESS Y</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-zinc-900/90 border border-zinc-800">
+                  <span class="font-mono font-bold text-rose-300">“DETONATE?”</span>
+                  <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono text-[11px] font-black">PRESS N (Y = BOOM)</span>
+                </div>
               </div>
+              <p class="text-[11px] text-zinc-400 leading-relaxed">
+                Unsure? Tap <strong class="text-emerald-300 font-mono">N</strong> first — it safely clears <em>Detonate?</em> and prompts a reminder on <em>Vent Gas?</em> without a strike.
+              </p>
             </div>
 
-            <!-- Needy Capacitor (a.k.a. "Lever") -->
+            <!-- Capacitor Discharge -->
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold tracking-tight text-zinc-100">Needy Capacitor <span class="text-zinc-400 font-normal">(a.k.a. “Lever”)</span></span>
+                <span class="text-sm font-extrabold tracking-tight text-zinc-100">Capacitor Discharge</span>
                 <span class="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 font-mono text-[10px] font-bold text-rose-300">
-                  45s TIMER
+                  45s CHARGE
                 </span>
               </div>
               <p class="text-xs text-zinc-300 leading-relaxed">
-                Pull the lever to drain the electricity, which will otherwise accumulate in <strong class="text-white">45 seconds</strong>.
+                Builds up electrical charge over <strong class="text-white">45 seconds</strong>. Hold the lever down to drain the meter before it overloads.
               </p>
               <div class="rounded-lg bg-amber-950/30 border border-amber-500/40 p-3 text-xs text-amber-200 leading-relaxed">
-                When you neglect it too long, you will hear the module make a sound in the background. When you hear it, <strong class="text-white underline decoration-amber-400 underline-offset-2">abandon what you’re doing and hold down the lever immediately.</strong>
+                If its warning tone begins, <strong class="text-white underline decoration-amber-400 underline-offset-2">pause your current module and hold the lever immediately</strong> until discharged.
               </div>
             </div>
 
           </div>
 
-          <!-- Bottom Row: Needy Knob (Interactive Left-Half 6-LED Checker + Visual Shortcut Chart) -->
+          <!-- Bottom Row: Knob (Interactive Left-Bank 6-LED Checker + Rule Table) -->
           <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
               <div>
-                <h4 class="text-sm font-extrabold tracking-tight text-zinc-100">Needy Knob</h4>
+                <h4 class="text-sm font-extrabold tracking-tight text-zinc-100">Knob</h4>
                 <p class="text-xs text-zinc-400">
-                  <strong class="text-amber-300">YOU ONLY NEED TO KNOW THE LEFT HALF</strong> (first 3 columns) • Remember: <strong class="text-rose-300">THE “UP” LABEL MAY NOT ACTUALLY BE ON THE TOP</strong>
+                  Only the <strong class="text-amber-300">left 3×2 LED bank</strong> is needed • Dial orientation is <strong class="text-rose-300">relative to the “UP” label</strong> (which may be rotated)
                 </p>
               </div>
               <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 font-mono text-[11px] font-bold text-zinc-300">
@@ -1890,24 +1893,24 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
               
-              <!-- Left: Interactive 3x2 Left-Half LED Selector + Instant Direction Verdict (5 cols) -->
+              <!-- Left: Interactive 3x2 Left-Bank LED Selector + Instant Direction Verdict (5 cols) -->
               <div class="lg:col-span-5 bg-zinc-900/90 border border-zinc-800 rounded-xl p-4 space-y-3.5">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
-                    Tap Lit LEDs (Left Half Only)
+                    Tap Lit LEDs (Left 3×2 Bank)
                   </span>
                   <span id="knob-lit-count-pill" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-950 text-zinc-300 border border-zinc-700">
                     0 Lit
                   </span>
                 </div>
 
-                <!-- 6 Left-Half Lit LEDs + 6 Dimmed Right-Half Reference Dots -->
+                <!-- 6 Left-Bank Lit LEDs + 6 Dimmed Right-Bank Reference Dots -->
                 <div class="flex items-center justify-center gap-4 py-2 bg-zinc-950 rounded-xl border border-zinc-800">
                   <div id="knob-left-leds-grid" class="grid grid-cols-3 gap-2.5">
                     <!-- Populated dynamically by JS -->
                   </div>
                   <div class="h-10 w-px bg-zinc-800"></div>
-                  <div class="grid grid-cols-3 gap-2.5 opacity-30 pointer-events-none" title="Right half not needed">
+                  <div class="grid grid-cols-3 gap-2.5 opacity-30 pointer-events-none" title="Right bank not needed">
                     <span class="w-6 h-6 rounded-full border-2 border-zinc-500"></span>
                     <span class="w-6 h-6 rounded-full border-2 border-zinc-500"></span>
                     <span class="w-6 h-6 rounded-full border-2 border-zinc-500"></span>
@@ -1922,69 +1925,43 @@
                 </div>
               </div>
 
-              <!-- Right: Clean Visual Shortcut Chart matching the Manual Diagram (7 cols) -->
-              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Right: Clean Rule Reference Cards (7 cols) -->
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
                 
-                <!-- UP: 4 Lit LEDs -->
+                <!-- UP -->
                 <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-3 flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-full bg-yellow-300 border border-yellow-200 shadow-[0_0_8px_rgba(253,224,71,0.6)]"></span>
-                    <span class="font-mono text-sm font-black text-zinc-200">× 4</span>
+                  <div>
+                    <div class="font-black text-zinc-100">4 Lit LEDs</div>
+                    <div class="text-[10px] text-zinc-400">Any 4 in left 3×2 bank</div>
                   </div>
-                  <div class="flex items-center gap-2 font-mono text-sm font-black text-emerald-300">
-                    <span>↑</span>
-                    <span>UP</span>
-                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black">↑ UP</span>
                 </div>
 
-                <!-- LEFT: 1 or 0 Lit LEDs -->
+                <!-- DOWN -->
                 <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-3 flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-full bg-yellow-300 border border-yellow-200 shadow-[0_0_8px_rgba(253,224,71,0.6)]"></span>
-                    <span class="font-mono text-sm font-black text-zinc-200">× 1, × 0</span>
+                  <div>
+                    <div class="font-black text-zinc-100">3 Lit, or 5 Lit</div>
+                    <div class="text-[10px] text-zinc-400">If 5 lit: top-left is OFF</div>
                   </div>
-                  <div class="flex items-center gap-2 font-mono text-sm font-black text-sky-300">
-                    <span>←</span>
-                    <span>LEFT</span>
-                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/40 font-black">↓ DOWN</span>
                 </div>
 
-                <!-- DOWN: 3 Lit LEDs, OR Top-Left Off + Other 5 Lit -->
+                <!-- LEFT -->
                 <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-3 flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-2.5">
-                    <div class="flex items-center gap-1.5">
-                      <span class="w-5 h-5 rounded-full bg-yellow-300 border border-yellow-200 shadow-[0_0_8px_rgba(253,224,71,0.6)]"></span>
-                      <span class="font-mono text-xs font-black text-zinc-200">× 3,</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1">
-                      <span class="w-2.5 h-2.5 rounded-full bg-zinc-950 border border-zinc-600"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                    </div>
+                  <div>
+                    <div class="font-black text-zinc-100">0 or 1 Lit LED</div>
+                    <div class="text-[10px] text-zinc-400">Almost all dark on left</div>
                   </div>
-                  <div class="flex items-center gap-2 font-mono text-sm font-black text-amber-300">
-                    <span>↓</span>
-                    <span>DOWN</span>
-                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/40 font-black">← LEFT</span>
                 </div>
 
-                <!-- RIGHT: Top-Middle Off + Other 5 Lit -->
+                <!-- RIGHT -->
                 <div class="rounded-xl bg-zinc-900/80 border border-zinc-800 p-3 flex items-center justify-between gap-3">
-                  <div class="grid grid-cols-3 gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-950 border border-zinc-600"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
+                  <div>
+                    <div class="font-black text-zinc-100">5 Lit (Top-Mid OFF)</div>
+                    <div class="text-[10px] text-zinc-400">Only top-middle is OFF</div>
                   </div>
-                  <div class="flex items-center gap-2 font-mono text-sm font-black text-purple-300">
-                    <span>→</span>
-                    <span>RIGHT</span>
-                  </div>
+                  <span class="shrink-0 px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/40 font-black">→ RIGHT</span>
                 </div>
 
               </div>
@@ -2007,6 +1984,19 @@
     </div>
   </main>
 
+  <!-- Floating Back-to-Top Button -->
+  <button
+    id="btn-back-to-top"
+    type="button"
+    aria-label="Back to top"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-zinc-900/95 hover:bg-zinc-800 border border-amber-400/50 hover:border-amber-300 text-amber-300 hover:text-amber-200 font-mono text-xs font-bold shadow-xl shadow-black/50 backdrop-blur transition-all duration-200 opacity-0 pointer-events-none translate-y-2 cursor-pointer"
+  >
+    <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 16V4M4.5 9.5L10 4l5.5 5.5"/>
+    </svg>
+    <span>Top</span>
+  </button>
+
   <!-- ===================================================================== -->
   <!-- APPLICATION LOGIC (VERIFIED AGAINST KTaNE MANUAL V1, CODE 241)        -->
   <!-- ===================================================================== -->
@@ -2023,14 +2013,14 @@
       ['Y', 'Yankee'], ['Z', 'Zulu'],
     ];
     const WIRE_COLORS = ['red', 'blue', 'yellow', 'white', 'black'];
-    const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
+    const ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
 
     const WIRE_STYLES = {
       red: { label: 'RED', bar: 'bg-red-500 border-red-300', badge: 'bg-red-500/20 text-red-200 border-red-500/40' },
       blue: { label: 'BLUE', bar: 'bg-blue-500 border-blue-300', badge: 'bg-blue-500/20 text-blue-200 border-blue-500/40' },
       yellow: { label: 'YELLOW', bar: 'bg-yellow-400 border-yellow-200', badge: 'bg-yellow-400/20 text-yellow-200 border-yellow-400/40' },
       white: { label: 'WHITE', bar: 'bg-zinc-100 border-white', badge: 'bg-zinc-100/15 text-zinc-100 border-zinc-300/40' },
-      black: { label: 'BLACK', bar: 'bg-zinc-900 border-zinc-500', badge: 'bg-zinc-800 text-zinc-300 border-zinc-600' },
+      black: { label: 'BLACK', bar: 'bg-black border-zinc-500', badge: 'bg-zinc-800 text-zinc-300 border-zinc-600' },
     };
 
     const BUTTON_COLORS = [
@@ -2137,6 +2127,7 @@
 
     const WOF_DISPLAY_MAP = [
       { word: '(BLANK / EMPTY)', pos: 'BL' },
+      { word: 'BLANK', pos: 'MR' },
       { word: 'C', pos: 'TR' },
       { word: 'CEE', pos: 'BR' },
       { word: 'DISPLAY', pos: 'BR' },
@@ -2938,6 +2929,13 @@
       document.getElementById('summary-ind-tag').textContent =
         litList.length > 0 ? `LIT: ${litList.join(', ')}` : 'NO LIT IND';
 
+      const summaryPortTag = document.getElementById('summary-port-tag');
+      if (summaryPortTag) {
+        const hasPar = state.edgework.ports.has('Parallel');
+        summaryPortTag.textContent = hasPar ? 'PARALLEL' : 'NO PAR';
+        summaryPortTag.className = hasPar ? 'text-sky-300 font-bold' : 'text-zinc-400';
+      }
+
       // Battery Readout
       const bats = state.edgework.batteries;
       document.getElementById('battery-count').textContent = bats;
@@ -3477,19 +3475,40 @@
           : `${serial.hasVowel ? 'Has Vowel' : 'No Vowel'} • ${strikes} Strike${strikes === 1 ? '' : 's'}`;
 
       const mappingCards = document.getElementById('simon-mapping-cards');
-      mappingCards.innerHTML = SIMON_COLORS.map((flashCol) => {
-        const pressCol = activeMap[flashCol];
-        const fMeta = SIMON_META[flashCol];
-        const pMeta = SIMON_META[pressCol];
+      const patchOrder = ['red', 'blue', 'green', 'yellow'];
+      const patchMeta = {
+        red:    { label: 'RED',    fill: '#dc2626', stroke: '#ef4444', text: '#ffffff' },
+        blue:   { label: 'BLUE',   fill: '#2563eb', stroke: '#3b82f6', text: '#ffffff' },
+        green:  { label: 'GREEN',  fill: '#16a34a', stroke: '#22c55e', text: '#ffffff' },
+        yellow: { label: 'YELLOW', fill: '#eab308', stroke: '#eab308', text: '#09090b' },
+      };
+      const patchYs = [20, 48, 76, 104];
+      const patchPaths = patchOrder.map((fromCol, i) => {
+        const j = patchOrder.indexOf(activeMap[fromCol]);
+        const y1 = patchYs[i];
+        const y2 = patchYs[j];
+        return `<path d="M 76 ${y1} C 148 ${y1}, 172 ${y2}, 244 ${y2}" fill="none" stroke="${patchMeta[fromCol].stroke}" stroke-width="3.5" stroke-linecap="round" opacity="0.95" />`;
+      }).join('');
+      const patchNodes = patchOrder.map((col, i) => {
+        const y = patchYs[i];
+        const m = patchMeta[col];
         return `
-          <div class="rounded-lg bg-zinc-900 border border-zinc-800 p-2 flex flex-col items-center gap-1 text-center">
-            <span class="text-[10px] font-mono text-zinc-500">Flashes</span>
-            <span class="px-2 py-0.5 rounded border font-mono text-[11px] font-extrabold ${fMeta.pill}">${fMeta.label}</span>
-            <span class="text-[10px] font-mono text-zinc-500">↓ Press</span>
-            <span class="px-2 py-0.5 rounded border font-mono text-[11px] font-extrabold ${pMeta.pill}">${pMeta.label}</span>
-          </div>
+          <rect x="8" y="${y - 11}" width="64" height="22" rx="6" fill="${m.fill}" />
+          <text x="40" y="${y + 4}" text-anchor="middle" fill="${m.text}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900">${m.label}</text>
+          <rect x="248" y="${y - 11}" width="64" height="22" rx="6" fill="${m.fill}" />
+          <text x="280" y="${y + 4}" text-anchor="middle" fill="${m.text}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900">${m.label}</text>
         `;
       }).join('');
+
+      mappingCards.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="320" height="124" viewBox="0 0 320 124" class="w-full max-w-[340px] h-32">
+          ${patchPaths}
+          ${patchNodes}
+        </svg>
+        <div class="w-full max-w-[340px] flex justify-between px-4 font-mono text-[10px] text-zinc-500 font-bold">
+          <span>FLASH</span><span>PRESS</span>
+        </div>
+      `;
 
       const resultBox = document.getElementById('simon-result-box');
       if (serial.hasVowel === null) {
@@ -3560,6 +3579,40 @@
 
     function renderWhosOnFirst() {
       const { displayWord, displayFilter, buttonWord, buttonFilter } = state.whosOnFirst;
+
+      // Visual 2x3 Button Position Map Callout for selected Display Word
+      const posCallout = document.getElementById('wof-position-callout');
+      if (posCallout) {
+        const matchedDisplay = displayWord
+          ? WOF_DISPLAY_MAP.find((item) => item.word === displayWord)
+          : null;
+        if (matchedDisplay) {
+          const targetPos = matchedDisplay.pos;
+          const posCells = ['TL', 'TR', 'ML', 'MR', 'BL', 'BR'].map((code) => {
+            const isTarget = code === targetPos;
+            return isTarget
+              ? `<span class="py-1 rounded bg-amber-400 text-zinc-950 border border-amber-200 shadow font-black">${code} ★</span>`
+              : `<span class="py-1 rounded bg-zinc-900 text-zinc-500 border border-zinc-800">${code}</span>`;
+          }).join('');
+          posCallout.className = 'rounded-xl border-2 border-amber-500/60 bg-amber-950/25 p-3.5 flex items-center justify-between gap-4';
+          posCallout.innerHTML = `
+            <div class="space-y-1 min-w-0">
+              <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-amber-400 truncate">Display: “${matchedDisplay.word}”</div>
+              <div class="text-base sm:text-lg font-black text-white leading-tight">READ ${WOF_POSITIONS[targetPos].toUpperCase()}</div>
+              <div class="text-xs font-mono text-amber-200/80">Ask Defuser for button <strong class="text-white">${targetPos}</strong></div>
+            </div>
+            <div class="w-36 shrink-0 bg-zinc-950 border border-zinc-800 rounded-lg p-2 space-y-1.5">
+              <div class="h-4 px-1 rounded bg-zinc-900 border border-zinc-700 text-center font-mono text-[9px] font-bold text-amber-300 leading-4 truncate">${matchedDisplay.word}</div>
+              <div class="grid grid-cols-2 gap-1 font-mono text-[9px] font-black text-center">
+                ${posCells}
+              </div>
+            </div>
+          `;
+        } else {
+          posCallout.className = 'hidden';
+          posCallout.innerHTML = '';
+        }
+      }
 
       // 1. Display Word Chips (showing TL, TR, ML, MR, BL, BR directly on each chip)
       const normDisplayQuery = displayFilter.trim().toUpperCase();
@@ -3842,6 +3895,8 @@
           const sIdx = parseInt(btn.dataset.memStage, 10);
           const val = parseInt(btn.dataset.memDisplay, 10);
           state.memory.stages[sIdx].display = val;
+          state.memory.stages[sIdx].pressedPos = null;
+          state.memory.stages[sIdx].pressedLabel = null;
 
           const res = solveMemoryStage(sIdx);
           if (res) {
@@ -4161,18 +4216,35 @@
       const serial = getSerialAnalysis();
 
       document.getElementById('comp-wires-count-pill').textContent = `${wires.length} / 6 Wires`;
+      const cwUndoBtn = document.getElementById('btn-comp-wires-undo');
+      if (cwUndoBtn) cwUndoBtn.disabled = wires.length === 0;
       const addBtn = document.getElementById('btn-comp-wires-add');
       const isFull = wires.length >= 6;
       addBtn.disabled = isFull;
       addBtn.classList.toggle('opacity-40', isFull);
       addBtn.classList.toggle('cursor-not-allowed', isFull);
 
-      // Render Draft Builder Preview & Toggles
+      // Render Draft Builder Preview, Live Verdict & Toggles
       const draftColorName =
         draft.red && draft.blue ? 'Red + Blue' : draft.red ? 'Red' : draft.blue ? 'Blue' : 'White';
       const draftExtras = [draft.star ? '★ Star' : null, draft.led ? '💡 LED' : null].filter(Boolean);
       document.getElementById('cw-draft-preview-label').textContent =
         `${draftColorName} Wire (${draftExtras.length > 0 ? draftExtras.join(' + ') : 'Plain'})`;
+
+      const draftEval = solveComplicatedWire(draft, serial.isOdd, state.edgework.ports.has('Parallel'), state.edgework.batteries);
+      const draftVerdictEl = document.getElementById('cw-draft-verdict-pill');
+      if (draftVerdictEl) {
+        if (draftEval.action === 'CUT') {
+          draftVerdictEl.textContent = '✂ CUT';
+          draftVerdictEl.className = 'font-mono text-[11px] font-black px-2 py-0.5 rounded bg-emerald-500 text-zinc-950';
+        } else if (draftEval.action === 'UNKNOWN') {
+          draftVerdictEl.textContent = '? SERIAL EVEN';
+          draftVerdictEl.className = 'font-mono text-[11px] font-black px-2 py-0.5 rounded bg-amber-400 text-zinc-950';
+        } else {
+          draftVerdictEl.textContent = '✕ SKIP';
+          draftVerdictEl.className = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700';
+        }
+      }
 
       const draftStrandStyle =
         draft.red && draft.blue
@@ -4509,159 +4581,128 @@
     }
 
     function renderWireSequences() {
-      const { draftColor, draftLetter, history } = state.wireSequences;
+      const { history } = state.wireSequences;
 
-      // 1. Running totals & Next-Wire Look-Ahead Cards (Red, Blue, Black)
-      const lookaheadGrid = document.getElementById('wire-seq-lookahead-grid');
-      if (lookaheadGrid) {
-        lookaheadGrid.innerHTML = WIRE_SEQ_COLORS.map((colObj) => {
-          const countSeen = history.filter((item) => item.color === colObj.id).length;
+      const undoBtn = document.getElementById('btn-wire-seq-undo');
+      if (undoBtn) undoBtn.disabled = history.length === 0;
+
+      // 1. 1-Tap 3x3 Color x Letter Grid
+      const oneTapGrid = document.getElementById('ws-onetap-grid');
+      if (oneTapGrid) {
+        const rowStyles = {
+          red:   { hdr: 'bg-red-600/20 border-red-500/50 text-red-200', count: 'text-red-300', dot: 'bg-red-500', short: 'RED' },
+          blue:  { hdr: 'bg-blue-600/20 border-blue-500/50 text-blue-200', count: 'text-blue-300', dot: 'bg-blue-500', short: 'BLUE' },
+          black: { hdr: 'bg-zinc-800 border-zinc-600 text-zinc-200', count: 'text-zinc-300', dot: 'bg-black border border-zinc-500', short: 'BLK' },
+        };
+
+        oneTapGrid.innerHTML = ['red', 'blue', 'black'].map((colKey) => {
+          const countSeen = history.filter((item) => item.color === colKey).length;
           const nextNum = countSeen + 1;
-          const nextCutLetters = nextNum <= 9 ? (WIRE_SEQ_RULES[colObj.id][nextNum - 1] || []) : [];
-          const isSelectedColor = draftColor === colObj.id;
+          const maxed = nextNum > 9;
+          const st = rowStyles[colKey];
+
+          const letterBtns = ['A', 'B', 'C'].map((ltr) => {
+            if (maxed) {
+              return `
+                <button type="button" disabled class="col-span-3 py-2 rounded-xl border border-zinc-800 bg-zinc-900/50 opacity-35 cursor-not-allowed flex flex-col items-center">
+                  <span class="text-sm font-black text-zinc-500">${ltr}</span>
+                  <span class="text-[10px] font-bold text-zinc-600">MAX</span>
+                </button>
+              `;
+            }
+            const preview = evaluateWireSequence(colKey, nextNum, ltr);
+            const tileCls = preview.shouldCut
+              ? 'border-2 border-emerald-500/70 bg-emerald-950/40 hover:bg-emerald-950/60 active:scale-95 cursor-pointer'
+              : 'border border-zinc-800 bg-zinc-900/90 hover:border-zinc-600 active:scale-95 cursor-pointer';
+            return `
+              <button
+                type="button"
+                data-ws-tap-color="${colKey}"
+                data-ws-tap-letter="${ltr}"
+                title="Log #${nextNum} ${colKey.toUpperCase()} → ${ltr} (${preview.shouldCut ? 'CUT' : 'SKIP'})"
+                class="col-span-3 py-2 rounded-xl transition flex flex-col items-center ${tileCls}"
+              >
+                <span class="text-sm font-black ${preview.shouldCut ? 'text-white' : 'text-zinc-300'}">${ltr}</span>
+                <span class="text-[10px] font-black ${preview.shouldCut ? 'text-emerald-300' : 'text-zinc-500'}">${preview.shouldCut ? '✂ CUT' : 'SKIP'}</span>
+              </button>
+            `;
+          }).join('');
 
           return `
-            <div class="rounded-xl border p-3 transition ${
-              isSelectedColor
-                ? 'bg-zinc-950 border-amber-400/70 ring-1 ring-amber-400/30'
-                : 'bg-zinc-950 border-zinc-800'
-            }">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <div class="flex items-center gap-2">
-                  <span class="w-3 h-3 rounded-full ${colObj.dot}"></span>
-                  <span class="font-mono text-xs font-black text-zinc-100">${colObj.label}</span>
+            <div class="grid grid-cols-12 gap-2 items-center">
+              <div class="col-span-3 flex items-center justify-between px-2.5 py-2.5 rounded-xl border ${st.hdr}">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0 ${st.dot}"></span>
+                  <span class="text-xs font-black truncate">${st.short}</span>
                 </div>
-                <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 text-zinc-300">
-                  Seen: ${countSeen} / 9
-                </span>
+                <span class="text-[11px] font-black shrink-0 ${st.count}">${maxed ? '9/9' : `#${nextNum}`}</span>
               </div>
-              <div class="text-xs font-mono text-zinc-400">
-                ${
-                  nextNum <= 9
-                    ? `Next (#${nextNum}): Cut if <strong class="text-emerald-300">${nextCutLetters.join(' or ')}</strong>`
-                    : `<span class="text-zinc-500">Max 9 reached</span>`
-                }
-              </div>
+              ${letterBtns}
             </div>
           `;
         }).join('');
-      }
 
-      // 2. Draft Color & Letter Buttons
-      const seenForDraft = history.filter((item) => item.color === draftColor).length;
-      const nextOccurrence = seenForDraft + 1;
-      const hintEl = document.getElementById('ws-draft-occurrence-hint');
-      if (hintEl) {
-        const label = draftColor.charAt(0).toUpperCase() + draftColor.slice(1);
-        hintEl.textContent = nextOccurrence <= 9 ? `Next ${label}: #${nextOccurrence}` : `${label}: Max 9 reached`;
-      }
-
-      const colorGrid = document.getElementById('ws-color-grid');
-      if (colorGrid) {
-        colorGrid.innerHTML = WIRE_SEQ_COLORS.map((c) => {
-          const active = c.id === draftColor;
-          return `
-            <button
-              type="button"
-              data-ws-color="${c.id}"
-              class="py-2 px-3 rounded-xl border font-mono text-xs font-extrabold transition cursor-pointer flex items-center justify-between ${
-                active ? c.activeBtn : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
-              }"
-            >
-              <span>${c.label}</span>
-              <span class="w-3 h-3 rounded-full ${c.dot}"></span>
-            </button>
-          `;
-        }).join('');
-
-        colorGrid.querySelectorAll('button').forEach((btn) => {
+        oneTapGrid.querySelectorAll('[data-ws-tap-color]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.wireSequences.draftColor = btn.dataset.wsColor;
-            renderWireSequences();
+            const color = btn.dataset.wsTapColor;
+            const letter = btn.dataset.wsTapLetter;
+            const countForColor = state.wireSequences.history.filter((entry) => entry.color === color).length;
+            if (countForColor < 9) {
+              state.wireSequences.history.push({
+                id: state.wireSequences.nextId++,
+                color,
+                letter,
+              });
+              renderWireSequences();
+            }
           });
         });
       }
 
-      const letterGrid = document.getElementById('ws-letter-grid');
-      if (letterGrid) {
-        letterGrid.innerHTML = ['A', 'B', 'C'].map((ltr) => {
-          const active = ltr === draftLetter;
-          return `
-            <button
-              type="button"
-              data-ws-letter="${ltr}"
-              class="py-2 px-3 rounded-xl border font-mono text-xs font-black transition cursor-pointer ${
-                active
-                  ? 'bg-amber-400 border-amber-200 text-zinc-950 shadow'
-                  : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-600'
-              }"
-            >
-              ${ltr}
-            </button>
-          `;
-        }).join('');
+      // 2. Enrich History & Render Last Action Banner + Seen Wires History
+      const runningCounts = { red: 0, blue: 0, black: 0 };
+      const enriched = history.map((entry, idx) => {
+        runningCounts[entry.color] += 1;
+        const occ = runningCounts[entry.color];
+        const decision = evaluateWireSequence(entry.color, occ, entry.letter);
+        return { ...entry, stepNum: idx + 1, occ, decision };
+      });
 
-        letterGrid.querySelectorAll('button').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.wireSequences.draftLetter = btn.dataset.wsLetter;
-            renderWireSequences();
-          });
-        });
-      }
-
-      // 3. Instant Live Decision Preview & Add Button State
-      const addBtn = document.getElementById('btn-wire-seq-add');
-      const undoBtn = document.getElementById('btn-wire-seq-undo');
-      if (undoBtn) undoBtn.disabled = history.length === 0;
-      if (addBtn) {
-        const maxed = nextOccurrence > 9;
-        addBtn.disabled = maxed;
-        addBtn.classList.toggle('opacity-40', maxed);
-        addBtn.classList.toggle('cursor-not-allowed', maxed);
-      }
-
-      const evalPreview = evaluateWireSequence(draftColor, nextOccurrence, draftLetter);
-      const verdictBox = document.getElementById('ws-draft-verdict-box');
-      if (verdictBox) {
-        if (evalPreview.outOfRange) {
-          verdictBox.className = 'flex-1 rounded-xl border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 flex items-center justify-between text-xs text-zinc-400';
-          verdictBox.innerHTML = `<span>9 wires of this color already logged.</span>`;
-        } else if (evalPreview.shouldCut) {
-          verdictBox.className = 'flex-1 rounded-xl border-2 border-emerald-500/70 bg-emerald-950/40 px-3.5 py-2.5 flex items-center justify-between';
-          verdictBox.innerHTML = `
-            <span class="font-mono text-sm font-black text-emerald-300">✂ CUT THIS WIRE</span>
-            <span class="font-mono text-[11px] text-emerald-200/80">#${nextOccurrence} ${draftColor.toUpperCase()} → ${draftLetter}</span>
-          `;
+      const lastBanner = document.getElementById('ws-last-verdict-banner');
+      if (lastBanner) {
+        if (enriched.length === 0) {
+          lastBanner.className = 'hidden';
+          lastBanner.innerHTML = '';
         } else {
-          verdictBox.className = 'flex-1 rounded-xl border border-rose-500/50 bg-rose-950/30 px-3.5 py-2.5 flex items-center justify-between';
-          verdictBox.innerHTML = `
-            <span class="font-mono text-sm font-black text-rose-300">✕ DO NOT CUT</span>
-            <span class="font-mono text-[11px] text-rose-200/80">Cuts on: ${evalPreview.cutLetters.join(', ')}</span>
-          `;
+          const last = enriched[enriched.length - 1];
+          if (last.decision.shouldCut) {
+            lastBanner.className = 'rounded-xl border-2 border-emerald-500/80 bg-emerald-950/40 px-3.5 py-2.5 flex items-center justify-between font-mono';
+            lastBanner.innerHTML = `
+              <span class="text-sm font-black text-emerald-300">LAST: ✂ CUT</span>
+              <span class="text-xs text-emerald-200 font-bold">#${last.occ} ${last.color.toUpperCase()} → ${last.letter}</span>
+            `;
+          } else {
+            lastBanner.className = 'rounded-xl border border-rose-500/50 bg-rose-950/30 px-3.5 py-2.5 flex items-center justify-between font-mono';
+            lastBanner.innerHTML = `
+              <span class="text-sm font-black text-rose-300">LAST: ✕ SKIP</span>
+              <span class="text-xs text-rose-200 font-bold">#${last.occ} ${last.color.toUpperCase()} → ${last.letter}</span>
+            `;
+          }
         }
       }
 
-      // 4. Seen Wires History List
       const histCountEl = document.getElementById('ws-history-count-pill');
       if (histCountEl) histCountEl.textContent = `${history.length} Logged`;
 
       const histListEl = document.getElementById('ws-history-list');
       if (histListEl) {
-        if (history.length === 0) {
+        if (enriched.length === 0) {
           histListEl.innerHTML = `
             <div class="text-center py-8 text-xs text-zinc-500 border border-dashed border-zinc-800 rounded-xl">
-              No wires logged yet. Select a color and letter on the left, then click <strong class="text-amber-400">+ Add &amp; Log Wire</strong>.
+              No wires logged yet. Tap any <strong class="text-amber-400">Color + Letter</strong> tile on the left to log it in 1 click.
             </div>
           `;
         } else {
-          const runningCounts = { red: 0, blue: 0, black: 0 };
-          const enriched = history.map((entry, idx) => {
-            runningCounts[entry.color] += 1;
-            const occ = runningCounts[entry.color];
-            const decision = evaluateWireSequence(entry.color, occ, entry.letter);
-            return { ...entry, stepNum: idx + 1, occ, decision };
-          });
-
           histListEl.innerHTML = enriched
             .slice()
             .reverse()
@@ -4709,6 +4750,8 @@
       summary.classList.toggle('hidden', !folded || isGuide);
       summary.classList.toggle('inline-flex', folded && !isGuide);
       if (easyControls) {
+        easyControls.classList.toggle('hidden', isGuide);
+        easyControls.classList.toggle('md:flex', isGuide);
         easyControls.classList.toggle('invisible', isGuide);
         easyControls.classList.toggle('pointer-events-none', isGuide);
       }
@@ -5013,7 +5056,7 @@
           if (isGoal) {
             centerIcon = '<span class="text-rose-400 font-black text-base leading-none drop-shadow pointer-events-none">▲</span>';
           } else if (isStart) {
-            centerIcon = '<span class="w-3.5 h-3.5 bg-white rounded-xs shadow-md pointer-events-none"></span>';
+            centerIcon = '<span class="maze-start-dot w-3.5 h-3.5 bg-white rounded-xs shadow-md pointer-events-none"></span>';
           } else if (isOnPath) {
             centerIcon = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pointer-events-none"></span>';
           }
@@ -5064,7 +5107,7 @@
 
           if (state.maze.step === 'goal') {
             state.maze.goal = [r, c];
-            state.maze.step = state.maze.start ? 'start' : 'start';
+            state.maze.step = 'start';
             renderMaze();
             return;
           }
@@ -5329,38 +5372,61 @@
         `;
       }).join('');
 
-      // 2. Simon Says Visual Translation Rows Helper
-      const simonColorPill = (c) => {
-        const map = {
-          red: 'bg-red-600 text-white border-red-300',
-          blue: 'bg-blue-600 text-white border-blue-300',
-          green: 'bg-emerald-600 text-white border-emerald-300',
-          yellow: 'bg-yellow-400 text-zinc-950 border-yellow-200',
-        };
-        return `<span class="inline-block w-14 text-center py-0.5 rounded border font-mono text-[10px] font-black uppercase ${map[c]}">${c}</span>`;
+      // 2. Simon Says Signal-Routing Patchbay Helper
+      const SIMON_PATCH_ORDER = ['red', 'blue', 'green', 'yellow'];
+      const SIMON_PATCH_META = {
+        red:    { label: 'R', hex: '#ef4444', stroke: '#ef4444', text: '#ffffff' },
+        blue:   { label: 'B', hex: '#3b82f6', stroke: '#3b82f6', text: '#ffffff' },
+        green:  { label: 'G', hex: '#22c55e', stroke: '#22c55e', text: '#09090b' },
+        yellow: { label: 'Y', hex: '#eab308', stroke: '#eab308', text: '#09090b' },
+      };
+
+      const renderSimonPatchSvg = (rowMap) => {
+        const ys = [20, 48, 76, 104];
+        const paths = SIMON_PATCH_ORDER.map((fromCol, i) => {
+          const toCol = rowMap[fromCol];
+          const j = SIMON_PATCH_ORDER.indexOf(toCol);
+          const y1 = ys[i];
+          const y2 = ys[j];
+          const m = SIMON_PATCH_META[fromCol];
+          return `<path d="M 32 ${y1} C 68 ${y1}, 76 ${y2}, 112 ${y2}" fill="none" stroke="${m.stroke}" stroke-width="3.2" stroke-linecap="round" opacity="0.92" />`;
+        }).join('');
+
+        const nodes = SIMON_PATCH_ORDER.map((col, i) => {
+          const y = ys[i];
+          const m = SIMON_PATCH_META[col];
+          return `
+            <circle cx="20" cy="${y}" r="11" fill="${m.hex}" stroke="rgba(0,0,0,0.25)" stroke-width="1.5" />
+            <text x="20" y="${y + 4}" text-anchor="middle" fill="${m.text}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900">${m.label}</text>
+            <circle cx="124" cy="${y}" r="11" fill="${m.hex}" stroke="rgba(0,0,0,0.25)" stroke-width="1.5" />
+            <text x="124" y="${y + 4}" text-anchor="middle" fill="${m.text}" font-family="JetBrains Mono, monospace" font-size="10" font-weight="900">${m.label}</text>
+          `;
+        }).join('');
+
+        return `
+          <svg xmlns="http://www.w3.org/2000/svg" width="144" height="124" viewBox="0 0 144 124" class="w-full h-32">
+            ${paths}
+            ${nodes}
+          </svg>
+        `;
       };
 
       const renderSimonTableVisual = (tableObj) => {
-        return [0, 1, 2].map((strikeNum) => {
-          const rowMap = tableObj[strikeNum];
-          const pairs = ['red', 'blue', 'green', 'yellow'].map((flashC) => `
-            <div class="flex items-center justify-between gap-1 bg-zinc-900 border border-zinc-800 rounded-lg px-2 py-1">
-              ${simonColorPill(flashC)}
-              <span class="text-zinc-400 font-mono text-xs font-black">→</span>
-              ${simonColorPill(rowMap[flashC])}
-            </div>
-          `).join('');
-          return `
-            <div class="space-y-1.5 pt-2 first:pt-0">
-              <div class="font-mono text-[11px] font-extrabold uppercase text-zinc-300">
-                ${strikeNum === 0 ? '0 Strikes' : strikeNum === 1 ? '1 Strike' : '2 Strikes'}
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            ${[0, 1, 2].map((strikeNum) => `
+              <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-2.5 flex flex-col items-center gap-1">
+                <span class="font-mono text-[11px] font-black text-zinc-300 uppercase">
+                  ${strikeNum === 0 ? '0 Strikes' : strikeNum === 1 ? '1 Strike' : '2 Strikes'}
+                </span>
+                ${renderSimonPatchSvg(tableObj[strikeNum])}
+                <div class="w-full flex justify-between px-1 font-mono text-[9px] text-zinc-500 font-bold">
+                  <span>FLASH</span><span>PRESS</span>
+                </div>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                ${pairs}
-              </div>
-            </div>
-          `;
-        }).join('');
+            `).join('')}
+          </div>
+        `;
       };
 
       // 3. Who's On First Step 1 Alphabetical List (Word -> TL / TR / ML / MR / BL / BR)
@@ -5386,11 +5452,38 @@
         `;
       }).join('');
 
-      // 5. Morse Code Table
-      const morseTableHtml = MORSE_WORDS.map((m) => `
-        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 font-mono text-xs">
-          <span class="font-black tracking-widest text-white">${m.word}</span>
-          <span class="text-amber-300 font-bold">${m.freq}</span>
+      // 5. Morse Code Table (Grouped by Starting Letter for Fast Scanning)
+      const morseGroups = [
+        {
+          label: 'B Words',
+          hint: '6 words',
+          words: MORSE_WORDS.filter((m) => m.word.startsWith('B')).sort((a, b) => a.word.localeCompare(b.word)),
+        },
+        {
+          label: 'S Words',
+          hint: '5 words',
+          words: MORSE_WORDS.filter((m) => m.word.startsWith('S')).sort((a, b) => a.word.localeCompare(b.word)),
+        },
+        {
+          label: 'F · H · L · T · V',
+          hint: 'Unique 1st letter',
+          words: MORSE_WORDS.filter((m) => !m.word.startsWith('B') && !m.word.startsWith('S')).sort((a, b) => a.word.localeCompare(b.word)),
+        },
+      ];
+      const morseTableHtml = morseGroups.map((g) => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between px-1">
+            <span class="font-mono text-[11px] font-black uppercase tracking-wider text-amber-400">${g.label}</span>
+            <span class="font-mono text-[10px] text-zinc-500">${g.hint}</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            ${g.words.map((m) => `
+              <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-zinc-950 border border-zinc-800 font-mono text-xs">
+                <span class="font-black tracking-wider text-white"><span class="text-amber-400">${m.word[0]}</span>${m.word.slice(1)}</span>
+                <span class="text-emerald-300 font-bold shrink-0">${m.freq.replace(' MHz', '')}</span>
+              </div>
+            `).join('')}
+          </div>
         </div>
       `).join('');
 
@@ -5404,25 +5497,33 @@
           </div>
         `).join('');
 
-      // 6. Complicated Wires 4x4 Grid (Matching User's Google Sheets Layout)
+      // 6. Complicated Wires 4x4 Grid (Matching User's Google Sheets Layout + Quick Filter Pills)
       const cwGridRows = [
         {
           label: 'White',
+          hasRed: false,
+          hasBlue: false,
           rowStyle: 'bg-zinc-100 text-zinc-950 font-black',
           cells: ['Cut', 'Cut', "Don't Cut", 'Cut if 2+ Batt'],
         },
         {
           label: 'Red',
+          hasRed: true,
+          hasBlue: false,
           rowStyle: 'bg-red-600 text-white font-black',
           cells: ['Cut if Serial Even', 'Cut', 'Cut if 2+ Batt', 'Cut if 2+ Batt'],
         },
         {
           label: 'Blue',
+          hasRed: false,
+          hasBlue: true,
           rowStyle: 'bg-blue-600 text-white font-black',
           cells: ['Cut if Serial Even', "Don't Cut", 'Cut if Parallel Port', 'Cut if Parallel Port'],
         },
         {
           label: 'Red & Blue',
+          hasRed: true,
+          hasBlue: true,
           rowStyle: 'bg-purple-600 text-white font-black',
           cells: ['Cut if Serial Even', 'Cut if Parallel Port', 'Cut if Serial Even', "Don't Cut"],
         },
@@ -5436,10 +5537,22 @@
         return 'bg-amber-500/15 text-amber-200 font-semibold';
       };
 
-      const cwSheetRowsHtml = cwGridRows.map((r) => `
-        <tr class="border-t border-zinc-800">
+      const cwCellRing = (txt) => {
+        if (txt === 'Cut') return 'ring-emerald-400';
+        if (txt === "Don't Cut") return 'ring-rose-400';
+        if (txt.includes('Serial')) return 'ring-sky-400';
+        if (txt.includes('Parallel')) return 'ring-purple-400';
+        return 'ring-amber-400';
+      };
+
+      const cwSheetRowsHtml = cwGridRows.map((r, rIdx) => `
+        <tr class="border-t border-zinc-800 transition-opacity" data-cw-row="${rIdx}" data-has-red="${r.hasRed}" data-has-blue="${r.hasBlue}">
           <td class="px-3 py-2.5 font-mono text-xs ${r.rowStyle}">${r.label}</td>
-          ${r.cells.map((c) => `<td class="px-2.5 py-2.5 text-center font-mono text-xs border-l border-zinc-800 ${formatCwCell(c)}">${c}</td>`).join('')}
+          ${r.cells.map((c, cIdx) => {
+            const isLed = cIdx >= 2;
+            const isStar = cIdx % 2 === 1;
+            return `<td class="px-2.5 py-2.5 text-center font-mono text-xs border-l border-zinc-800 transition-all ${formatCwCell(c)}" data-cw-cell="1" data-has-red="${r.hasRed}" data-has-blue="${r.hasBlue}" data-has-led="${isLed}" data-has-star="${isStar}" data-ring="${cwCellRing(c)}">${c}</td>`;
+          }).join('')}
         </tr>
       `).join('');
 
@@ -5579,62 +5692,195 @@
       `;
 
       container.innerHTML = `
-        <!-- GUIDE 1: SIMPLE WIRES (Visual Shorthand Reference Style) -->
+        <!-- GUIDE 1: SIMPLE WIRES (Numbered If -> Cut Priority Rows) -->
         <section id="guide-simple-wires" class="scroll-mt-44 lg:col-span-6 bg-zinc-900/95 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden">
           <div class="px-5 py-3.5 bg-zinc-950/60 border-b border-zinc-800 flex items-center gap-3">
             ${manualLinkBtn(5, 'Simple Wires', 'wires')}
             <div>
               <h2 class="text-lg font-extrabold text-zinc-100">1. Simple Wires</h2>
               <p class="text-xs text-zinc-400">
-                Cut <strong class="text-white">one</strong> wire. Numbered top to bottom •
-                <span class="text-red-400 font-bold">Red</span> <span class="text-blue-400 font-bold">Blue</span> <span class="text-yellow-300 font-bold">Yellow</span> <span class="text-white font-bold">White</span> <span class="text-zinc-300 font-bold">blacK</span>
+                Check rules top to bottom for your wire count — cut the <strong class="text-white">first match</strong>
               </p>
             </div>
           </div>
-          <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+          <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-[11px]">
             <!-- 3 WIRES -->
-            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-              <div class="font-black text-sm text-white">3 WIRES</div>
-              <ul class="list-disc list-inside space-y-1 text-zinc-200">
-                <li>0 <span class="text-red-400 font-bold">red</span>: <strong class="text-white">2nd</strong></li>
-                <li>last=<span class="text-white font-bold">white</span>: <strong class="text-white">last</strong></li>
-                <li>&gt;1 <span class="text-blue-400 font-bold">blue</span>: <strong class="text-white">last blue</strong></li>
-                <li>otherwise <strong class="text-white">last</strong></li>
-              </ul>
-            </div>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-1.5">
+                <span class="font-black text-xs tracking-wide text-white">3 WIRES</span>
+                <span class="text-[10px] text-zinc-500 font-bold">TOP → BOTTOM</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">1</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                    <span>0 Red</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">2ND</span>
+                </div>
 
-            <!-- 5 WIRES -->
-            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-              <div class="font-black text-sm text-white">5 WIRES</div>
-              <ul class="list-disc list-inside space-y-1 text-zinc-200">
-                <li>last=<span class="text-zinc-300 font-bold">black</span> &amp; serial=odd: <strong class="text-white">4th</strong></li>
-                <li>1 <span class="text-red-400 font-bold">red</span> &amp; &gt;1 <span class="text-yellow-300 font-bold">yellow</span>: <strong class="text-white">1st</strong></li>
-                <li>0 <span class="text-zinc-300 font-bold">black</span>: <strong class="text-white">2nd</strong></li>
-                <li>otherwise <strong class="text-white">1st</strong></li>
-              </ul>
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">2</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+                    <span>&gt;1 Blue</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-black text-[10px]">LAST BLUE</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/50 border border-dashed border-zinc-800">
+                  <div class="flex items-center gap-1.5 text-zinc-400 min-w-0">
+                    <span class="px-1 h-4 rounded bg-zinc-800/80 text-zinc-400 text-[9px] font-black flex items-center justify-center shrink-0">ELSE</span>
+                    <span>Fallback</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">LAST</span>
+                </div>
+              </div>
             </div>
 
             <!-- 4 WIRES -->
-            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-              <div class="font-black text-sm text-white">4 WIRES</div>
-              <ul class="list-disc list-inside space-y-1 text-zinc-200">
-                <li>&gt;1 <span class="text-red-400 font-bold">red</span> &amp; serial=odd: <strong class="text-red-400">last red</strong></li>
-                <li>0 <span class="text-red-400 font-bold">red</span> &amp; last=<span class="text-yellow-300 font-bold">yellow</span>: <strong class="text-white">1st</strong></li>
-                <li>1 <span class="text-blue-400 font-bold">blue</span>: <strong class="text-white">1st</strong></li>
-                <li>&gt;1 <span class="text-yellow-300 font-bold">yellow</span>: <strong class="text-white">last</strong></li>
-                <li>otherwise <strong class="text-white">2nd</strong></li>
-              </ul>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-1.5">
+                <span class="font-black text-xs tracking-wide text-white">4 WIRES</span>
+                <span class="text-[10px] text-amber-400 font-bold">CHECK SN ODD</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0 flex-wrap">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">1</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                    <span>&gt;1 Red</span>
+                    <span class="px-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-black">ODD</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-black text-[10px]">LAST RED</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">2</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0"></span>
+                    <span>Last Yel + 0 Red</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">1ST</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">3</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+                    <span>1 Blue</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">1ST</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">4</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0"></span>
+                    <span>&gt;1 Yellow</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">LAST</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/50 border border-dashed border-zinc-800">
+                  <div class="flex items-center gap-1.5 text-zinc-400 min-w-0">
+                    <span class="px-1 h-4 rounded bg-zinc-800/80 text-zinc-400 text-[9px] font-black flex items-center justify-center shrink-0">ELSE</span>
+                    <span>Fallback</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">2ND</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 WIRES -->
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-1.5">
+                <span class="font-black text-xs tracking-wide text-white">5 WIRES</span>
+                <span class="text-[10px] text-amber-400 font-bold">CHECK SN ODD</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0 flex-wrap">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">1</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-black border border-zinc-500 shrink-0"></span>
+                    <span>Last Blk</span>
+                    <span class="px-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-black">ODD</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">4TH</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">2</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                    <span>1 Red + &gt;1 Yel</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">1ST</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">3</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-black border border-zinc-500 shrink-0"></span>
+                    <span>0 Black</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">2ND</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/50 border border-dashed border-zinc-800">
+                  <div class="flex items-center gap-1.5 text-zinc-400 min-w-0">
+                    <span class="px-1 h-4 rounded bg-zinc-800/80 text-zinc-400 text-[9px] font-black flex items-center justify-center shrink-0">ELSE</span>
+                    <span>Fallback</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">1ST</span>
+                </div>
+              </div>
             </div>
 
             <!-- 6 WIRES -->
-            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-              <div class="font-black text-sm text-white">6 WIRES</div>
-              <ul class="list-disc list-inside space-y-1 text-zinc-200">
-                <li>0 <span class="text-yellow-300 font-bold">yellow</span> &amp; serial=odd: <strong class="text-white">3rd</strong></li>
-                <li>1 <span class="text-yellow-300 font-bold">yellow</span> &amp; &gt;1 <span class="text-white font-bold">white</span>: <strong class="text-white">4th</strong></li>
-                <li>0 <span class="text-red-400 font-bold">red</span>: <strong class="text-white">last</strong></li>
-                <li>otherwise <strong class="text-white">4th</strong></li>
-              </ul>
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-1.5">
+                <span class="font-black text-xs tracking-wide text-white">6 WIRES</span>
+                <span class="text-[10px] text-amber-400 font-bold">CHECK SN ODD</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0 flex-wrap">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">1</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0"></span>
+                    <span>0 Yel</span>
+                    <span class="px-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-black">ODD</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">3RD</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">2</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-400 shrink-0"></span>
+                    <span>1 Yel + &gt;1 Wht</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">4TH</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
+                  <div class="flex items-center gap-1.5 text-zinc-200 min-w-0">
+                    <span class="w-4 h-4 rounded bg-zinc-800 text-zinc-400 text-[10px] font-black flex items-center justify-center shrink-0">3</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
+                    <span>0 Red</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">LAST</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/50 border border-dashed border-zinc-800">
+                  <div class="flex items-center gap-1.5 text-zinc-400 min-w-0">
+                    <span class="px-1 h-4 rounded bg-zinc-800/80 text-zinc-400 text-[9px] font-black flex items-center justify-center shrink-0">ELSE</span>
+                    <span>Fallback</span>
+                  </div>
+                  <span class="shrink-0 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-black text-[10px]">4TH</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -5653,7 +5899,7 @@
               <table class="w-full border-collapse font-mono text-[11px]">
                 <thead>
                   <tr class="bg-zinc-900 text-zinc-300 border-b border-zinc-800">
-                    <th class="py-2 px-2.5 text-left">Color \ Text</th>
+                    <th class="py-2 px-2.5 text-left">Color / Text</th>
                     <th class="py-2 px-2 text-center">ABORT</th>
                     <th class="py-2 px-2 text-center">DETONATE</th>
                     <th class="py-2 px-2 text-center">HOLD</th>
@@ -5765,7 +6011,7 @@
               <div class="font-mono text-[11px] font-extrabold uppercase text-amber-300">
                 When Holding → Release When Timer Shows Digit:
               </div>
-              <div class="grid grid-cols-4 gap-2 font-mono text-center">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-center">
                 <div class="py-1.5 px-2 rounded-lg bg-blue-600/25 border border-blue-500/60">
                   <div class="text-[10px] font-bold text-blue-200">BLUE</div>
                   <div class="text-base font-black text-white">4</div>
@@ -5787,13 +6033,13 @@
           </div>
         </section>
 
-        <!-- GUIDE 3: KEYPADS -->
+        <!-- GUIDE 3: KEYPAD -->
         <section id="guide-keypads" class="scroll-mt-44 lg:col-span-12 bg-zinc-900/95 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden">
           <div class="px-5 py-3.5 bg-zinc-950/60 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-              ${manualLinkBtn(7, 'Keypads', 'keypads')}
+              ${manualLinkBtn(7, 'Keypad', 'keypads')}
               <div>
-                <h2 class="text-lg font-extrabold text-zinc-100">3. Keypads</h2>
+                <h2 class="text-lg font-extrabold text-zinc-100">3. Keypad</h2>
                 <p class="text-xs text-zinc-400">Find the column containing all 4 symbols and press top to bottom (<strong class="text-white">1 → 7</strong>)</p>
               </div>
             </div>
@@ -5806,24 +6052,29 @@
           </div>
         </section>
 
-        <!-- GUIDE 4: SIMON SAYS (Visual Flash -> Press Color Cards) -->
+        <!-- GUIDE 4: SIMON SAYS (Signal-Routing Patchbay) -->
         <section id="guide-simon-says" class="scroll-mt-44 lg:col-span-12 bg-zinc-900/95 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden">
-          <div class="px-5 py-3.5 bg-zinc-950/60 border-b border-zinc-800 flex items-center gap-3">
-            ${manualLinkBtn(8, 'Simon Says', 'simon')}
-            <div>
-              <h2 class="text-lg font-extrabold text-zinc-100">4. Simon Says</h2>
-              <p class="text-xs text-zinc-400">Visual <strong class="text-white">Flash Color → Press Color</strong> translation by Serial Vowel and Strikes</p>
+          <div class="px-5 py-3.5 bg-zinc-950/60 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              ${manualLinkBtn(8, 'Simon Says', 'simon')}
+              <div>
+                <h2 class="text-lg font-extrabold text-zinc-100">4. Simon Says</h2>
+                <p class="text-xs text-zinc-400">Trace the colored wire from <strong class="text-white">FLASH (left)</strong> to <strong class="text-white">PRESS (right)</strong> — straight wires stay the same color</p>
+              </div>
             </div>
+            <span class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 font-mono text-[11px] font-bold text-zinc-300">
+              LEFT = FLASH • RIGHT = PRESS
+            </span>
           </div>
           <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="bg-zinc-950 border border-emerald-500/40 rounded-xl p-4 space-y-3 divide-y divide-zinc-800/80">
+            <div class="bg-zinc-950 border border-emerald-500/40 rounded-xl p-4 space-y-3">
               <div class="font-mono text-xs font-black uppercase text-emerald-400">
                 ✓ Serial Number CONTAINS a Vowel (A, E, I, O, U)
               </div>
               ${renderSimonTableVisual(SIMON_TABLES.vowel)}
             </div>
 
-            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3 divide-y divide-zinc-800/80">
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3">
               <div class="font-mono text-xs font-black uppercase text-amber-300">
                 ✕ Serial Number has NO Vowel
               </div>
@@ -5939,38 +6190,48 @@
                 ${morseLegendHtml}
               </div>
             </div>
-            <div class="lg:col-span-7 space-y-2">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">16 Words &amp; Frequencies</div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">16 Words &amp; Frequencies (MHz)</div>
+              <div class="space-y-3">
                 ${morseTableHtml}
               </div>
             </div>
           </div>
         </section>
 
-        <!-- GUIDE 8: COMPLICATED WIRES (Spreadsheet Matrix + Parallel Port Diagram) -->
+        <!-- GUIDE 8: COMPLICATED WIRES (Spreadsheet Matrix + Quick Filter Pills + Parallel Port Diagram) -->
         <section id="guide-complicated-wires" class="scroll-mt-44 lg:col-span-12 bg-zinc-900/95 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden">
-          <div class="px-5 py-3.5 bg-zinc-950/60 border-b border-zinc-800 flex items-center gap-3">
-            ${manualLinkBtn(13, 'Complicated Wires', 'compWires')}
-            <div>
-              <h2 class="text-lg font-extrabold text-zinc-100">8. Complicated Wires</h2>
-              <p class="text-xs text-zinc-400">Match <strong class="text-white">Wire Color</strong> (rows) with <strong class="text-yellow-300">Light Off / Light On</strong> &amp; <strong class="text-amber-300">★ Star</strong> (columns)</p>
+          <div class="px-5 py-3.5 bg-zinc-950/60 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${manualLinkBtn(13, 'Complicated Wires', 'compWires')}
+              <div>
+                <h2 class="text-lg font-extrabold text-zinc-100">8. Complicated Wires</h2>
+                <p class="text-xs text-zinc-400">Match <strong class="text-white">Wire Color</strong> (rows) with <strong class="text-yellow-300">Light Off / Light On</strong> &amp; <strong class="text-amber-300">★ Star</strong> (columns)</p>
+              </div>
+            </div>
+            <div id="guide-cw-filters" class="flex flex-wrap items-center gap-1.5">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-500 mr-0.5">Filter:</span>
+              <button type="button" data-cw-filter="red" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-zinc-900 border border-zinc-700 text-red-300 hover:border-red-400/70 transition cursor-pointer">Red</button>
+              <button type="button" data-cw-filter="blue" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-zinc-900 border border-zinc-700 text-blue-300 hover:border-blue-400/70 transition cursor-pointer">Blue</button>
+              <button type="button" data-cw-filter="star" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-zinc-900 border border-zinc-700 text-amber-300 hover:border-amber-400/70 transition cursor-pointer">★ Star</button>
+              <button type="button" data-cw-filter="led" class="px-2.5 py-1 rounded-lg font-mono text-xs font-bold bg-zinc-900 border border-zinc-700 text-yellow-300 hover:border-yellow-400/70 transition cursor-pointer">LED On</button>
+              <button type="button" id="guide-cw-filter-clear" class="hidden px-2 py-1 rounded-lg font-mono text-[11px] font-bold bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 transition cursor-pointer">Clear</button>
             </div>
           </div>
           <div class="p-5 space-y-4">
             <div class="rounded-xl border border-zinc-800 overflow-x-auto bg-zinc-950">
-              <table class="w-full border-collapse">
+              <table id="guide-cw-table" class="w-full border-collapse">
                 <thead>
                   <tr>
                     <th rowspan="2" class="px-3 py-2 bg-zinc-900 text-left font-mono text-xs text-zinc-400 border-b border-zinc-800">Wire Color</th>
-                    <th colspan="2" class="py-2 text-center font-mono text-xs font-black uppercase bg-zinc-800 text-zinc-200 border-l border-zinc-700">Light Off</th>
-                    <th colspan="2" class="py-2 text-center font-mono text-xs font-black uppercase bg-yellow-400 text-zinc-950 border-l border-zinc-700">Light On</th>
+                    <th colspan="2" data-cw-head="led-off" class="py-2 text-center font-mono text-xs font-black uppercase bg-zinc-800 text-zinc-200 border-l border-zinc-700 transition-opacity">Light Off</th>
+                    <th colspan="2" data-cw-head="led-on" class="py-2 text-center font-mono text-xs font-black uppercase bg-yellow-400 text-zinc-950 border-l border-zinc-700 transition-opacity">Light On</th>
                   </tr>
                   <tr class="bg-zinc-900/90 font-mono text-xs border-t border-zinc-800">
-                    <th class="py-1.5 text-center text-zinc-500 border-l border-zinc-800">No Star</th>
-                    <th class="py-1.5 text-center text-amber-300 border-l border-zinc-800">★ Star</th>
-                    <th class="py-1.5 text-center text-zinc-500 border-l border-zinc-800">No Star</th>
-                    <th class="py-1.5 text-center text-amber-300 border-l border-zinc-800">★ Star</th>
+                    <th data-cw-sub="0" class="py-1.5 text-center text-zinc-500 border-l border-zinc-800 transition-opacity">No Star</th>
+                    <th data-cw-sub="1" class="py-1.5 text-center text-amber-300 border-l border-zinc-800 transition-opacity">★ Star</th>
+                    <th data-cw-sub="2" class="py-1.5 text-center text-zinc-500 border-l border-zinc-800 transition-opacity">No Star</th>
+                    <th data-cw-sub="3" class="py-1.5 text-center text-amber-300 border-l border-zinc-800 transition-opacity">★ Star</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -6044,119 +6305,202 @@
           </div>
         </section>
 
-        <!-- GUIDE 12: NEEDY MODULES (Visual Needy Knob LED Patterns + Dials) -->
+        <!-- GUIDE 12: NEEDY MODULES -->
         <section id="guide-needys" class="scroll-mt-44 lg:col-span-12 bg-zinc-900/95 border border-zinc-800 rounded-2xl shadow-xl overflow-hidden">
           <div class="px-5 py-3.5 bg-zinc-950/60 border-b border-zinc-800 flex items-center gap-3">
             ${manualLinkBtn(17, 'Needy Modules', 'needys', true)}
             <div>
               <h2 class="text-lg font-extrabold text-zinc-100">12. Needy Modules</h2>
-              <p class="text-xs text-zinc-400">Needy Dialog, Needy Capacitor (“Lever”), and Visual Needy Knob Left-Half LED Guide</p>
+              <p class="text-xs text-zinc-400">Venting Gas, Capacitor Discharge, and Knob (left 3×2 LED bank rules)</p>
             </div>
           </div>
           <div class="p-5 space-y-4 text-xs">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2">
-                <div class="font-extrabold text-sm text-zinc-100">Needy Dialog</div>
-                <p class="text-zinc-300 leading-relaxed">
-                  Press <strong class="text-emerald-300 font-mono">“No”</strong> first. If it says <strong>“Vent gas?”</strong>, it reminds you <em>“Venting prevents explosions”</em>. Answering <strong>“Yes”</strong> to <strong class="text-rose-400">“Detonate?”</strong> explodes immediately.
+              <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm text-zinc-100">Venting Gas</span>
+                  <span class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 font-mono text-[10px] font-bold text-amber-300">Y / N PROMPT</span>
+                </div>
+                <div class="space-y-1.5 font-mono">
+                  <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800">
+                    <span class="font-bold text-zinc-200">“VENT GAS?”</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 text-[11px] font-black">PRESS Y</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800">
+                    <span class="font-bold text-rose-300">“DETONATE?”</span>
+                    <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[11px] font-black">PRESS N (Y = BOOM)</span>
+                  </div>
+                </div>
+                <p class="text-[11px] text-zinc-400 leading-relaxed">
+                  Unsure? Press <strong class="text-emerald-300 font-mono">N</strong> first — it safely clears <em>Detonate?</em> and shows a reminder on <em>Vent Gas?</em> without a strike.
                 </p>
               </div>
-              <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2">
-                <div class="font-extrabold text-sm text-zinc-100">Needy Capacitor (“Lever”)</div>
+
+              <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm text-zinc-100">Capacitor Discharge</span>
+                  <span class="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 font-mono text-[10px] font-bold text-rose-300">45s CHARGE</span>
+                </div>
                 <p class="text-zinc-300 leading-relaxed">
-                  Accumulates over <strong class="text-white">45 seconds</strong>. When you hear its background alarm sound, <strong class="text-amber-300">abandon what you’re doing and hold down the lever immediately.</strong>
+                  Accumulates charge over <strong class="text-white">45 seconds</strong>. Hold the lever down to bleed off power before overload.
                 </p>
+                <div class="rounded-lg bg-amber-950/30 border border-amber-500/40 p-2.5 text-amber-200 leading-relaxed">
+                  When the warning tone sounds, <strong class="text-white">pause what you’re doing and hold the lever immediately</strong> until drained.
+                </div>
               </div>
             </div>
 
-            <!-- Visual Needy Knob Diagram -->
+            <!-- Knob Left-Bank Decision Table -->
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-2.5">
-                <span class="font-extrabold text-sm text-zinc-100">Needy Knob — Left Half LEDs Only (First 3 Columns)</span>
-                <span class="font-mono text-[11px] font-bold text-rose-300">⚠ THE “UP” LABEL MAY NOT ACTUALLY BE ON THE TOP</span>
+                <span class="font-extrabold text-sm text-zinc-100">Knob — Left 3×2 LED Bank Rules</span>
+                <span class="font-mono text-[11px] font-bold text-rose-300">⚠ RELATIVE TO “UP” LABEL (DIAL MAY BE ROTATED)</span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 font-mono">
                 <!-- UP -->
-                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-yellow-300 border border-yellow-100 shadow-[0_0_8px_rgba(253,224,71,0.7)]"></span>
-                    <span class="text-sm font-black text-white">× 4</span>
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-black text-white">4 Lit</div>
+                    <div class="text-[10px] text-zinc-400">Any 4 on left</div>
                   </div>
-                  <div class="flex items-center gap-2 text-emerald-300">
-                    <svg viewBox="0 0 36 36" class="w-9 h-9">
-                      <circle cx="18" cy="18" r="15" fill="#27272a" stroke="#a1a1aa" stroke-width="2" />
-                      <polygon points="18,6 22,15 14,15" fill="#6ee7b7" />
-                      <circle cx="18" cy="18" r="4" fill="#6ee7b7" />
-                    </svg>
-                    <span class="text-sm font-black">UP</span>
-                  </div>
-                </div>
-
-                <!-- LEFT -->
-                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-full bg-yellow-300 border border-yellow-100 shadow-[0_0_8px_rgba(253,224,71,0.7)]"></span>
-                    <span class="text-sm font-black text-white">× 1, × 0</span>
-                  </div>
-                  <div class="flex items-center gap-2 text-sky-300">
-                    <svg viewBox="0 0 36 36" class="w-9 h-9">
-                      <circle cx="18" cy="18" r="15" fill="#27272a" stroke="#a1a1aa" stroke-width="2" />
-                      <polygon points="6,18 15,14 15,22" fill="#7dd3fc" />
-                      <circle cx="18" cy="18" r="4" fill="#7dd3fc" />
-                    </svg>
-                    <span class="text-sm font-black">LEFT</span>
-                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 text-xs font-black">↑ UP</span>
                 </div>
 
                 <!-- DOWN -->
-                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-full bg-yellow-300"></span>
-                    <span class="text-xs font-black text-white">×3,</span>
-                    <div class="grid grid-cols-3 gap-1">
-                      <span class="w-2.5 h-2.5 rounded-full bg-zinc-950 border border-zinc-600"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                      <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between gap-2">
+                  <div class="space-y-1">
+                    <div class="text-sm font-black text-white">3 Lit, or 5 Lit</div>
+                    <div class="flex items-center gap-1.5 text-[10px] text-zinc-400">
+                      <span>5 lit:</span>
+                      <div class="grid grid-cols-3 gap-0.5" title="Top-left OFF, other 5 ON">
+                        <span class="w-2 h-2 rounded-full bg-black border border-zinc-600"></span>
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                      </div>
                     </div>
                   </div>
-                  <div class="flex items-center gap-2 text-amber-300">
-                    <svg viewBox="0 0 36 36" class="w-9 h-9">
-                      <circle cx="18" cy="18" r="15" fill="#27272a" stroke="#a1a1aa" stroke-width="2" />
-                      <polygon points="18,30 22,21 14,21" fill="#fcd34d" />
-                      <circle cx="18" cy="18" r="4" fill="#fcd34d" />
-                    </svg>
-                    <span class="text-sm font-black">DOWN</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/40 text-xs font-black">↓ DOWN</span>
+                </div>
+
+                <!-- LEFT -->
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-sm font-black text-white">0 or 1 Lit</div>
+                    <div class="text-[10px] text-zinc-400">Left bank dark</div>
                   </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/40 text-xs font-black">← LEFT</span>
                 </div>
 
                 <!-- RIGHT -->
-                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between">
-                  <div class="grid grid-cols-3 gap-1">
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-950 border border-zinc-600"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
-                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-300"></span>
+                <div class="rounded-xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between gap-2">
+                  <div class="space-y-1">
+                    <div class="text-sm font-black text-white">5 Lit</div>
+                    <div class="flex items-center gap-1.5 text-[10px] text-zinc-400">
+                      <span>Mid OFF:</span>
+                      <div class="grid grid-cols-3 gap-0.5" title="Top-middle OFF, other 5 ON">
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                        <span class="w-2 h-2 rounded-full bg-black border border-zinc-600"></span>
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                        <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+                      </div>
+                    </div>
                   </div>
-                  <div class="flex items-center gap-2 text-purple-300">
-                    <svg viewBox="0 0 36 36" class="w-9 h-9">
-                      <circle cx="18" cy="18" r="15" fill="#27272a" stroke="#a1a1aa" stroke-width="2" />
-                      <polygon points="30,18 21,14 21,22" fill="#d8b4fe" />
-                      <circle cx="18" cy="18" r="4" fill="#d8b4fe" />
-                    </svg>
-                    <span class="text-sm font-black">RIGHT</span>
-                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 text-purple-300 border border-purple-500/40 text-xs font-black">→ RIGHT</span>
                 </div>
               </div>
             </div>
           </div>
         </section>
       `;
+
+      // Wire up Guide Mode Complicated Wires quick-filter pills
+      if (!window._guideCwFilter) {
+        window._guideCwFilter = { red: false, blue: false, star: false, led: false };
+      }
+      const cwFilterState = window._guideCwFilter;
+      const cwPillStyles = {
+        red:  { off: 'bg-zinc-900 border-zinc-700 text-red-300 hover:border-red-400/70', on: 'bg-red-600 border-red-300 text-white shadow-sm shadow-red-500/30' },
+        blue: { off: 'bg-zinc-900 border-zinc-700 text-blue-300 hover:border-blue-400/70', on: 'bg-blue-600 border-blue-300 text-white shadow-sm shadow-blue-500/30' },
+        star: { off: 'bg-zinc-900 border-zinc-700 text-amber-300 hover:border-amber-400/70', on: 'bg-amber-400 border-amber-200 text-zinc-950 shadow-sm shadow-amber-400/30' },
+        led:  { off: 'bg-zinc-900 border-zinc-700 text-yellow-300 hover:border-yellow-400/70', on: 'bg-yellow-400 border-yellow-200 text-zinc-950 shadow-sm shadow-yellow-400/30' },
+      };
+
+      const applyGuideCwFilter = () => {
+        const anyActive = cwFilterState.red || cwFilterState.blue || cwFilterState.star || cwFilterState.led;
+        const clearBtn = document.getElementById('guide-cw-filter-clear');
+        if (clearBtn) clearBtn.classList.toggle('hidden', !anyActive);
+
+        document.querySelectorAll('#guide-cw-filters [data-cw-filter]').forEach((btn) => {
+          const key = btn.dataset.cwFilter;
+          const active = cwFilterState[key];
+          btn.className = `px-2.5 py-1 rounded-lg font-mono text-xs ${active ? 'font-black' : 'font-bold'} border transition cursor-pointer ${active ? cwPillStyles[key].on : cwPillStyles[key].off}`;
+        });
+
+        const table = document.getElementById('guide-cw-table');
+        if (!table) return;
+
+        // Column header dimming
+        const headOff = table.querySelector('[data-cw-head="led-off"]');
+        if (headOff) headOff.classList.toggle('opacity-30', anyActive && cwFilterState.led);
+        table.querySelectorAll('[data-cw-sub]').forEach((th) => {
+          const idx = Number(th.dataset.cwSub);
+          const colLed = idx >= 2;
+          const colStar = idx % 2 === 1;
+          const dim = anyActive && ((cwFilterState.led && !colLed) || (cwFilterState.star && !colStar));
+          th.classList.toggle('opacity-30', dim);
+        });
+
+        // Rows & cells
+        table.querySelectorAll('tr[data-cw-row]').forEach((tr) => {
+          const hasRed = tr.dataset.hasRed === 'true';
+          const hasBlue = tr.dataset.hasBlue === 'true';
+          const rowMatches = (!cwFilterState.red || hasRed) && (!cwFilterState.blue || hasBlue);
+          tr.classList.toggle('opacity-20', anyActive && !rowMatches);
+        });
+
+        table.querySelectorAll('td[data-cw-cell]').forEach((td) => {
+          const hasRed = td.dataset.hasRed === 'true';
+          const hasBlue = td.dataset.hasBlue === 'true';
+          const hasLed = td.dataset.hasLed === 'true';
+          const hasStar = td.dataset.hasStar === 'true';
+          const ringCls = td.dataset.ring;
+          const matches =
+            (!cwFilterState.red || hasRed) &&
+            (!cwFilterState.blue || hasBlue) &&
+            (!cwFilterState.led || hasLed) &&
+            (!cwFilterState.star || hasStar);
+
+          td.classList.toggle('opacity-20', anyActive && !matches);
+          td.classList.toggle('ring-2', anyActive && matches);
+          td.classList.toggle('ring-inset', anyActive && matches);
+          if (ringCls) td.classList.toggle(ringCls, anyActive && matches);
+        });
+      };
+
+      document.querySelectorAll('#guide-cw-filters [data-cw-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.cwFilter;
+          cwFilterState[key] = !cwFilterState[key];
+          applyGuideCwFilter();
+        });
+      });
+      const cwClearBtn = document.getElementById('guide-cw-filter-clear');
+      if (cwClearBtn) {
+        cwClearBtn.addEventListener('click', () => {
+          cwFilterState.red = false;
+          cwFilterState.blue = false;
+          cwFilterState.star = false;
+          cwFilterState.led = false;
+          applyGuideCwFilter();
+        });
+      }
+      applyGuideCwFilter();
     }
 
     function renderAll() {
@@ -6192,6 +6536,11 @@
             state.ui.mobileModulesOpen = false;
             renderMobileModulesDrawer();
           }
+          // On narrow mobile screens, fold Bomb Params when jumping to a Solve Mode module so it isn't covered by the sticky header
+          if (window.innerWidth < 768 && state.ui.mode === 'easy' && !state.ui.edgeworkFolded) {
+            state.ui.edgeworkFolded = true;
+            renderEdgeworkFoldState();
+          }
           const baseSelector = btn.dataset.jump;
           if (baseSelector === '#top-edgework') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -6214,13 +6563,22 @@
       });
 
       // Theme Toggle Switch (Sun = Light, Moon = Dark)
+      try {
+        const savedTheme = localStorage.getItem('ktane-terminal-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') state.ui.theme = savedTheme;
+        const savedMode = localStorage.getItem('ktane-terminal-mode');
+        if (savedMode === 'guide' || savedMode === 'easy') state.ui.mode = savedMode;
+      } catch (_) {}
+
       document.getElementById('btn-theme-light').addEventListener('click', () => {
         state.ui.theme = 'light';
+        try { localStorage.setItem('ktane-terminal-theme', 'light'); } catch (_) {}
         renderThemeSwitch();
       });
 
       document.getElementById('btn-theme-dark').addEventListener('click', () => {
         state.ui.theme = 'dark';
+        try { localStorage.setItem('ktane-terminal-theme', 'dark'); } catch (_) {}
         renderThemeSwitch();
       });
 
@@ -6233,11 +6591,13 @@
       // Easy Mode / Guide Only Switch
       document.getElementById('btn-mode-easy').addEventListener('click', () => {
         state.ui.mode = 'easy';
+        try { localStorage.setItem('ktane-terminal-mode', 'easy'); } catch (_) {}
         renderModeSwitch();
       });
 
       document.getElementById('btn-mode-guide').addEventListener('click', () => {
         state.ui.mode = 'guide';
+        try { localStorage.setItem('ktane-terminal-mode', 'guide'); } catch (_) {}
         renderModeSwitch();
       });
 
@@ -6351,9 +6711,25 @@
         renderWhosOnFirst();
       });
 
+      wofDisplaySearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          state.whosOnFirst.displayFilter = '';
+          wofDisplaySearch.value = '';
+          renderWhosOnFirst();
+        }
+      });
+
       wofButtonSearch.addEventListener('input', (e) => {
         state.whosOnFirst.buttonFilter = e.target.value;
         renderWhosOnFirst();
+      });
+
+      wofButtonSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          state.whosOnFirst.buttonFilter = '';
+          wofButtonSearch.value = '';
+          renderWhosOnFirst();
+        }
       });
 
       document.getElementById('btn-wof-clear').addEventListener('click', () => {
@@ -6364,6 +6740,7 @@
         wofDisplaySearch.value = '';
         wofButtonSearch.value = '';
         renderWhosOnFirst();
+        wofDisplaySearch.focus();
       });
 
       document.getElementById('btn-memory-clear').addEventListener('click', () => {
@@ -6394,6 +6771,14 @@
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           commitMorseBuffer();
+        } else if (e.key === 'Escape') {
+          if (state.morseCode.autoCommitTimer) {
+            clearTimeout(state.morseCode.autoCommitTimer);
+            state.morseCode.autoCommitTimer = null;
+          }
+          state.morseCode.buffer = '';
+          morseInput.value = '';
+          renderMorseCode();
         }
       });
 
@@ -6458,6 +6843,11 @@
         }
       });
 
+      document.getElementById('btn-comp-wires-undo').addEventListener('click', () => {
+        state.complicatedWires.wires.pop();
+        renderComplicatedWires();
+      });
+
       document.getElementById('btn-comp-wires-clear').addEventListener('click', () => {
         state.complicatedWires.draft = {
           red: false,
@@ -6470,27 +6860,12 @@
       });
 
       // Wire Sequences controls
-      document.getElementById('btn-wire-seq-add').addEventListener('click', () => {
-        const { draftColor, draftLetter, history } = state.wireSequences;
-        const countForColor = history.filter((entry) => entry.color === draftColor).length;
-        if (countForColor < 9) {
-          state.wireSequences.history.push({
-            id: state.wireSequences.nextId++,
-            color: draftColor,
-            letter: draftLetter,
-          });
-          renderWireSequences();
-        }
-      });
-
       document.getElementById('btn-wire-seq-undo').addEventListener('click', () => {
         state.wireSequences.history.pop();
         renderWireSequences();
       });
 
       document.getElementById('btn-wire-seq-clear').addEventListener('click', () => {
-        state.wireSequences.draftColor = 'red';
-        state.wireSequences.draftLetter = 'A';
         state.wireSequences.history = [];
         renderWireSequences();
       });
@@ -6588,6 +6963,24 @@
       });
 
       renderAll();
+
+      // Floating Back-to-Top button visibility & scroll handler
+      const backToTopBtn = document.getElementById('btn-back-to-top');
+      if (backToTopBtn) {
+        const updateBackToTop = () => {
+          const show = window.scrollY > 300;
+          backToTopBtn.classList.toggle('opacity-0', !show);
+          backToTopBtn.classList.toggle('pointer-events-none', !show);
+          backToTopBtn.classList.toggle('translate-y-2', !show);
+          backToTopBtn.classList.toggle('opacity-100', show);
+          backToTopBtn.classList.toggle('translate-y-0', show);
+        };
+        window.addEventListener('scroll', updateBackToTop, { passive: true });
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        updateBackToTop();
+      }
     });
   </script>
 </body>
