@@ -73,6 +73,12 @@
     html.light #top-edgework { background-color: rgba(255, 255, 255, 0.96); border-color: #e4e4e7; }
     html.light #top-edgework > div:first-child { border-color: #e4e4e7; }
     html.light #top-edgework nav { background-color: rgba(244, 244, 245, 0.96); }
+    html.light #btn-toggle-edgework { background-color: #ffffff !important; }
+    html.light #btn-toggle-edgework:hover { background-color: #fafafa !important; }
+    html.light #btn-toggle-edgework .edgework-seam-line { background-color: #e4e4e7 !important; }
+    html.light #btn-toggle-edgework:hover .edgework-seam-line { background-color: rgba(217, 119, 6, 0.55) !important; }
+    html.light #btn-toggle-edgework .edgework-seam-icon { color: #71717a !important; }
+    html.light #btn-toggle-edgework:hover .edgework-seam-icon { color: #b45309 !important; }
     html.light h1, html.light h2, html.light h3, html.light h4 { color: #09090b; }
     html.light .bg-zinc-950,
     html.light .bg-zinc-950\/95,
@@ -246,20 +252,20 @@
   <header id="top-edgework" class="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800 shadow-2xl">
     
     <!-- Top Section: Title Banner + Mode Switch + Collapsible Bomb Parameters -->
-    <div class="max-w-6xl mx-auto px-4 py-2.5 space-y-2.5 border-b border-zinc-800/90">
+    <div id="top-edgework-banner" class="max-w-6xl mx-auto px-4 pt-2.5 pb-2.5 space-y-2.5 border-b border-zinc-800/90">
       
-      <!-- Top Title, Compact Summary (when folded), Mode Switch, Fold Button & Reset -->
+      <!-- Top Title, Inline Summary (when folded on narrow screens), Reset, Theme & Mode Switch -->
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <div>
-            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-zinc-100 leading-none">
-              DEVOID'S KTaNE DEFUSAL TERMINAL
-            </h1>
-            <p class="text-[11px] text-zinc-400 mt-0.5">Manual V1 (241) • Bomb Parameters &amp; All 12 Vanilla Modules</p>
-          </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-zinc-100 leading-none">
+            DEVOID'S KTaNE DEFUSAL TERMINAL
+          </h1>
+          <p class="text-[11px] text-zinc-400 mt-0.5">Manual V1 (241) • Bomb Parameters &amp; All 12 Vanilla Modules</p>
+        </div>
 
-          <!-- Compact Bomb Parameters Summary Badge (shown when folded in Easy Mode) -->
-          <div id="edgework-folded-summary" class="hidden items-center gap-1.5 ml-1 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 font-mono text-[11px] text-zinc-300">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Compact Bomb Parameters Summary Badge (inline with controls when folded on < lg screens) -->
+          <div id="edgework-folded-summary" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 font-mono text-[11px] text-zinc-300">
             <span id="summary-serial-tag" class="text-zinc-400">SN: ?</span>
             <span class="text-zinc-600">•</span>
             <span id="summary-bat-tag" class="text-amber-400 font-bold">0 BAT</span>
@@ -268,23 +274,9 @@
             <span class="text-zinc-600">•</span>
             <span id="summary-port-tag" class="text-zinc-400">NO PAR</span>
           </div>
-        </div>
 
-        <div class="flex flex-wrap items-center gap-2">
           <!-- Easy Mode Controls (Reserve space when hidden so Mode Switch never shifts) -->
           <div id="easy-header-controls" class="invisible pointer-events-none flex items-center gap-2">
-            <button
-              id="btn-toggle-edgework"
-              type="button"
-              aria-expanded="true"
-              class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-amber-300 border border-zinc-700 text-xs font-bold tracking-wide transition cursor-pointer flex items-center gap-1.5"
-            >
-              <svg id="edgework-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-              </svg>
-              <span id="edgework-toggle-label">Fold Bomb Params</span>
-            </button>
-
             <button
               id="btn-reset-bomb"
               type="button"
@@ -341,100 +333,138 @@
         </div>
       </div>
 
-      <!-- Fold-up Edgework Controls Grid -->
-      <div id="edgework-collapsible-panel" class="grid grid-cols-1 md:grid-cols-12 gap-2.5 pt-0.5">
-        
-        <!-- 1. Serial Number & Quick Parity/Vowel Toggles (5 cols) -->
-        <div class="md:col-span-5 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5 flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between gap-2">
-            <label for="serial-input" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-              Serial Number
-            </label>
-            <div class="flex items-center gap-1.5">
-              <span id="badge-serial-parity" class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700">
-                ODD/EVEN: ?
-              </span>
-              <span id="badge-serial-vowel" class="font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700">
-                VOWEL: ?
-              </span>
+      <!-- Compact Vanilla Edgework Ribbon (1 row on lg+, 2 compact rows & foldable below lg) -->
+      <div id="edgework-collapsible-panel" class="space-y-1.5">
+        <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-2.5 py-1.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-1.5 lg:gap-2.5">
+
+          <!-- Group 1 (Mobile Row 1): Serial Number + Batteries -->
+          <div class="flex items-center justify-between lg:justify-start gap-2 lg:gap-3 flex-wrap sm:flex-nowrap">
+            <!-- Serial + Self-Indicating Odd/Even & Vowel Toggles -->
+            <div class="flex items-center gap-1.5 min-w-0">
+              <label for="serial-input" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 shrink-0">
+                SN
+              </label>
+              <input
+                id="serial-input"
+                type="text"
+                maxlength="8"
+                placeholder="A7K92B"
+                autocomplete="off"
+                class="w-20 sm:w-24 bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 rounded-md px-2 py-1 font-mono text-xs font-bold uppercase tracking-widest text-zinc-100 placeholder-zinc-600 outline-none"
+              />
+              <button
+                id="btn-toggle-odd"
+                type="button"
+                title="Toggle Last Digit Odd/Even"
+                class="shrink-0 px-2 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 font-mono text-[11px] font-bold text-zinc-300 transition cursor-pointer"
+              >
+                Odd?
+              </button>
+              <button
+                id="btn-toggle-vowel"
+                type="button"
+                title="Toggle Vowel presence (A, E, I, O, U)"
+                class="shrink-0 px-2 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 font-mono text-[11px] font-bold text-zinc-300 transition cursor-pointer"
+              >
+                Vwl?
+              </button>
+            </div>
+
+            <span class="hidden lg:block w-px h-5 bg-zinc-800 shrink-0"></span>
+
+            <!-- Batteries Stepper -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">BAT</span>
+              <button
+                id="btn-bat-dec"
+                type="button"
+                aria-label="Decrease battery count"
+                class="w-6 h-6 rounded-md bg-zinc-800 hover:bg-zinc-700 active:scale-95 border border-zinc-700 font-mono text-sm font-black text-zinc-200 transition cursor-pointer flex items-center justify-center"
+              >
+                −
+              </button>
+              <span id="battery-count" class="font-mono text-sm font-black text-white w-5 text-center">0</span>
+              <button
+                id="btn-bat-inc"
+                type="button"
+                aria-label="Increase battery count"
+                class="w-6 h-6 rounded-md bg-zinc-800 hover:bg-zinc-700 active:scale-95 border border-zinc-700 font-mono text-sm font-black text-zinc-200 transition cursor-pointer flex items-center justify-center"
+              >
+                +
+              </button>
+              <span id="battery-status-hint" class="hidden sm:inline font-mono text-[10px] font-bold text-amber-400 ml-0.5"></span>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <input
-              id="serial-input"
-              type="text"
-              maxlength="8"
-              placeholder="e.g. A7K92B"
-              autocomplete="off"
-              class="w-full bg-zinc-950 border border-zinc-700 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 rounded-lg px-2.5 py-1.5 font-mono text-sm font-bold uppercase tracking-widest text-zinc-100 placeholder-zinc-600 outline-none"
-            />
+          <span class="hidden lg:block w-px h-5 bg-zinc-800 shrink-0"></span>
+
+          <!-- Group 2 (Mobile Row 2): Priority Indicators (CAR, FRK) + Parallel Port + More Toggle -->
+          <div class="flex items-center justify-between lg:justify-end gap-2 pt-1.5 border-t border-zinc-800/80 lg:pt-0 lg:border-t-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="flex items-center gap-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-0.5" title="Tap: Off → Lit → Unlit">IND</span>
+                <div id="indicator-priority-grid" class="flex items-center gap-1">
+                  <!-- CAR & FRK populated by JS -->
+                </div>
+              </div>
+
+              <span class="hidden lg:block w-px h-5 bg-zinc-800 shrink-0"></span>
+
+              <div class="flex items-center gap-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 mr-0.5">PORT</span>
+                <div id="ports-priority-grid" class="flex items-center gap-1">
+                  <!-- Parallel populated by JS -->
+                </div>
+              </div>
+            </div>
+
             <button
-              id="btn-toggle-odd"
+              id="btn-toggle-more-edgework"
               type="button"
-              title="Manually toggle Last Digit Odd/Even"
-              class="shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 font-mono text-xs font-bold text-zinc-200 transition cursor-pointer"
+              aria-expanded="false"
+              title="Show/hide non-vanilla indicators and ports"
+              class="shrink-0 px-2 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 font-mono text-[11px] font-bold text-zinc-300 transition cursor-pointer"
             >
-              Odd/Even
-            </button>
-            <button
-              id="btn-toggle-vowel"
-              type="button"
-              title="Manually toggle Vowel presence (A, E, I, O, U)"
-              class="shrink-0 px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 font-mono text-xs font-bold text-zinc-200 transition cursor-pointer"
-            >
-              Vowel
+              + More
             </button>
           </div>
         </div>
 
-        <!-- 2. Batteries Stepper (2 cols) -->
-        <div class="md:col-span-2 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5 flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Batteries</span>
-            <span id="battery-status-hint" class="font-mono text-[10px] font-bold text-amber-400">TOTAL</span>
+        <!-- Optional Extra Indicators & Ports Drawer (toggled via + More) -->
+        <div id="edgework-extra-drawer" class="hidden bg-zinc-900/70 border border-zinc-800 rounded-xl px-2.5 py-2 flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Other Ind <span class="font-normal">(Off → Lit → Unlit)</span>:</span>
+            <div id="indicator-extra-grid" class="flex flex-wrap gap-1">
+              <!-- Remaining 8 indicators populated by JS -->
+            </div>
           </div>
-          <div class="flex items-center justify-between gap-1.5">
-            <button
-              id="btn-bat-dec"
-              type="button"
-              aria-label="Decrease battery count"
-              class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:scale-95 border border-zinc-700 font-mono text-base font-black text-zinc-200 transition cursor-pointer"
-            >
-              −
-            </button>
-            <span id="battery-count" class="font-mono text-lg font-black text-white">0</span>
-            <button
-              id="btn-bat-inc"
-              type="button"
-              aria-label="Increase battery count"
-              class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 active:scale-95 border border-zinc-700 font-mono text-base font-black text-zinc-200 transition cursor-pointer"
-            >
-              +
-            </button>
-          </div>
-        </div>
-
-        <!-- 3. Indicators & Ports (5 cols) -->
-        <div class="md:col-span-5 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5 flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-              Indicators <span class="text-[10px] font-normal text-zinc-500">(Tap: Off → Lit → Unlit)</span>
-            </span>
-          </div>
-          <div id="indicator-grid" class="flex flex-wrap gap-1">
-            <!-- Populated by JS -->
-          </div>
-          <div class="pt-1 border-t border-zinc-800/80 flex flex-wrap items-center gap-1">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Ports:</span>
-            <div id="ports-grid" class="flex flex-wrap gap-1">
-              <!-- Populated by JS -->
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 mr-1">Other Ports:</span>
+            <div id="ports-extra-grid" class="flex flex-wrap gap-1">
+              <!-- Remaining 5 ports populated by JS -->
             </div>
           </div>
         </div>
-
       </div>
     </div>
+
+    <!-- Full-Width Hairline Seam Fold Toggle (Solve Mode only) -->
+    <button
+      id="btn-toggle-edgework"
+      type="button"
+      aria-expanded="true"
+      aria-label="Fold Bomb Parameters"
+      title="Fold Bomb Parameters"
+      class="hidden group w-full bg-zinc-950/95 hover:bg-zinc-900/90 transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
+    >
+      <span class="max-w-6xl mx-auto px-4 py-1 flex items-center gap-3">
+        <span class="edgework-seam-line flex-1 h-px bg-zinc-800 group-hover:bg-amber-500/60 transition-colors"></span>
+        <svg id="edgework-chevron" class="edgework-seam-icon w-3.5 h-3.5 text-zinc-500 group-hover:text-amber-400 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+        <span class="edgework-seam-line flex-1 h-px bg-zinc-800 group-hover:bg-amber-500/60 transition-colors"></span>
+      </span>
+    </button>
 
     <!-- Persistent Module Quick-Jump Bar (Mobile Dropdown + Desktop 2-Row Wrap Layout) -->
     <nav aria-label="Module Quick Navigation" class="bg-zinc-900/95">
@@ -469,14 +499,6 @@
 
         <!-- Mobile-Only Dropdown Menu of Module Links -->
         <div id="mobile-modules-drawer" class="hidden md:hidden grid-cols-2 gap-1.5 pt-1.5 pb-0.5 border-t border-zinc-800/80">
-          <button
-            id="btn-jump-bomb-params-mobile"
-            type="button"
-            data-jump="#top-edgework"
-            class="jump-btn px-2.5 py-2 rounded-md bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-bold text-left transition cursor-pointer"
-          >
-            Bomb Params
-          </button>
           <button type="button" data-jump="#module-simple-wires" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Simple Wires</button>
           <button type="button" data-jump="#module-the-button" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">The Button</button>
           <button type="button" data-jump="#module-keypads" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Keypad</button>
@@ -491,17 +513,8 @@
           <button type="button" data-jump="#module-needys" class="jump-btn px-2.5 py-2 rounded-md bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-300 border border-rose-500/40 text-xs font-bold text-left transition cursor-pointer">Needys</button>
         </div>
 
-        <!-- Desktop Row 1: Bomb Params (Easy Mode) & First 6 Modules -->
+        <!-- Desktop Row 1: First 6 Modules -->
         <div class="hidden md:flex flex-wrap items-center gap-1.5">
-          <button
-            id="btn-jump-bomb-params"
-            type="button"
-            data-jump="#top-edgework"
-            class="jump-btn shrink-0 px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 border border-zinc-700 text-xs font-bold transition cursor-pointer"
-          >
-            Bomb Params
-          </button>
-
           <button
             type="button"
             data-jump="#module-simple-wires"
@@ -2485,6 +2498,7 @@
         mode: 'guide', // 'guide' (default) | 'easy'
         theme: 'dark', // 'dark' (default) | 'light'
         edgeworkFolded: false,
+        edgeworkMoreOpen: false,
         natoOpen: false,
         mobileModulesOpen: false,
       },
@@ -2572,18 +2586,18 @@
       const raw = state.edgework.serialText.trim().toUpperCase();
       const digits = raw.match(/\d/g);
       let isOdd = null;
-      if (digits && digits.length > 0) {
+      if (state.edgework.serialOddOverride !== null) {
+        isOdd = state.edgework.serialOddOverride;
+      } else if (digits && digits.length > 0) {
         const lastDigit = parseInt(digits[digits.length - 1], 10);
         isOdd = lastDigit % 2 === 1;
-      } else if (state.edgework.serialOddOverride !== null) {
-        isOdd = state.edgework.serialOddOverride;
       }
 
       let hasVowel = null;
-      if (raw.length > 0) {
-        hasVowel = /[AEIOU]/.test(raw);
-      } else if (state.edgework.serialVowelOverride !== null) {
+      if (state.edgework.serialVowelOverride !== null) {
         hasVowel = state.edgework.serialVowelOverride;
+      } else if (raw.length > 0) {
+        hasVowel = /[AEIOU]/.test(raw);
       }
 
       return { isOdd, hasVowel, raw };
@@ -2974,35 +2988,39 @@
     // =========================================================================
     function renderEdgework() {
       const serial = getSerialAnalysis();
-      const parityBadge = document.getElementById('badge-serial-parity');
-      const vowelBadge = document.getElementById('badge-serial-vowel');
+      const oddBtn = document.getElementById('btn-toggle-odd');
+      const vowelBtn = document.getElementById('btn-toggle-vowel');
 
-      if (serial.isOdd === true) {
-        parityBadge.textContent = 'LAST DIGIT: ODD';
-        parityBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold';
-      } else if (serial.isOdd === false) {
-        parityBadge.textContent = 'LAST DIGIT: EVEN';
-        parityBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 font-bold';
-      } else {
-        parityBadge.textContent = 'ODD/EVEN: ?';
-        parityBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700';
+      if (oddBtn) {
+        if (serial.isOdd === true) {
+          oddBtn.textContent = 'ODD';
+          oddBtn.className = 'shrink-0 px-2 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 font-mono text-[11px] font-bold transition cursor-pointer';
+        } else if (serial.isOdd === false) {
+          oddBtn.textContent = 'EVEN';
+          oddBtn.className = 'shrink-0 px-2 py-1 rounded-md bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/50 font-mono text-[11px] font-bold transition cursor-pointer';
+        } else {
+          oddBtn.textContent = 'Odd?';
+          oddBtn.className = 'shrink-0 px-2 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700 font-mono text-[11px] font-bold transition cursor-pointer';
+        }
       }
 
-      if (serial.hasVowel === true) {
-        vowelBadge.textContent = 'VOWEL: YES';
-        vowelBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold';
-      } else if (serial.hasVowel === false) {
-        vowelBadge.textContent = 'VOWEL: NO';
-        vowelBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-600 font-bold';
-      } else {
-        vowelBadge.textContent = 'VOWEL: ?';
-        vowelBadge.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 border border-zinc-700';
+      if (vowelBtn) {
+        if (serial.hasVowel === true) {
+          vowelBtn.textContent = 'VWL';
+          vowelBtn.className = 'shrink-0 px-2 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/50 font-mono text-[11px] font-bold transition cursor-pointer';
+        } else if (serial.hasVowel === false) {
+          vowelBtn.textContent = 'NO VWL';
+          vowelBtn.className = 'shrink-0 px-2 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-600 font-mono text-[11px] font-bold transition cursor-pointer';
+        } else {
+          vowelBtn.textContent = 'Vwl?';
+          vowelBtn.className = 'shrink-0 px-2 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700 font-mono text-[11px] font-bold transition cursor-pointer';
+        }
       }
 
-      // Folded Header Summary Pill
+      // Folded Header Summary Pill (shown when folded on < lg screens)
       const parityShort = serial.isOdd === true ? 'ODD' : serial.isOdd === false ? 'EVEN' : '?';
-      const vowelShort = serial.hasVowel === true ? 'VOWEL' : serial.hasVowel === false ? 'NO-VOWEL' : '?';
-      document.getElementById('summary-serial-tag').textContent = `SN: ${parityShort} / ${vowelShort}`;
+      const vowelShort = serial.hasVowel === true ? 'VWL' : serial.hasVowel === false ? 'NO-VWL' : '?';
+      document.getElementById('summary-serial-tag').textContent = `SN: ${parityShort}/${vowelShort}`;
       document.getElementById('summary-bat-tag').textContent = `${state.edgework.batteries} BAT`;
 
       const litList = INDICATORS_LIST.filter((ind) => state.edgework.indicators[ind] === 'lit');
@@ -3012,19 +3030,20 @@
       const summaryPortTag = document.getElementById('summary-port-tag');
       if (summaryPortTag) {
         const hasPar = state.edgework.ports.has('Parallel');
-        summaryPortTag.textContent = hasPar ? 'PARALLEL' : 'NO PAR';
+        summaryPortTag.textContent = hasPar ? 'PAR' : 'NO PAR';
         summaryPortTag.className = hasPar ? 'text-sky-300 font-bold' : 'text-zinc-400';
       }
 
       // Battery Readout
       const bats = state.edgework.batteries;
       document.getElementById('battery-count').textContent = bats;
-      document.getElementById('battery-status-hint').textContent =
-        bats > 2 ? '>2 (FRK)' : bats > 1 ? '>1 (DET)' : 'TOTAL';
+      const batHint = document.getElementById('battery-status-hint');
+      if (batHint) {
+        batHint.textContent = bats > 2 ? '>2' : bats > 1 ? '>1' : '';
+      }
 
-      // Indicators Grid
-      const indGrid = document.getElementById('indicator-grid');
-      indGrid.innerHTML = INDICATORS_LIST.map((label) => {
+      // Indicators Rendering Helper (Priority: CAR, FRK; Extra: remaining 8)
+      const renderIndBtn = (label) => {
         const st = state.edgework.indicators[label] || 'off';
         const isPriority = label === 'CAR' || label === 'FRK';
         let classes = 'px-2 py-1 rounded-md font-mono text-[11px] font-bold border transition cursor-pointer select-none ';
@@ -3040,40 +3059,92 @@
         }
 
         const dot = st === 'lit' ? '● ' : st === 'unlit' ? '○ ' : '';
-        return `<button type="button" data-ind="${label}" class="${classes}">${dot}${label}</button>`;
-      }).join('');
+        return `<button type="button" data-ind="${label}" title="Tap: Off → Lit → Unlit" class="${classes}">${dot}${label}</button>`;
+      };
 
-      indGrid.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const lbl = btn.dataset.ind;
-          const cur = state.edgework.indicators[lbl] || 'off';
-          const next = cur === 'off' ? 'lit' : cur === 'lit' ? 'unlit' : 'off';
-          state.edgework.indicators[lbl] = next;
-          renderAll();
+      const bindIndClicks = (container) => {
+        if (!container) return;
+        container.querySelectorAll('button[data-ind]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const lbl = btn.dataset.ind;
+            const cur = state.edgework.indicators[lbl] || 'off';
+            const next = cur === 'off' ? 'lit' : cur === 'lit' ? 'unlit' : 'off';
+            state.edgework.indicators[lbl] = next;
+            renderAll();
+          });
         });
-      });
+      };
 
-      // Ports Grid
-      const portsGrid = document.getElementById('ports-grid');
-      portsGrid.innerHTML = PORTS_LIST.map((port) => {
+      const priorityInds = ['CAR', 'FRK'];
+      const extraInds = INDICATORS_LIST.filter((i) => !priorityInds.includes(i));
+      const indPrioGrid = document.getElementById('indicator-priority-grid');
+      const indExtraGrid = document.getElementById('indicator-extra-grid');
+      if (indPrioGrid) {
+        indPrioGrid.innerHTML = priorityInds.map(renderIndBtn).join('');
+        bindIndClicks(indPrioGrid);
+      }
+      if (indExtraGrid) {
+        indExtraGrid.innerHTML = extraInds.map(renderIndBtn).join('');
+        bindIndClicks(indExtraGrid);
+      }
+
+      // Ports Rendering Helper (Priority: Parallel; Extra: remaining 5)
+      const renderPortBtn = (port) => {
         const active = state.edgework.ports.has(port);
         const cls = active
-          ? 'px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/50 text-[11px] font-semibold cursor-pointer'
-          : 'px-2 py-0.5 rounded bg-zinc-950 text-zinc-500 border border-zinc-800 hover:text-zinc-300 text-[11px] cursor-pointer';
+          ? 'px-2 py-1 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/50 font-mono text-[11px] font-bold cursor-pointer transition'
+          : 'px-2 py-1 rounded-md bg-zinc-950 text-zinc-400 border border-zinc-700 hover:text-zinc-200 font-mono text-[11px] font-semibold cursor-pointer transition';
         return `<button type="button" data-port="${port}" class="${cls}">${port}</button>`;
-      }).join('');
+      };
 
-      portsGrid.querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = btn.dataset.port;
-          if (state.edgework.ports.has(p)) {
-            state.edgework.ports.delete(p);
-          } else {
-            state.edgework.ports.add(p);
-          }
-          renderAll();
+      const bindPortClicks = (container) => {
+        if (!container) return;
+        container.querySelectorAll('button[data-port]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.port;
+            if (state.edgework.ports.has(p)) {
+              state.edgework.ports.delete(p);
+            } else {
+              state.edgework.ports.add(p);
+            }
+            renderAll();
+          });
         });
-      });
+      };
+
+      const priorityPorts = ['Parallel'];
+      const extraPorts = PORTS_LIST.filter((p) => !priorityPorts.includes(p));
+      const portsPrioGrid = document.getElementById('ports-priority-grid');
+      const portsExtraGrid = document.getElementById('ports-extra-grid');
+      if (portsPrioGrid) {
+        portsPrioGrid.innerHTML = priorityPorts.map(renderPortBtn).join('');
+        bindPortClicks(portsPrioGrid);
+      }
+      if (portsExtraGrid) {
+        portsExtraGrid.innerHTML = extraPorts.map(renderPortBtn).join('');
+        bindPortClicks(portsExtraGrid);
+      }
+
+      // "+ More" Extra Edgework Drawer Toggle State
+      const extraActiveCount =
+        extraInds.filter((i) => state.edgework.indicators[i] && state.edgework.indicators[i] !== 'off').length +
+        extraPorts.filter((p) => state.edgework.ports.has(p)).length;
+      const moreBtn = document.getElementById('btn-toggle-more-edgework');
+      const extraDrawer = document.getElementById('edgework-extra-drawer');
+      const moreOpen = state.ui.edgeworkMoreOpen;
+
+      if (extraDrawer) {
+        extraDrawer.classList.toggle('hidden', !moreOpen);
+        extraDrawer.classList.toggle('flex', moreOpen);
+      }
+      if (moreBtn) {
+        moreBtn.setAttribute('aria-expanded', String(moreOpen));
+        const badge = extraActiveCount > 0 ? ` (${extraActiveCount})` : '';
+        moreBtn.textContent = moreOpen ? '− Less' : `+ More${badge}`;
+        moreBtn.className = moreOpen
+          ? 'shrink-0 px-2 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 font-mono text-[11px] font-bold text-amber-300 transition cursor-pointer'
+          : 'shrink-0 px-2 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 font-mono text-[11px] font-bold text-zinc-300 transition cursor-pointer';
+      }
     }
 
     function renderSimpleWires() {
@@ -4818,27 +4889,41 @@
 
     function renderEdgeworkFoldState() {
       const isGuide = state.ui.mode === 'guide';
-      const folded = state.ui.edgeworkFolded || isGuide;
+      // Wide screens (>= lg / 1024px) fit the Vanilla Ribbon on 1 row, so no folding is needed.
+      // Below lg (< 1024px) it wraps to 2 rows and becomes foldable via the D2 hairline seam.
+      const canFold = !isGuide && window.innerWidth < 1024;
+      const folded = isGuide || (canFold && state.ui.edgeworkFolded);
+      const banner = document.getElementById('top-edgework-banner');
       const panel = document.getElementById('edgework-collapsible-panel');
       const summary = document.getElementById('edgework-folded-summary');
-      const label = document.getElementById('edgework-toggle-label');
       const chevron = document.getElementById('edgework-chevron');
       const toggleBtn = document.getElementById('btn-toggle-edgework');
       const easyControls = document.getElementById('easy-header-controls');
 
       panel.classList.toggle('hidden', folded);
-      summary.classList.toggle('hidden', !folded || isGuide);
-      summary.classList.toggle('inline-flex', folded && !isGuide);
+      summary.classList.toggle('hidden', !canFold || !folded);
+      summary.classList.toggle('inline-flex', canFold && folded);
+      if (banner) {
+        banner.classList.toggle('border-b', !canFold);
+        banner.classList.toggle('pb-2.5', !canFold);
+        banner.classList.toggle('pb-1.5', canFold);
+      }
       if (easyControls) {
         easyControls.classList.toggle('hidden', isGuide);
         easyControls.classList.toggle('md:flex', isGuide);
         easyControls.classList.toggle('invisible', isGuide);
         easyControls.classList.toggle('pointer-events-none', isGuide);
       }
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('hidden', !canFold);
+        toggleBtn.classList.toggle('block', canFold);
+        const actionText = folded ? 'Expand Bomb Parameters' : 'Fold Bomb Parameters';
+        toggleBtn.setAttribute('aria-label', actionText);
+        toggleBtn.setAttribute('title', actionText);
+        toggleBtn.setAttribute('aria-expanded', String(!folded));
+      }
 
-      label.textContent = folded ? 'Unfold Bomb Params' : 'Fold Bomb Params';
       chevron.classList.toggle('rotate-180', folded);
-      toggleBtn.setAttribute('aria-expanded', String(!folded));
     }
 
     function renderNatoDrawer() {
@@ -5387,8 +5472,6 @@
       const guideBtn = document.getElementById('btn-mode-guide');
       const easyMain = document.getElementById('easy-mode-workspace');
       const guideMain = document.getElementById('guide-only-workspace');
-      const bombParamsJumpBtn = document.getElementById('btn-jump-bomb-params');
-      const bombParamsJumpBtnMobile = document.getElementById('btn-jump-bomb-params-mobile');
 
       easyBtn.className = isEasy
         ? 'w-20 py-1 rounded-md text-xs font-extrabold tracking-wide text-center transition cursor-pointer bg-amber-500 text-zinc-950 shadow'
@@ -5397,13 +5480,6 @@
       guideBtn.className = !isEasy
         ? 'w-20 py-1 rounded-md text-xs font-extrabold tracking-wide text-center transition cursor-pointer bg-sky-400 text-zinc-950 shadow'
         : 'w-20 py-1 rounded-md text-xs font-extrabold tracking-wide text-center transition cursor-pointer text-zinc-400 hover:text-zinc-100';
-
-      if (bombParamsJumpBtn) {
-        bombParamsJumpBtn.classList.toggle('hidden', !isEasy);
-      }
-      if (bombParamsJumpBtnMobile) {
-        bombParamsJumpBtnMobile.classList.toggle('hidden', !isEasy);
-      }
 
       easyMain.classList.toggle('hidden', !isEasy);
       guideMain.classList.toggle('hidden', isEasy);
@@ -6616,15 +6692,11 @@
             state.ui.mobileModulesOpen = false;
             renderMobileModulesDrawer();
           }
+          const baseSelector = btn.dataset.jump;
           // On narrow mobile screens, fold Bomb Params when jumping to a Solve Mode module so it isn't covered by the sticky header
           if (window.innerWidth < 768 && state.ui.mode === 'easy' && !state.ui.edgeworkFolded) {
             state.ui.edgeworkFolded = true;
             renderEdgeworkFoldState();
-          }
-          const baseSelector = btn.dataset.jump;
-          if (baseSelector === '#top-edgework') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
           }
           const targetSelector = state.ui.mode === 'guide'
             ? baseSelector.replace('#module-', '#guide-')
@@ -6681,11 +6753,24 @@
         renderModeSwitch();
       });
 
-      // Fold / Unfold Edgework Drawer
+      // Fold / Unfold Edgework Drawer (active when < lg / 2-row layout)
       document.getElementById('btn-toggle-edgework').addEventListener('click', () => {
         state.ui.edgeworkFolded = !state.ui.edgeworkFolded;
         renderEdgeworkFoldState();
       });
+
+      window.addEventListener('resize', () => {
+        renderEdgeworkFoldState();
+      });
+
+      // Toggle "+ More" Non-Vanilla Edgework Drawer
+      const moreEdgeworkBtn = document.getElementById('btn-toggle-more-edgework');
+      if (moreEdgeworkBtn) {
+        moreEdgeworkBtn.addEventListener('click', () => {
+          state.ui.edgeworkMoreOpen = !state.ui.edgeworkMoreOpen;
+          renderEdgework();
+        });
+      }
 
       // Toggle NATO Phonetic Alphabet Drawer (Desktop & Mobile)
       document.getElementById('btn-toggle-nato').addEventListener('click', () => {
@@ -6995,6 +7080,7 @@
         state.edgework.batteries = 0;
         state.edgework.indicators = {};
         state.edgework.ports.clear();
+        state.ui.edgeworkMoreOpen = false;
         serialInput.value = '';
 
         state.simpleWires.wires = [];
