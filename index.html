@@ -259,12 +259,12 @@
     }
     /* Bulletproof round Button preview (always 1:1 circle, never pill/oval) */
     #visual-big-button {
-      width: 5.5rem !important;
-      height: 5.5rem !important;
-      min-width: 5.5rem !important;
-      max-width: 5.5rem !important;
-      min-height: 5.5rem !important;
-      max-height: 5.5rem !important;
+      width: 5rem !important;
+      height: 5rem !important;
+      min-width: 5rem !important;
+      max-width: 5rem !important;
+      min-height: 5rem !important;
+      max-height: 5rem !important;
       aspect-ratio: 1 / 1;
       border-radius: 9999px !important;
       flex-shrink: 0 !important;
@@ -856,9 +856,9 @@
         <div class="p-5 space-y-5">
 
           <!-- Live Visual Button + Interactive Edgework Readout -->
-          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4">
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 sm:p-4 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Simulated Button & Strip -->
-            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
               <div
                 id="visual-big-button"
                 class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 flex items-center justify-center text-center font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-lg transition-all select-none px-2"
@@ -876,13 +876,13 @@
             </div>
 
             <!-- Linked Bomb Parameters Quick Controls -->
-            <div class="flex-1 min-w-0 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5 sm:p-3 space-y-2 text-xs">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Bomb Params <span class="text-zinc-500 font-normal">(Tap to edit)</span></div>
+            <div class="flex-1 min-w-0 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2 sm:p-3 space-y-2 text-[11px] sm:text-xs">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400 truncate">Bomb Params <span class="hidden sm:inline text-zinc-500 font-normal">(Tap to edit)</span></div>
               <div class="flex items-center justify-between font-mono gap-1">
-                <span class="text-zinc-400">Batteries:</span>
-                <div class="flex items-center gap-1">
+                <span class="text-zinc-400 shrink-0"><span class="sm:hidden">Bat:</span><span class="hidden sm:inline">Batteries:</span></span>
+                <div class="flex items-center gap-0.5 sm:gap-1 shrink-0">
                   <button id="btn-local-bat-dec" type="button" aria-label="Decrease batteries" class="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-black flex items-center justify-center cursor-pointer">−</button>
-                  <span id="btn-edge-bat" class="font-bold text-amber-400 w-5 text-center">0</span>
+                  <span id="btn-edge-bat" class="font-bold text-amber-400 w-4 sm:w-5 text-center">0</span>
                   <button id="btn-local-bat-inc" type="button" aria-label="Increase batteries" class="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-black flex items-center justify-center cursor-pointer">+</button>
                 </div>
               </div>
@@ -1075,11 +1075,16 @@
             
             <!-- Strikes & Vowel Bar -->
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-3">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Current Bomb Strikes</span>
-                <span id="simon-vowel-pill" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">
+                <button
+                  id="simon-vowel-pill"
+                  type="button"
+                  title="Tap to toggle Serial Vowel (YES / NO)"
+                  class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-300 border border-zinc-700 transition cursor-pointer"
+                >
                   SERIAL VOWEL: ?
-                </span>
+                </button>
               </div>
 
               <div class="grid grid-cols-3 gap-2" id="simon-strikes-grid">
@@ -3696,13 +3701,13 @@
       const vowelPill = document.getElementById('simon-vowel-pill');
       if (serial.hasVowel === true) {
         vowelPill.textContent = 'SERIAL VOWEL: YES';
-        vowelPill.className = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        vowelPill.className = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 hover:bg-emerald-500/30 active:scale-95 text-emerald-300 border border-emerald-500/40 transition cursor-pointer';
       } else if (serial.hasVowel === false) {
         vowelPill.textContent = 'SERIAL VOWEL: NO';
-        vowelPill.className = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 border border-zinc-600';
+        vowelPill.className = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 active:scale-95 text-zinc-200 border border-zinc-600 transition cursor-pointer';
       } else {
-        vowelPill.textContent = 'SERIAL VOWEL: ? (SET ABOVE)';
-        vowelPill.className = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        vowelPill.textContent = 'SERIAL VOWEL: ? (TAP)';
+        vowelPill.className = 'font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 text-amber-300 border border-amber-500/40 transition cursor-pointer';
       }
 
       document.querySelectorAll('.simon-strike-btn').forEach((btn) => {
@@ -7280,6 +7285,12 @@
       document.getElementById('btn-keypad-clear').addEventListener('click', () => {
         state.keypads.selected = [];
         renderKeypads();
+      });
+
+      document.getElementById('simon-vowel-pill').addEventListener('click', () => {
+        const cur = getSerialAnalysis().hasVowel;
+        state.edgework.serialVowelOverride = cur === null ? true : !cur;
+        renderAll();
       });
 
       document.querySelectorAll('.simon-strike-btn').forEach((btn) => {
