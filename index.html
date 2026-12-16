@@ -133,16 +133,21 @@
     html.light .text-blue-200 { color: #1d4ed8 !important; }
     html.light .text-yellow-300,
     html.light .text-yellow-200 { color: #a16207 !important; }
+    html.light .text-purple-200,
     html.light .text-purple-300 { color: #6d28d9 !important; }
     html.light .border-t-amber-400 { border-top-color: #d97706 !important; }
     html.light .border-b-amber-400 { border-bottom-color: #d97706 !important; }
     html.light .border-l-amber-400 { border-left-color: #d97706 !important; }
     html.light .border-r-amber-400 { border-right-color: #d97706 !important; }
-    html.light .maze-start-dot { background-color: #0284c7 !important; border: 2px solid #09090b; }
+    html.light .maze-start-dot { background-color: #0284c7 !important; border: 1.5px solid #09090b !important; }
+    html.light .bg-emerald-950\/60,
+    html.light .bg-emerald-950\/50,
     html.light .bg-emerald-950\/45,
     html.light .bg-emerald-950\/40,
     html.light .bg-emerald-950\/35,
+    html.light .bg-emerald-950\/30,
     html.light .bg-emerald-950\/25 { background-color: #ecfdf5 !important; }
+    html.light .hover\:bg-emerald-950\/60:hover { background-color: #d1fae5 !important; }
     html.light .bg-amber-950\/40,
     html.light .bg-amber-950\/35,
     html.light .bg-amber-950\/30,
@@ -158,11 +163,21 @@
     html.light .bg-amber-500,
     html.light .bg-emerald-400,
     html.light .bg-emerald-500,
-    html.light .bg-sky-400 { color: #09090b !important; }
+    html.light .bg-sky-400,
+    html.light .bg-rose-400 { color: #09090b !important; }
     html.light .bg-red-600,
     html.light .bg-blue-600,
     html.light .bg-purple-600,
-    html.light .bg-rose-500 { color: #ffffff !important; }
+    html.light .bg-rose-500,
+    html.light .bg-rose-600 { color: #ffffff !important; }
+    html.light .bg-zinc-100 { background-color: #f4f4f5 !important; border-color: #a1a1aa !important; }
+    html.light .bg-zinc-100\/15,
+    html.light .bg-zinc-100\/20 { background-color: #f4f4f5 !important; border-color: #a1a1aa !important; }
+    html.light .wire-white-swatch { background-color: #ffffff !important; border: 1.5px solid #71717a !important; }
+    html.light #visual-button-strip.bg-white { background-color: #ffffff !important; border-color: #71717a !important; box-shadow: 0 0 10px rgba(113, 113, 122, 0.4) !important; }
+    html.light .bg-yellow-300 { background-color: #facc15 !important; border-color: #b45309 !important; box-shadow: 0 0 0 1px #b45309, 0 0 8px rgba(234, 179, 8, 0.5) !important; }
+    html.light #btn-morse-commit:disabled { background-color: #e4e4e7 !important; color: #71717a !important; border: 1px solid #d4d4d8 !important; }
+    html.light .ws-black-header { background-color: #18181b !important; color: #ffffff !important; border-color: #27272a !important; }
 
     /* Mobile overflow & grid-item shrink safety */
     body { overflow-x: clip; }
@@ -242,6 +257,13 @@
       border-radius: 9999px;
       flex-shrink: 0 !important;
     }
+    @keyframes morseCountdown {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+    .morse-countdown-active {
+      animation: morseCountdown 750ms linear forwards;
+    }
   </style>
 </head>
 <body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen selection:bg-amber-500/30 selection:text-amber-200">
@@ -252,20 +274,20 @@
   <header id="top-edgework" class="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800 shadow-2xl">
     
     <!-- Top Section: Title Banner + Mode Switch + Collapsible Bomb Parameters -->
-    <div id="top-edgework-banner" class="max-w-6xl mx-auto px-4 pt-2.5 pb-2.5 space-y-2.5 border-b border-zinc-800/90">
+    <div id="top-edgework-banner" class="max-w-6xl mx-auto px-4 pt-2 pb-2 sm:pt-2.5 sm:pb-2.5 space-y-2 sm:space-y-2.5 border-b border-zinc-800/90">
       
-      <!-- Top Title, Inline Summary (when folded on narrow screens), Reset, Theme & Mode Switch -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Top Title, Inline Summary (when folded on md+), Reset, Theme & Mode Switch -->
+      <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
         <div>
-          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-zinc-100 leading-none">
+          <h1 class="text-xs sm:text-base font-extrabold tracking-tight text-zinc-100 leading-none">
             DEVOID'S KTaNE DEFUSAL TERMINAL
           </h1>
-          <p class="text-[11px] text-zinc-400 mt-0.5">Manual V1 (241) • Bomb Parameters &amp; All 12 Vanilla Modules</p>
+          <p class="hidden sm:block text-[11px] text-zinc-400 mt-0.5">Manual V1 (241) • Bomb Parameters &amp; All 12 Vanilla Modules</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Compact Bomb Parameters Summary Badge (below controls on phones, inline left on md+) -->
-          <div id="edgework-folded-summary" class="hidden order-last md:order-first items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 font-mono text-[11px] text-zinc-300">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- Compact Bomb Parameters Summary Badge (md+ inline only; on < md it lives inside the fold bar) -->
+          <div id="edgework-folded-summary" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-700 font-mono text-[11px] text-zinc-300">
             <span id="summary-serial-tag" class="text-zinc-400">SN: ?</span>
             <span class="text-zinc-600">•</span>
             <span id="summary-bat-tag" class="text-amber-400 font-bold">0 BAT</span>
@@ -457,8 +479,9 @@
       title="Fold Bomb Parameters"
       class="hidden group w-full bg-zinc-950/95 hover:bg-zinc-900/90 transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
     >
-      <span class="max-w-6xl mx-auto px-4 py-1 flex items-center gap-3">
+      <span class="max-w-6xl mx-auto px-4 py-1 flex items-center gap-2.5">
         <span class="edgework-seam-line flex-1 h-px bg-zinc-800 group-hover:bg-amber-500/60 transition-colors"></span>
+        <span id="edgework-seam-summary" class="hidden font-mono text-[10px] font-semibold text-zinc-300 truncate max-w-[82vw]"></span>
         <svg id="edgework-chevron" class="edgework-seam-icon w-3.5 h-3.5 text-zinc-500 group-hover:text-amber-400 transition-all duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
         </svg>
@@ -478,7 +501,7 @@
             aria-expanded="false"
             class="px-3 py-1.5 rounded-md bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 text-amber-300 border border-amber-500/50 text-xs font-extrabold tracking-wide transition cursor-pointer flex items-center gap-1.5"
           >
-            <span>Module</span>
+            <span id="mobile-active-module-label">Simple Wires</span>
             <svg id="mobile-modules-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
@@ -498,7 +521,7 @@
         </div>
 
         <!-- Mobile-Only Dropdown Menu of Module Links -->
-        <div id="mobile-modules-drawer" class="hidden md:hidden grid-cols-2 gap-1.5 pt-1.5 pb-0.5 border-t border-zinc-800/80">
+        <div id="mobile-modules-drawer" class="hidden md:hidden grid-cols-2 gap-1.5 pt-1.5 pb-0.5 border-t border-zinc-800/80 max-h-[48vh] overflow-y-auto">
           <button type="button" data-jump="#module-simple-wires" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Simple Wires</button>
           <button type="button" data-jump="#module-the-button" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">The Button</button>
           <button type="button" data-jump="#module-keypads" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Keypad</button>
@@ -510,7 +533,7 @@
           <button type="button" data-jump="#module-wire-sequences" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Wire Seq.</button>
           <button type="button" data-jump="#module-passwords" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Passwords</button>
           <button type="button" data-jump="#module-maze" class="jump-btn px-2.5 py-2 rounded-md bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 text-amber-300 border border-amber-500/40 text-xs font-bold text-left transition cursor-pointer">Maze</button>
-          <button type="button" data-jump="#module-needys" class="jump-btn px-2.5 py-2 rounded-md bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-300 border border-rose-500/40 text-xs font-bold text-left transition cursor-pointer">Needys</button>
+          <button type="button" data-jump="#module-needys" class="jump-btn px-2.5 py-2 rounded-md bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-300 border border-rose-500/40 text-xs font-bold text-left transition cursor-pointer">Needy</button>
         </div>
 
         <!-- Desktop Row 1: First 6 Modules -->
@@ -611,7 +634,7 @@
             data-jump="#module-needys"
             class="jump-btn shrink-0 px-2.5 py-1 rounded-md bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-300 border border-rose-500/40 text-xs font-bold transition cursor-pointer"
           >
-            Needys
+            Needy
           </button>
 
           <button
@@ -628,14 +651,14 @@
         </div>
 
         <!-- Collapsible NATO Phonetic Alphabet Legend Drawer -->
-        <div id="nato-legend-drawer" class="hidden pt-1.5 pb-1 border-t border-zinc-800/80">
+        <div id="nato-legend-drawer" class="hidden pt-1.5 pb-1 border-t border-zinc-800/80 max-h-[48vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-[10px] font-bold uppercase tracking-wider text-sky-300">
               NATO Phonetic Alphabet Reference
             </span>
             <span class="text-[10px] font-mono text-zinc-500">Click NATO again to hide</span>
           </div>
-          <div id="nato-alphabet-grid" class="grid grid-cols-4 sm:grid-cols-7 md:grid-cols-9 lg:grid-cols-13 gap-1.5">
+          <div id="nato-alphabet-grid" class="grid grid-cols-3 sm:grid-cols-7 md:grid-cols-9 lg:grid-cols-[repeat(13,minmax(0,1fr))] gap-1.5">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -646,7 +669,7 @@
   <!-- ===================================================================== -->
   <!-- MAIN WORKSPACE: EASY MODE (INTERACTIVE SOLVERS)                       -->
   <!-- ===================================================================== -->
-  <main id="easy-mode-workspace" class="max-w-6xl mx-auto px-4 py-6">
+  <main id="easy-mode-workspace" class="max-w-6xl mx-auto px-4 pt-6 pb-16 sm:pb-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
       <!-- ================================================================= -->
@@ -674,10 +697,7 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <span id="wire-count-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-700">
-              0 / 6 Wires
-            </span>
+          <div class="flex items-center gap-2 shrink-0">
             <button
               id="btn-wires-undo"
               type="button"
@@ -734,7 +754,7 @@
                 data-add-wire="white"
                 class="wire-add-btn group flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-zinc-100/15 hover:bg-zinc-100/25 active:scale-95 border border-zinc-300/50 transition cursor-pointer"
               >
-                <span class="w-6 h-2.5 rounded-full bg-zinc-100 shadow-sm mb-1.5"></span>
+                <span class="wire-white-swatch w-6 h-2.5 rounded-full bg-zinc-100 shadow-sm mb-1.5"></span>
                 <span class="font-mono text-xs font-extrabold text-zinc-100">WHITE</span>
               </button>
 
@@ -751,8 +771,13 @@
 
           <!-- Visual Wire Rack -->
           <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Module Wire Rack</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Module Wire Rack</span>
+                <span id="wire-count-pill" class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-700">
+                  0 / 6 Wires
+                </span>
+              </div>
               <span class="text-[11px] text-zinc-500">Tap a wire to cycle color</span>
             </div>
 
@@ -789,7 +814,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">The Button</h3>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">The Button</h2>
               <p class="text-xs text-zinc-400">Select button <strong class="text-zinc-200">color</strong> and <strong class="text-zinc-200">label</strong></p>
             </div>
           </div>
@@ -805,40 +830,44 @@
 
         <div class="p-5 space-y-5">
 
-          <!-- Live Visual Button + Edgework Readout -->
-          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 flex items-center justify-between gap-4">
+          <!-- Live Visual Button + Interactive Edgework Readout -->
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4">
             <!-- Simulated Button & Strip -->
-            <div class="flex items-center gap-4">
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
               <div
                 id="visual-big-button"
-                class="w-24 h-24 rounded-full border-4 flex items-center justify-center text-center font-extrabold text-sm tracking-wider uppercase shadow-lg transition-all select-none px-2"
+                class="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 flex items-center justify-center text-center font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-lg transition-all select-none px-2"
               >
-                ABORT
+                —
               </div>
               <!-- Strip Indicator Bar -->
               <div class="flex flex-col items-center gap-1.5">
                 <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">Strip</span>
                 <div
                   id="visual-button-strip"
-                  class="w-4 h-20 rounded-full bg-zinc-900 border border-zinc-700 transition-all"
+                  class="w-4 h-16 sm:h-20 rounded-full bg-zinc-900 border border-zinc-700 transition-all"
                 ></div>
               </div>
             </div>
 
-            <!-- Linked Bomb Parameters Summary -->
-            <div class="flex-1 bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 space-y-1.5 text-xs">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Bomb Parameters</div>
-              <div class="flex items-center justify-between font-mono">
+            <!-- Linked Bomb Parameters Quick Controls -->
+            <div class="flex-1 min-w-0 bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5 sm:p-3 space-y-2 text-xs">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Bomb Params <span class="text-zinc-500 font-normal">(Tap to edit)</span></div>
+              <div class="flex items-center justify-between font-mono gap-1">
                 <span class="text-zinc-400">Batteries:</span>
-                <span id="btn-edge-bat" class="font-bold text-amber-400">0</span>
+                <div class="flex items-center gap-1">
+                  <button id="btn-local-bat-dec" type="button" aria-label="Decrease batteries" class="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-black flex items-center justify-center cursor-pointer">−</button>
+                  <span id="btn-edge-bat" class="font-bold text-amber-400 w-5 text-center">0</span>
+                  <button id="btn-local-bat-inc" type="button" aria-label="Increase batteries" class="w-5 h-5 rounded bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-200 font-black flex items-center justify-center cursor-pointer">+</button>
+                </div>
               </div>
-              <div class="flex items-center justify-between font-mono">
+              <div class="flex items-center justify-between font-mono gap-1">
                 <span class="text-zinc-400">Lit CAR:</span>
-                <span id="btn-edge-car" class="font-bold text-zinc-500">NO</span>
+                <button id="btn-local-car" type="button" class="px-2 py-0.5 rounded border font-bold text-[11px] transition cursor-pointer bg-zinc-950 border-zinc-700 text-zinc-500">NO</button>
               </div>
-              <div class="flex items-center justify-between font-mono">
+              <div class="flex items-center justify-between font-mono gap-1">
                 <span class="text-zinc-400">Lit FRK:</span>
-                <span id="btn-edge-frk" class="font-bold text-zinc-500">NO</span>
+                <button id="btn-local-frk" type="button" class="px-2 py-0.5 rounded border font-bold text-[11px] transition cursor-pointer bg-zinc-950 border-zinc-700 text-zinc-500">NO</button>
               </div>
             </div>
           </div>
@@ -912,7 +941,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Keypad</h3>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Keypad</h2>
               <p class="text-xs text-zinc-400">Select the <strong class="text-zinc-200">4 symbols</strong> shown on the keypad — incompatible symbols dim out automatically</p>
             </div>
           </div>
@@ -991,7 +1020,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Simon Says</h3>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Simon Says</h2>
               <p class="text-xs text-zinc-400">Tap each <strong class="text-zinc-200">flashing color</strong> in order to translate the exact press sequence</p>
             </div>
           </div>
@@ -1145,7 +1174,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Who's On First</h3>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Who's On First</h2>
               <p class="text-xs text-zinc-400">Step 1: Match <strong class="text-zinc-200">Display Word</strong> to read button (<strong class="text-amber-400">TL, TR, ML, MR, BL, BR</strong>) → Step 2: Select that <strong class="text-zinc-200">Button Label</strong></p>
             </div>
           </div>
@@ -1246,8 +1275,8 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Memory</h3>
-              <p class="text-xs text-zinc-400">Select the <strong class="text-zinc-200">Display Number</strong> at each stage — record <strong class="text-amber-300">Position &amp; Label</strong> for Stages 1–2, and <strong class="text-emerald-300">Label only</strong> for Stages 3–5</p>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Memory</h2>
+              <p class="text-xs text-zinc-400">Select the <strong class="text-zinc-200">Display Number</strong> at each stage — record <strong class="text-amber-300">Position &amp; Label</strong> for Stages 1–2, and <strong class="text-emerald-300">Label only</strong> for Stages 3–4</p>
             </div>
           </div>
 
@@ -1287,7 +1316,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Morse Code</h3>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Morse Code</h2>
               <p class="text-xs text-zinc-400">Tap <strong class="text-zinc-200">Dots (.) &amp; Dashes (-)</strong> (auto-adds after 0.75s pause) — matches words <strong class="text-amber-300">in any order</strong> &amp; lets you mute misheard letters</p>
             </div>
           </div>
@@ -1308,37 +1337,49 @@
             
             <!-- Dot / Dash Entry Box -->
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                   1. Enter Dots &amp; Dashes for Current Letter
                 </span>
-                <span class="text-[11px] font-mono text-amber-400/90">Auto-adds after 0.75s pause</span>
+                <button
+                  id="btn-morse-auto-toggle"
+                  type="button"
+                  title="Toggle automatic letter commit after 0.75s pause"
+                  class="shrink-0 px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 font-mono text-[10px] font-bold text-amber-300 transition cursor-pointer"
+                >
+                  Auto-add: ON (0.75s)
+                </button>
               </div>
 
               <!-- Live Morse Buffer + Decoded Letter Readout -->
-              <div class="flex items-center gap-2">
-                <input
-                  id="morse-code-input"
-                  type="text"
-                  maxlength="6"
-                  placeholder="e.g. ... or -.-"
-                  autocomplete="off"
-                  class="flex-1 min-w-0 bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl px-3 py-2.5 font-mono text-xl font-black tracking-[0.25em] text-amber-300 placeholder-zinc-600 outline-none"
-                />
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <input
+                    id="morse-code-input"
+                    type="text"
+                    maxlength="6"
+                    placeholder="... -.-"
+                    autocomplete="off"
+                    class="flex-1 min-w-0 bg-zinc-900 border border-zinc-700 focus:border-amber-400 rounded-xl px-3 py-2.5 font-mono text-xl font-black tracking-[0.25em] text-amber-300 placeholder-zinc-600 outline-none"
+                  />
 
-                <div id="morse-live-letter-badge" class="w-16 h-12 rounded-xl bg-zinc-900 border border-zinc-700 flex flex-col items-center justify-center shrink-0">
-                  <span class="text-[9px] font-mono uppercase text-zinc-500">Letter</span>
-                  <span id="morse-live-letter" class="font-mono text-xl font-black text-zinc-400">?</span>
+                  <div id="morse-live-letter-badge" class="w-14 sm:w-16 h-12 rounded-xl bg-zinc-900 border border-zinc-700 flex flex-col items-center justify-center shrink-0">
+                    <span class="text-[9px] font-mono uppercase text-zinc-500">Letter</span>
+                    <span id="morse-live-letter" class="font-mono text-xl font-black text-zinc-400">?</span>
+                  </div>
+
+                  <button
+                    id="btn-morse-commit"
+                    type="button"
+                    disabled
+                    class="h-12 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-zinc-800 disabled:text-zinc-600 text-zinc-950 font-extrabold text-xs uppercase tracking-wider transition cursor-pointer disabled:cursor-not-allowed shrink-0"
+                  >
+                    Add
+                  </button>
                 </div>
-
-                <button
-                  id="btn-morse-commit"
-                  type="button"
-                  disabled
-                  class="h-12 px-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-zinc-800 disabled:text-zinc-600 text-zinc-950 font-extrabold text-xs uppercase tracking-wider transition cursor-pointer disabled:cursor-not-allowed shrink-0"
-                >
-                  Add<br/>Letter
-                </button>
+                <div id="morse-auto-bar-wrap" class="h-1 w-full rounded-full bg-zinc-900 overflow-hidden opacity-0 transition-opacity">
+                  <div id="morse-auto-bar" class="h-full bg-amber-400 rounded-full"></div>
+                </div>
               </div>
 
               <!-- Big Touch-Friendly Dot / Dash / Backspace Pad -->
@@ -1444,12 +1485,15 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Complicated Wires</h3>
-              <p class="text-xs text-zinc-400">Configure up to <strong class="text-zinc-200">6 wires</strong> (Red, Blue, ★ Star, LED) to get one single relay sentence for all wires to cut</p>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Complicated Wires</h2>
+              <p class="text-xs text-zinc-400">Configure up to <strong class="text-zinc-200">6 wires</strong> (Red, Blue, ★ Star, LED) to get a single relay sentence for all wires to cut</p>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="comp-wires-header-params" class="inline-flex items-center gap-1 p-1 rounded-lg bg-zinc-900 border border-zinc-800 font-mono text-[11px]" title="Tap any button to toggle bomb parameters">
+              <!-- Populated dynamically -->
+            </div>
             <span id="comp-wires-count-pill" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-300 border border-zinc-700">
               0 / 6 Wires
             </span>
@@ -1470,28 +1514,17 @@
           </div>
         </div>
 
-        <div class="p-5 space-y-5">
+        <div class="p-5 space-y-4">
 
-          <!-- Top Bar: Linked Bomb Parameters Summary -->
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-zinc-950/80 border border-zinc-800 rounded-xl p-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Bomb Parameters:</span>
-              <div id="comp-wires-edgework-pills" class="flex flex-wrap gap-1.5">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-            <span class="text-[11px] text-zinc-500">Toggle attributes below, then click <strong class="text-amber-400">+ Add Wire</strong></span>
-          </div>
-
-          <!-- Wire Builder Staging Bar (Set Parameters First -> Click Add) -->
+          <!-- Wire Builder Staging Bar (Set Attributes First -> Click Add) -->
           <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
                 1. Configure Next Wire Attributes
               </span>
               <div class="flex items-center gap-2">
-                <span id="cw-draft-preview-label" class="font-mono text-[11px] text-zinc-400">
-                  White Wire (Plain)
+                <span id="cw-draft-preview-label" class="inline-flex items-center gap-1.5 font-mono text-xs">
+                  <span class="text-zinc-100 font-black">WHITE</span>
                 </span>
                 <span id="cw-draft-verdict-pill" class="font-mono text-[11px] font-black px-2 py-0.5 rounded bg-emerald-500 text-zinc-950">
                   ✂ CUT
@@ -1505,7 +1538,7 @@
                 <!-- Populated dynamically -->
               </div>
 
-              <!-- 4 Attribute Toggles -->
+              <!-- 4 Attribute Toggle Buttons -->
               <div id="cw-draft-toggles" class="grid grid-cols-4 gap-2 flex-1">
                 <!-- Populated dynamically -->
               </div>
@@ -1521,14 +1554,14 @@
             </div>
           </div>
 
+          <!-- Single-Sentence Relay Verdict Banner (Pinned Above Wire Cards) -->
+          <div id="comp-wires-result-box" class="rounded-xl border p-4 transition-all">
+            <!-- Populated dynamically -->
+          </div>
+
           <!-- Interactive 1-to-6 Wire Slots Grid -->
           <div id="comp-wires-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <!-- Populated dynamically by JS -->
-          </div>
-
-          <!-- Single-Sentence Relay Verdict Banner -->
-          <div id="comp-wires-result-box" class="rounded-xl border p-4 transition-all">
-            <!-- Populated dynamically -->
           </div>
 
         </div>
@@ -1554,7 +1587,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Wire Sequences</h3>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Wire Sequences</h2>
               <p class="text-xs text-zinc-400">Tap any <strong class="text-zinc-200">Color + Letter</strong> tile once to log it — each tile previews <strong class="text-emerald-300">CUT</strong> or <strong class="text-zinc-400">SKIP</strong> for that color's next occurrence</p>
             </div>
           </div>
@@ -1609,7 +1642,7 @@
                 </span>
               </div>
 
-              <div id="ws-history-list" class="space-y-1.5 flex-1">
+              <div id="ws-history-list" class="space-y-1.5 flex-1 max-h-[260px] overflow-y-auto pr-1">
                 <!-- Populated by JS -->
               </div>
             </div>
@@ -1638,7 +1671,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Passwords</h3>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Passwords</h2>
               <p class="text-xs text-zinc-400">Enter available letters for <strong class="text-amber-300">1st, 3rd &amp; 4th</strong> columns first (plus <strong class="text-zinc-200">2nd &amp; 5th</strong> if needed)</p>
             </div>
           </div>
@@ -1666,7 +1699,7 @@
                 <span class="text-[10px] font-mono text-zinc-400">Type all 6 letters per dial</span>
               </div>
 
-              <div class="grid grid-cols-3 gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                 <div class="space-y-1">
                   <label for="pw-col-0" class="flex items-center justify-between text-[11px] font-mono font-bold text-amber-300">
                     <span>1ST LETTER</span>
@@ -1802,7 +1835,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Maze</h3>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Maze</h2>
               <p class="text-xs text-zinc-400">1. Tap a <strong class="text-emerald-400">Green Circle</strong> to identify the maze → 2. Tap <strong class="text-rose-400">Red Triangle Goal</strong> → 3. Tap <strong class="text-sky-300">Start Position</strong></p>
             </div>
           </div>
@@ -1859,7 +1892,7 @@
                   Goal
                 </span>
                 <span class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 bg-white inline-block rounded-xs"></span>
+                  <span class="maze-start-dot w-2.5 h-2.5 bg-white inline-block rounded-sm"></span>
                   Start
                 </span>
               </div>
@@ -1910,7 +1943,7 @@
               </svg>
             </a>
             <div>
-              <h3 class="text-lg font-extrabold tracking-tight text-zinc-100">Needy Modules</h3>
+              <h2 class="text-lg font-extrabold tracking-tight text-zinc-100">Needy Modules</h2>
               <p class="text-xs text-zinc-400">Quick reference &amp; <strong class="text-amber-300">Knob</strong> left-bank LED solver</p>
             </div>
           </div>
@@ -1974,7 +2007,7 @@
           <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
               <div>
-                <h4 class="text-sm font-extrabold tracking-tight text-zinc-100">Knob</h4>
+                <h3 class="text-sm font-extrabold tracking-tight text-zinc-100">Knob</h3>
                 <p class="text-xs text-zinc-400">
                   Only the <strong class="text-amber-300">left 3×2 LED bank</strong> is needed • Dial orientation is <strong class="text-rose-300">relative to the “UP” label</strong> (which may be rotated)
                 </p>
@@ -2071,7 +2104,7 @@
   <!-- ===================================================================== -->
   <!-- GUIDE ONLY WORKSPACE: CLEAN MANUAL LOOKUP TABLES (NO SOLVER INPUTS)   -->
   <!-- ===================================================================== -->
-  <main id="guide-only-workspace" class="hidden max-w-6xl mx-auto px-4 py-6">
+  <main id="guide-only-workspace" class="hidden max-w-6xl mx-auto px-4 pt-6 pb-16 sm:pb-6">
     <div id="guide-only-content" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <!-- Populated cleanly on load by renderGuideOnly() -->
     </div>
@@ -2082,12 +2115,12 @@
     id="btn-back-to-top"
     type="button"
     aria-label="Back to top"
-    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-zinc-900/95 hover:bg-zinc-800 border border-amber-400/50 hover:border-amber-300 text-amber-300 hover:text-amber-200 font-mono text-xs font-bold shadow-xl shadow-black/50 backdrop-blur transition-all duration-200 opacity-0 pointer-events-none translate-y-2 cursor-pointer"
+    class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 inline-flex items-center gap-1.5 p-2.5 sm:px-3.5 sm:py-2 rounded-full bg-zinc-900/95 hover:bg-zinc-800 border border-amber-400/50 hover:border-amber-300 text-amber-300 hover:text-amber-200 font-mono text-xs font-bold shadow-xl shadow-black/50 backdrop-blur transition-all duration-200 opacity-0 pointer-events-none translate-y-2 cursor-pointer"
   >
-    <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class="w-4 h-4 sm:w-3.5 sm:h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M10 16V4M4.5 9.5L10 4l5.5 5.5"/>
     </svg>
-    <span>Top</span>
+    <span class="hidden sm:inline">Top</span>
   </button>
 
   <!-- ===================================================================== -->
@@ -2219,7 +2252,7 @@
     };
 
     const WOF_DISPLAY_MAP = [
-      { word: '(BLANK / EMPTY)', pos: 'BL' },
+      { word: '(EMPTY)', pos: 'BL' },
       { word: 'BLANK', pos: 'MR' },
       { word: 'C', pos: 'TR' },
       { word: 'CEE', pos: 'BR' },
@@ -2514,8 +2547,8 @@
         wires: [],
       },
       theButton: {
-        color: 'blue',
-        label: 'ABORT',
+        color: null,
+        label: null,
         stripColor: null,
       },
       keypads: {
@@ -2545,6 +2578,7 @@
         letters: [],
         nextId: 1,
         autoCommitTimer: null,
+        autoCommitEnabled: true,
       },
       complicatedWires: {
         draft: {
@@ -2722,6 +2756,9 @@
     // =========================================================================
     function solveTheButton() {
       const { color, label } = state.theButton;
+      if (!color || !label) {
+        return { action: 'INCOMPLETE', rule: '' };
+      }
       const bats = state.edgework.batteries;
       const litCar = isIndicatorLit('CAR');
       const litFrk = isIndicatorLit('FRK');
@@ -3034,6 +3071,13 @@
         summaryPortTag.className = hasPar ? 'text-sky-300 font-bold' : 'text-zinc-400';
       }
 
+      const seamSummary = document.getElementById('edgework-seam-summary');
+      if (seamSummary) {
+        const hasPar = state.edgework.ports.has('Parallel');
+        const indShort = litList.length > 0 ? `LIT:${litList.join(',')}` : 'NO LIT';
+        seamSummary.textContent = `SN:${parityShort}/${vowelShort} • ${state.edgework.batteries} BAT • ${indShort} • ${hasPar ? 'PAR' : 'NO PAR'}`;
+      }
+
       // Battery Readout
       const bats = state.edgework.batteries;
       document.getElementById('battery-count').textContent = bats;
@@ -3189,7 +3233,7 @@
                   class="flex-1 flex items-center gap-3 group cursor-pointer text-left"
                 >
                   <div class="flex-1 h-4 rounded-full border-2 ${style.bar} shadow-inner relative flex items-center justify-center">
-                    ${isTarget ? '<span class="px-2 py-0.5 rounded bg-zinc-950/90 text-emerald-300 font-mono text-[10px] font-black tracking-widest border border-emerald-400">✂ CUT HERE</span>' : ''}
+                    ${isTarget ? '<span class="whitespace-nowrap px-2 py-0.5 rounded bg-zinc-950/90 text-emerald-300 font-mono text-[10px] font-black tracking-widest border border-emerald-400">✂ CUT<span class="hidden sm:inline"> HERE</span></span>' : ''}
                   </div>
                   <span class="w-16 text-center font-mono text-[11px] font-bold px-2 py-0.5 rounded border ${style.badge}">
                     ${style.label}
@@ -3295,30 +3339,42 @@
       const { color, label, stripColor } = state.theButton;
       const decision = solveTheButton();
 
-      const btnColorObj = BUTTON_COLORS.find((c) => c.id === color) || BUTTON_COLORS[0];
+      const btnColorObj = BUTTON_COLORS.find((c) => c.id === color) || null;
       const visualBtn = document.getElementById('visual-big-button');
-      visualBtn.className = `w-24 h-24 rounded-full border-4 flex items-center justify-center text-center font-extrabold text-sm tracking-wider uppercase shadow-lg transition-all select-none px-2 ${btnColorObj.bg}`;
-      visualBtn.textContent = label === 'OTHER' ? '—' : label;
+      if (btnColorObj) {
+        visualBtn.className = `w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 flex items-center justify-center text-center font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-lg transition-all select-none px-2 ${btnColorObj.bg}`;
+      } else {
+        visualBtn.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-dashed border-zinc-700 bg-zinc-900 text-zinc-500 flex items-center justify-center text-center font-extrabold text-xs sm:text-sm tracking-wider uppercase transition-all select-none px-2';
+      }
+      visualBtn.textContent = !label ? '?' : label === 'OTHER' ? '—' : label;
 
       const visualStrip = document.getElementById('visual-button-strip');
       if (decision.action === 'HOLD' && stripColor) {
         const sObj = STRIP_COLORS.find((s) => s.id === stripColor);
-        visualStrip.className = `w-4 h-20 rounded-full border transition-all ${sObj.bar}`;
+        visualStrip.className = `w-4 h-16 sm:h-20 rounded-full border transition-all ${sObj.bar}`;
       } else {
-        visualStrip.className = 'w-4 h-20 rounded-full bg-zinc-900 border border-zinc-700 transition-all';
+        visualStrip.className = 'w-4 h-16 sm:h-20 rounded-full bg-zinc-900 border border-zinc-700 transition-all';
       }
 
       document.getElementById('btn-edge-bat').textContent = state.edgework.batteries;
 
       const litCar = isIndicatorLit('CAR');
-      const carEl = document.getElementById('btn-edge-car');
-      carEl.textContent = litCar ? 'LIT' : 'NO';
-      carEl.className = litCar ? 'font-bold text-amber-400' : 'font-bold text-zinc-500';
+      const carBtn = document.getElementById('btn-local-car');
+      if (carBtn) {
+        carBtn.textContent = litCar ? '● LIT' : 'NO';
+        carBtn.className = litCar
+          ? 'px-2 py-0.5 rounded border font-bold text-[11px] transition cursor-pointer bg-amber-400 text-zinc-950 border-amber-300 shadow-sm'
+          : 'px-2 py-0.5 rounded border font-bold text-[11px] transition cursor-pointer bg-zinc-950 border-zinc-700 text-zinc-400 hover:border-amber-500/60 hover:text-zinc-200';
+      }
 
       const litFrk = isIndicatorLit('FRK');
-      const frkEl = document.getElementById('btn-edge-frk');
-      frkEl.textContent = litFrk ? 'LIT' : 'NO';
-      frkEl.className = litFrk ? 'font-bold text-amber-400' : 'font-bold text-zinc-500';
+      const frkBtn = document.getElementById('btn-local-frk');
+      if (frkBtn) {
+        frkBtn.textContent = litFrk ? '● LIT' : 'NO';
+        frkBtn.className = litFrk
+          ? 'px-2 py-0.5 rounded border font-bold text-[11px] transition cursor-pointer bg-amber-400 text-zinc-950 border-amber-300 shadow-sm'
+          : 'px-2 py-0.5 rounded border font-bold text-[11px] transition cursor-pointer bg-zinc-950 border-zinc-700 text-zinc-400 hover:border-amber-500/60 hover:text-zinc-200';
+      }
 
       const colorGrid = document.getElementById('button-color-grid');
       colorGrid.innerHTML = BUTTON_COLORS.map((c) => {
@@ -3369,7 +3425,21 @@
       const resultBox = document.getElementById('button-result-box');
       const stripPanel = document.getElementById('button-strip-panel');
 
-      if (decision.action === 'TAP') {
+      if (decision.action === 'INCOMPLETE') {
+        stripPanel.classList.add('hidden');
+        resultBox.className = 'rounded-xl border border-zinc-800 bg-zinc-950/80 p-4';
+        const missing = !color && !label
+          ? 'Select button <strong>color</strong> and <strong>label</strong> above.'
+          : !color
+          ? 'Select the button <strong>color</strong> above.'
+          : 'Select the button <strong>text label</strong> above.';
+        resultBox.innerHTML = `
+          <div class="flex items-center gap-3 text-zinc-400 text-xs sm:text-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-zinc-600 animate-pulse"></span>
+            <span>${missing}</span>
+          </div>
+        `;
+      } else if (decision.action === 'TAP') {
         stripPanel.classList.add('hidden');
         resultBox.className = 'rounded-xl border-2 border-emerald-500/70 bg-emerald-950/35 p-4 shadow-lg';
         resultBox.innerHTML = `
@@ -3566,12 +3636,12 @@
           const glyphHtml = renderKeypadSymbol(sym, 'w-11 h-11');
 
           return `
-            <div class="flex flex-col items-center p-2 rounded-xl bg-zinc-950 border border-emerald-500/50 text-white">
+            <div class="flex flex-col items-center p-1.5 rounded-xl bg-zinc-950 border border-emerald-500/50 text-white">
               <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-zinc-950 font-mono text-[10px] font-black mb-1">
                 ${stepIdx + 1}
               </span>
               <div class="text-emerald-300">${glyphHtml}</div>
-              <span class="text-[10px] font-mono text-zinc-300 mt-1 text-center truncate w-full">${sym.name}</span>
+              <span class="text-[9.5px] font-mono text-zinc-300 mt-1 text-center leading-tight w-full">${sym.name}</span>
             </div>
           `;
         }).join('');
@@ -3622,10 +3692,14 @@
 
       document.getElementById('simon-rule-subtitle').textContent =
         serial.hasVowel === null
-          ? `Assuming Vowel (${strikes} Strike${strikes === 1 ? '' : 's'})`
+          ? 'Set Serial Vowel above'
           : `${serial.hasVowel ? 'Has Vowel' : 'No Vowel'} • ${strikes} Strike${strikes === 1 ? '' : 's'}`;
 
       const mappingCards = document.getElementById('simon-mapping-cards');
+      mappingCards.classList.toggle('opacity-25', serial.hasVowel === null);
+      mappingCards.classList.toggle('blur-[2px]', serial.hasVowel === null);
+      mappingCards.classList.toggle('pointer-events-none', serial.hasVowel === null);
+      mappingCards.classList.toggle('select-none', serial.hasVowel === null);
       const patchOrder = ['red', 'blue', 'green', 'yellow'];
       const patchMeta = {
         red:    { label: 'RED',    fill: '#dc2626', stroke: '#ef4444', text: '#ffffff' },
@@ -3932,11 +4006,11 @@
 
           instructionHtml = `
             <div class="rounded-xl border-2 p-3 space-y-2 shadow-md ${cardTheme}">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] font-extrabold uppercase tracking-widest ${isPos ? 'text-sky-300' : 'text-emerald-300'}">
+              <div class="space-y-1">
+                <span class="block text-[10px] font-extrabold uppercase tracking-widest ${isPos ? 'text-sky-300' : 'text-emerald-300'}">
                   RELAY THIS:
                 </span>
-                <span class="px-2.5 py-0.5 rounded-md border font-mono text-sm font-black tracking-wide shadow-sm ${badgeTheme}">
+                <span class="block w-full text-center px-2 py-1 rounded-md border font-mono text-xs font-black tracking-wide shadow-sm whitespace-nowrap ${badgeTheme}">
                   ${actionCallout}
                 </span>
               </div>
@@ -3950,12 +4024,15 @@
           `;
         }
 
+        const needsPosNow = needsPosInput && st.display && res && res.type !== 'missing' && !st.pressedPos;
+        const needsLabelNow = needsLabelInput && st.display && res && res.type !== 'missing' && !st.pressedLabel;
+
         const posInputHtml = needsPosInput
           ? `
-            <div class="space-y-1">
+            <div class="space-y-1 ${needsPosNow ? 'p-1.5 -mx-1.5 rounded-lg bg-amber-500/10 ring-1 ring-amber-400/60' : ''}">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Pressed Position</span>
-                ${st.pressedPos ? `<span class="text-[10px] font-mono text-amber-400">${ORDINALS[st.pressedPos - 1]}</span>` : ''}
+                ${st.pressedPos ? `<span class="text-[10px] font-mono text-amber-400">${ORDINALS[st.pressedPos - 1]}</span>` : needsPosNow ? '<span class="text-[9px] font-mono font-bold text-amber-300 uppercase">Needed</span>' : ''}
               </div>
               <div class="grid grid-cols-4 gap-1">
                 ${[1, 2, 3, 4].map((p) => {
@@ -3981,10 +4058,10 @@
 
         const labelInputHtml = needsLabelInput
           ? `
-          <div class="space-y-1">
+          <div class="space-y-1 ${needsLabelNow ? 'p-1.5 -mx-1.5 rounded-lg bg-emerald-500/10 ring-1 ring-emerald-400/60' : ''}">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Pressed Label</span>
-              ${st.pressedLabel ? `<span class="text-[10px] font-mono text-emerald-400">"${st.pressedLabel}"</span>` : ''}
+              ${st.pressedLabel ? `<span class="text-[10px] font-mono text-emerald-400">"${st.pressedLabel}"</span>` : needsLabelNow ? '<span class="text-[9px] font-mono font-bold text-emerald-300 uppercase">Needed</span>' : ''}
             </div>
             <div class="grid grid-cols-4 gap-1">
               ${[1, 2, 3, 4].map((lbl) => {
@@ -4041,10 +4118,34 @@
         `;
       }).join('');
 
+      const syncMemoryDownstream = (changedIdx, prevResults) => {
+        for (let j = changedIdx + 1; j < 5; j++) {
+          const st = state.memory.stages[j];
+          if (!st.display) continue;
+          const prevRes = prevResults[j];
+          const nextRes = solveMemoryStage(j);
+          if (!nextRes || nextRes.type === 'missing') {
+            if (j < 2) st.pressedPos = null;
+            st.pressedLabel = null;
+            continue;
+          }
+          const changed = !prevRes || prevRes.type !== nextRes.type || prevRes.value !== nextRes.value;
+          if (nextRes.type === 'pos') {
+            if (j < 2) st.pressedPos = nextRes.value;
+            if (changed) st.pressedLabel = null;
+          } else if (nextRes.type === 'label') {
+            st.pressedLabel = nextRes.value;
+            if (j < 2 && changed) st.pressedPos = null;
+          }
+        }
+      };
+
       grid.querySelectorAll('[data-mem-display]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const sIdx = parseInt(btn.dataset.memStage, 10);
           const val = parseInt(btn.dataset.memDisplay, 10);
+          const prevResults = [0, 1, 2, 3, 4].map((i) => solveMemoryStage(i));
+
           state.memory.stages[sIdx].display = val;
           state.memory.stages[sIdx].pressedPos = null;
           state.memory.stages[sIdx].pressedLabel = null;
@@ -4057,6 +4158,7 @@
               state.memory.stages[sIdx].pressedLabel = res.value;
             }
           }
+          syncMemoryDownstream(sIdx, prevResults);
           renderMemory();
         });
       });
@@ -4065,7 +4167,10 @@
         btn.addEventListener('click', () => {
           const sIdx = parseInt(btn.dataset.memStage, 10);
           const val = parseInt(btn.dataset.memPos, 10);
+          const prevResults = [0, 1, 2, 3, 4].map((i) => solveMemoryStage(i));
+
           state.memory.stages[sIdx].pressedPos = val;
+          syncMemoryDownstream(sIdx, prevResults);
           renderMemory();
         });
       });
@@ -4074,10 +4179,33 @@
         btn.addEventListener('click', () => {
           const sIdx = parseInt(btn.dataset.memStage, 10);
           const val = parseInt(btn.dataset.memLabel, 10);
+          const prevResults = [0, 1, 2, 3, 4].map((i) => solveMemoryStage(i));
+
           state.memory.stages[sIdx].pressedLabel = val;
+          syncMemoryDownstream(sIdx, prevResults);
           renderMemory();
         });
       });
+    }
+
+    function resetMorseCountdownBar() {
+      const wrap = document.getElementById('morse-auto-bar-wrap');
+      const bar = document.getElementById('morse-auto-bar');
+      if (wrap) wrap.classList.add('opacity-0');
+      if (bar) {
+        bar.classList.remove('morse-countdown-active');
+        bar.style.width = '0%';
+      }
+    }
+
+    function startMorseCountdownBar() {
+      const wrap = document.getElementById('morse-auto-bar-wrap');
+      const bar = document.getElementById('morse-auto-bar');
+      if (!wrap || !bar) return;
+      wrap.classList.remove('opacity-0');
+      bar.classList.remove('morse-countdown-active');
+      void bar.offsetWidth;
+      bar.classList.add('morse-countdown-active');
     }
 
     function commitMorseBuffer() {
@@ -4085,6 +4213,7 @@
         clearTimeout(state.morseCode.autoCommitTimer);
         state.morseCode.autoCommitTimer = null;
       }
+      resetMorseCountdownBar();
       const code = state.morseCode.buffer.trim();
       const letter = MORSE_TO_LETTER[code];
       if (!letter) return;
@@ -4106,8 +4235,11 @@
         clearTimeout(state.morseCode.autoCommitTimer);
         state.morseCode.autoCommitTimer = null;
       }
+      resetMorseCountdownBar();
+      if (!state.morseCode.autoCommitEnabled) return;
       const code = state.morseCode.buffer.trim();
       if (MORSE_TO_LETTER[code]) {
+        startMorseCountdownBar();
         state.morseCode.autoCommitTimer = setTimeout(() => {
           commitMorseBuffer();
         }, 750);
@@ -4119,6 +4251,7 @@
         clearTimeout(state.morseCode.autoCommitTimer);
         state.morseCode.autoCommitTimer = null;
       }
+      resetMorseCountdownBar();
       state.morseCode.letters.push({
         id: state.morseCode.nextId++,
         char: letter,
@@ -4146,6 +4279,15 @@
     function renderMorseCode() {
       const { buffer, letters } = state.morseCode;
       const decoded = MORSE_TO_LETTER[buffer] || null;
+
+      const autoToggleBtn = document.getElementById('btn-morse-auto-toggle');
+      if (autoToggleBtn) {
+        const on = state.morseCode.autoCommitEnabled;
+        autoToggleBtn.textContent = on ? 'Auto-add: ON (0.75s)' : 'Auto-add: OFF';
+        autoToggleBtn.className = on
+          ? 'shrink-0 px-2 py-0.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 font-mono text-[10px] font-bold text-amber-300 transition cursor-pointer'
+          : 'shrink-0 px-2 py-0.5 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 font-mono text-[10px] font-bold text-zinc-400 transition cursor-pointer';
+      }
 
       const liveLetterEl = document.getElementById('morse-live-letter');
       const liveBadgeEl = document.getElementById('morse-live-letter-badge');
@@ -4362,9 +4504,32 @@
       }
     }
 
+    const CW_BULB_LIT_SVG = `
+      <svg class="w-4 h-4 text-yellow-300 drop-shadow-[0_0_6px_rgba(253,224,71,0.95)] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="LED On">
+        <path d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4.95 11.95c.6.6 1.2 1.55 1.45 2.55h7c.25-1 .85-1.95 1.45-2.55A7 7 0 0 0 12 2z"/>
+        <path d="M12 0.5v1.5M4.2 3.2l1.1 1.1M19.8 3.2l-1.1 1.1M1.5 10h1.5M21 10h1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    `;
+    const CW_BULB_OFF_SVG = `
+      <svg class="w-4 h-4 text-zinc-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-label="LED Off">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 21h6M9.5 17h5M12 3a6 6 0 0 0-4.24 10.24c.54.54 1.04 1.33 1.24 2.26h6c.2-.93.7-1.72 1.24-2.26A6 6 0 0 0 12 3z"/>
+      </svg>
+    `;
+
+    function cwColorWordHtml(w) {
+      if (w.red && w.blue) {
+        return `<span class="text-red-400 font-black">RED</span><span class="text-zinc-500">/</span><span class="text-blue-400 font-black">BLUE</span>`;
+      }
+      if (w.red) return `<span class="text-red-400 font-black">RED</span>`;
+      if (w.blue) return `<span class="text-blue-400 font-black">BLUE</span>`;
+      return `<span class="text-zinc-100 font-black">WHITE</span>`;
+    }
+
     function renderComplicatedWires() {
       const { draft, wires } = state.complicatedWires;
       const serial = getSerialAnalysis();
+      const hasParallel = state.edgework.ports.has('Parallel');
+      const batteries = state.edgework.batteries;
 
       document.getElementById('comp-wires-count-pill').textContent = `${wires.length} / 6 Wires`;
       const cwUndoBtn = document.getElementById('btn-comp-wires-undo');
@@ -4375,14 +4540,60 @@
       addBtn.classList.toggle('opacity-40', isFull);
       addBtn.classList.toggle('cursor-not-allowed', isFull);
 
-      // Render Draft Builder Preview, Live Verdict & Toggles
-      const draftColorName =
-        draft.red && draft.blue ? 'Red + Blue' : draft.red ? 'Red' : draft.blue ? 'Blue' : 'White';
-      const draftExtras = [draft.star ? '★ Star' : null, draft.led ? '💡 LED' : null].filter(Boolean);
-      document.getElementById('cw-draft-preview-label').textContent =
-        `${draftColorName} Wire (${draftExtras.length > 0 ? draftExtras.join(' + ') : 'Plain'})`;
+      // Compact Clickable Bomb Parameter Buttons inside Module Header
+      const headerParamsEl = document.getElementById('comp-wires-header-params');
+      if (headerParamsEl) {
+        const serCls = serial.isOdd === false
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 hover:bg-emerald-500/30'
+          : serial.isOdd === true
+          ? 'bg-zinc-800 text-zinc-300 border-zinc-600 hover:bg-zinc-700'
+          : 'bg-amber-500/20 text-amber-300 border-amber-500/50 hover:bg-amber-500/30';
+        const parCls = hasParallel
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 hover:bg-emerald-500/30'
+          : 'bg-zinc-800 text-zinc-300 border-zinc-600 hover:bg-zinc-700';
+        const batCls = batteries >= 2
+          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 hover:bg-emerald-500/30'
+          : 'bg-zinc-800 text-zinc-300 border-zinc-600 hover:bg-zinc-700';
 
-      const draftEval = solveComplicatedWire(draft, serial.isOdd, state.edgework.ports.has('Parallel'), state.edgework.batteries);
+        headerParamsEl.innerHTML = `
+          <button type="button" id="cw-hdr-serial" title="Toggle Serial Even/Odd (Rule S)" class="px-1.5 py-0.5 rounded border font-bold transition cursor-pointer ${serCls}">
+            S:${serial.isOdd === null ? '?' : !serial.isOdd ? 'EVEN' : 'ODD'}
+          </button>
+          <button type="button" id="cw-hdr-par" title="Toggle Parallel Port (Rule P)" class="px-1.5 py-0.5 rounded border font-bold transition cursor-pointer ${parCls}">
+            P:${hasParallel ? 'YES' : 'NO'}
+          </button>
+          <button type="button" id="cw-hdr-bat" title="Toggle Batteries 2+ (Rule B)" class="px-1.5 py-0.5 rounded border font-bold transition cursor-pointer ${batCls}">
+            B:${batteries >= 2 ? '2+' : batteries}
+          </button>
+        `;
+
+        document.getElementById('cw-hdr-serial').addEventListener('click', () => {
+          const cur = getSerialAnalysis().isOdd;
+          state.edgework.serialOddOverride = cur === null ? false : !cur;
+          renderAll();
+        });
+        document.getElementById('cw-hdr-par').addEventListener('click', () => {
+          if (state.edgework.ports.has('Parallel')) {
+            state.edgework.ports.delete('Parallel');
+          } else {
+            state.edgework.ports.add('Parallel');
+          }
+          renderAll();
+        });
+        document.getElementById('cw-hdr-bat').addEventListener('click', () => {
+          state.edgework.batteries = state.edgework.batteries >= 2 ? 1 : 2;
+          renderAll();
+        });
+      }
+
+      // Render Draft Builder Preview, Live Verdict & Toggle Buttons
+      document.getElementById('cw-draft-preview-label').innerHTML = `
+        ${cwColorWordHtml(draft)}
+        ${draft.led ? CW_BULB_LIT_SVG : ''}
+        ${draft.star ? '<span class="text-amber-300 text-sm leading-none font-black drop-shadow-[0_0_5px_rgba(251,191,36,0.8)]" title="Star">★</span>' : ''}
+      `;
+
+      const draftEval = solveComplicatedWire(draft, serial.isOdd, hasParallel, batteries);
       const draftVerdictEl = document.getElementById('cw-draft-verdict-pill');
       if (draftVerdictEl) {
         if (draftEval.action === 'CUT') {
@@ -4409,13 +4620,12 @@
           : draft.blue
           ? 'flex-1 h-4 rounded-full border border-blue-300 bg-blue-600'
           : 'flex-1 h-4 rounded-full border border-zinc-300 bg-zinc-100';
-      const draftLedClass = draft.led
-        ? 'w-4 h-4 rounded-full border border-amber-200 bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]'
-        : 'w-4 h-4 rounded-full border border-zinc-700 bg-zinc-950';
-      const draftStarClass = draft.star ? 'text-amber-300 text-sm font-black' : 'text-zinc-700 text-sm';
+      const draftStarClass = draft.star
+        ? 'text-amber-300 text-sm font-black drop-shadow-[0_0_5px_rgba(251,191,36,0.8)]'
+        : 'text-zinc-700 text-sm';
 
       document.getElementById('cw-draft-visual').innerHTML = `
-        <span class="${draftLedClass}" title="LED"></span>
+        ${draft.led ? CW_BULB_LIT_SVG : CW_BULB_OFF_SVG}
         <div class="${draftStrandClass}" style="${draftStrandStyle}"></div>
         <span class="${draftStarClass}" title="Star">★</span>
       `;
@@ -4428,7 +4638,7 @@
           class="cw-draft-btn py-2 rounded-xl font-mono text-xs font-black border transition cursor-pointer ${
             draft.red
               ? 'bg-red-600 border-red-300 text-white shadow-sm'
-              : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+              : 'bg-zinc-900 border-zinc-800 text-red-400/75 hover:text-red-300'
           }"
         >RED</button>
 
@@ -4438,29 +4648,33 @@
           class="cw-draft-btn py-2 rounded-xl font-mono text-xs font-black border transition cursor-pointer ${
             draft.blue
               ? 'bg-blue-600 border-blue-300 text-white shadow-sm'
-              : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+              : 'bg-zinc-900 border-zinc-800 text-blue-400/75 hover:text-blue-300'
           }"
         >BLUE</button>
 
         <button
           type="button"
           data-draft-prop="star"
-          class="cw-draft-btn py-2 rounded-xl font-mono text-xs font-black border transition cursor-pointer ${
+          title="Toggle Star"
+          aria-label="Toggle Star"
+          class="cw-draft-btn py-2 rounded-xl font-mono text-sm font-black border transition cursor-pointer flex items-center justify-center ${
             draft.star
               ? 'bg-amber-400 border-amber-200 text-zinc-950 shadow-sm'
-              : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+              : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-amber-300'
           }"
-        >★ STAR</button>
+        >★</button>
 
         <button
           type="button"
           data-draft-prop="led"
-          class="cw-draft-btn py-2 rounded-xl font-mono text-xs font-black border transition cursor-pointer ${
+          title="Toggle LED"
+          aria-label="Toggle LED"
+          class="cw-draft-btn py-2 rounded-xl font-mono text-xs font-black border transition cursor-pointer flex items-center justify-center ${
             draft.led
-              ? 'bg-emerald-400 border-emerald-200 text-zinc-950 shadow-sm'
-              : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200'
+              ? 'bg-yellow-400/25 border-yellow-300 text-yellow-300 shadow-sm'
+              : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-yellow-300'
           }"
-        >💡 LED</button>
+        >${draft.led ? CW_BULB_LIT_SVG : CW_BULB_OFF_SVG}</button>
       `;
 
       draftTogglesEl.querySelectorAll('.cw-draft-btn').forEach((btn) => {
@@ -4470,34 +4684,6 @@
           renderComplicatedWires();
         });
       });
-
-      const hasParallel = state.edgework.ports.has('Parallel');
-      const batteries = state.edgework.batteries;
-
-      // Linked Edgework Summary Pills
-      const edgePills = document.getElementById('comp-wires-edgework-pills');
-      const evenText = serial.isOdd === null ? 'Serial: ?' : !serial.isOdd ? 'Serial: EVEN (S=Cut)' : 'Serial: ODD (S=Skip)';
-      const evenCls = serial.isOdd === false
-        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-        : serial.isOdd === true
-        ? 'bg-zinc-800 text-zinc-400 border-zinc-700'
-        : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-
-      const parText = hasParallel ? 'Parallel: YES (P=Cut)' : 'Parallel: NO (P=Skip)';
-      const parCls = hasParallel
-        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-        : 'bg-zinc-800 text-zinc-400 border-zinc-700';
-
-      const batText = batteries >= 2 ? `Bats: ${batteries} ≥ 2 (B=Cut)` : `Bats: ${batteries} < 2 (B=Skip)`;
-      const batCls = batteries >= 2
-        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-        : 'bg-zinc-800 text-zinc-400 border-zinc-700';
-
-      edgePills.innerHTML = `
-        <span class="px-2 py-0.5 rounded border font-mono text-[11px] font-bold ${evenCls}">${evenText}</span>
-        <span class="px-2 py-0.5 rounded border font-mono text-[11px] font-bold ${parCls}">${parText}</span>
-        <span class="px-2 py-0.5 rounded border font-mono text-[11px] font-bold ${batCls}">${batText}</span>
-      `;
 
       // Evaluate all entered wires (1..6)
       const evaluatedWires = wires.map((w, idx) => {
@@ -4544,34 +4730,37 @@
               ? 'flex-1 h-4 rounded-full border border-blue-300 bg-blue-600'
               : 'flex-1 h-4 rounded-full border border-zinc-300 bg-zinc-100';
 
-          const ledClass = w.led
-            ? 'w-4 h-4 rounded-full border border-amber-200 bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]'
-            : 'w-4 h-4 rounded-full border border-zinc-700 bg-zinc-900';
-
-          const starClass = w.star ? 'text-amber-300 text-sm font-black' : 'text-zinc-700 text-sm';
+          const starClass = w.star
+            ? 'text-amber-300 text-sm font-black drop-shadow-[0_0_5px_rgba(251,191,36,0.8)]'
+            : 'text-zinc-700 text-sm';
 
           return `
             <div class="rounded-xl border p-3.5 space-y-3 transition-all ${cardBorder}">
               <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="font-mono text-xs font-black px-2 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-zinc-700">
-                    WIRE #${w.num}
+                <div class="flex items-center gap-1.5 font-mono text-xs flex-wrap">
+                  <span class="font-black px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-200 border border-zinc-700">
+                    #${w.num}
                   </span>
-                  ${badgeHtml}
+                  ${cwColorWordHtml(w)}
+                  ${w.led ? CW_BULB_LIT_SVG : ''}
+                  ${w.star ? '<span class="text-amber-300 text-sm leading-none font-black drop-shadow-[0_0_5px_rgba(251,191,36,0.8)]" title="Star">★</span>' : ''}
                 </div>
-                <button
-                  type="button"
-                  data-cw-remove="${w.id}"
-                  title="Remove Wire #${w.num}"
-                  class="w-6 h-6 rounded-md bg-zinc-900 hover:bg-rose-500/30 text-zinc-400 hover:text-rose-200 text-xs font-bold flex items-center justify-center cursor-pointer"
-                >
-                  ✕
-                </button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${badgeHtml}
+                  <button
+                    type="button"
+                    data-cw-remove="${w.id}"
+                    title="Remove Wire #${w.num}"
+                    class="w-6 h-6 rounded-md bg-zinc-900 hover:bg-rose-500/30 text-zinc-400 hover:text-rose-200 text-xs font-bold flex items-center justify-center cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
 
               <!-- Visual Wire Preview -->
               <div class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-800/80">
-                <span class="${ledClass}" title="LED"></span>
+                ${w.led ? CW_BULB_LIT_SVG : CW_BULB_OFF_SVG}
                 <div class="${strandClass}" style="${strandStyle}"></div>
                 <span class="${starClass}" title="Star">★</span>
               </div>
@@ -4585,7 +4774,7 @@
                   class="py-1.5 rounded-lg font-mono text-[11px] font-black border transition cursor-pointer ${
                     w.red
                       ? 'bg-red-600 border-red-300 text-white'
-                      : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-zinc-300'
+                      : 'bg-zinc-900 border-zinc-800 text-red-400/75 hover:text-red-300'
                   }"
                 >RED</button>
 
@@ -4596,7 +4785,7 @@
                   class="py-1.5 rounded-lg font-mono text-[11px] font-black border transition cursor-pointer ${
                     w.blue
                       ? 'bg-blue-600 border-blue-300 text-white'
-                      : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-zinc-300'
+                      : 'bg-zinc-900 border-zinc-800 text-blue-400/75 hover:text-blue-300'
                   }"
                 >BLUE</button>
 
@@ -4604,23 +4793,27 @@
                   type="button"
                   data-cw-id="${w.id}"
                   data-cw-prop="star"
-                  class="py-1.5 rounded-lg font-mono text-[11px] font-black border transition cursor-pointer ${
+                  title="Toggle Star"
+                  aria-label="Toggle Star"
+                  class="py-1.5 rounded-lg font-mono text-sm font-black border transition cursor-pointer flex items-center justify-center ${
                     w.star
                       ? 'bg-amber-400 border-amber-200 text-zinc-950'
-                      : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-zinc-300'
+                      : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-amber-300'
                   }"
-                >★ STAR</button>
+                >★</button>
 
                 <button
                   type="button"
                   data-cw-id="${w.id}"
                   data-cw-prop="led"
-                  class="py-1.5 rounded-lg font-mono text-[11px] font-black border transition cursor-pointer ${
+                  title="Toggle LED"
+                  aria-label="Toggle LED"
+                  class="py-1.5 rounded-lg font-mono text-[11px] font-black border transition cursor-pointer flex items-center justify-center ${
                     w.led
-                      ? 'bg-emerald-400 border-emerald-200 text-zinc-950'
-                      : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-zinc-300'
+                      ? 'bg-yellow-400/25 border-yellow-300 text-yellow-300'
+                      : 'bg-zinc-900 border-zinc-800 text-zinc-500 hover:text-yellow-300'
                   }"
-                >💡 LED</button>
+                >${w.led ? CW_BULB_LIT_SVG : CW_BULB_OFF_SVG}</button>
               </div>
             </div>
           `;
@@ -4755,7 +4948,7 @@
           const letterBtns = ['A', 'B', 'C'].map((ltr) => {
             if (maxed) {
               return `
-                <button type="button" disabled class="col-span-3 py-2 rounded-xl border border-zinc-800 bg-zinc-900/50 opacity-35 cursor-not-allowed flex flex-col items-center">
+                <button type="button" disabled class="py-2 rounded-xl border border-zinc-800 bg-zinc-900/50 opacity-35 cursor-not-allowed flex flex-col items-center">
                   <span class="text-sm font-black text-zinc-500">${ltr}</span>
                   <span class="text-[10px] font-bold text-zinc-600">MAX</span>
                 </button>
@@ -4771,7 +4964,7 @@
                 data-ws-tap-color="${colKey}"
                 data-ws-tap-letter="${ltr}"
                 title="Log #${nextNum} ${colKey.toUpperCase()} → ${ltr} (${preview.shouldCut ? 'CUT' : 'SKIP'})"
-                class="col-span-3 py-2 rounded-xl transition flex flex-col items-center ${tileCls}"
+                class="py-2 rounded-xl transition flex flex-col items-center ${tileCls}"
               >
                 <span class="text-sm font-black ${preview.shouldCut ? 'text-white' : 'text-zinc-300'}">${ltr}</span>
                 <span class="text-[10px] font-black ${preview.shouldCut ? 'text-emerald-300' : 'text-zinc-500'}">${preview.shouldCut ? '✂ CUT' : 'SKIP'}</span>
@@ -4780,11 +4973,11 @@
           }).join('');
 
           return `
-            <div class="grid grid-cols-12 gap-2 items-center">
-              <div class="col-span-3 flex items-center justify-between px-2.5 py-2.5 rounded-xl border ${st.hdr}">
+            <div class="grid grid-cols-[90px_repeat(3,minmax(0,1fr))] sm:grid-cols-[116px_repeat(3,minmax(0,1fr))] gap-2 items-center">
+              <div class="flex items-center justify-between gap-1 px-2 sm:px-2.5 py-2.5 rounded-xl border ${st.hdr}">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="w-2.5 h-2.5 rounded-full shrink-0 ${st.dot}"></span>
-                  <span class="text-xs font-black truncate">${st.short}</span>
+                  <span class="text-[11px] sm:text-xs font-black whitespace-nowrap">${st.short}</span>
                 </div>
                 <span class="text-[11px] font-black shrink-0 ${st.count}">${maxed ? '9/9' : `#${nextNum}`}</span>
               </div>
@@ -4850,7 +5043,7 @@
         if (enriched.length === 0) {
           histListEl.innerHTML = `
             <div class="text-center py-8 text-xs text-zinc-500 border border-dashed border-zinc-800 rounded-xl">
-              No wires logged yet. Tap any <strong class="text-amber-400">Color + Letter</strong> tile on the left to log it in 1 click.
+              No wires logged yet. Tap any <strong class="text-amber-400">Color + Letter</strong> tile to log it in 1 click.
             </div>
           `;
         } else {
@@ -4900,9 +5093,15 @@
       const toggleBtn = document.getElementById('btn-toggle-edgework');
       const easyControls = document.getElementById('easy-header-controls');
 
+      const seamSummary = document.getElementById('edgework-seam-summary');
+      const isPhone = window.innerWidth < 768;
       panel.classList.toggle('hidden', folded);
-      summary.classList.toggle('hidden', !canFold || !folded);
-      summary.classList.toggle('inline-flex', canFold && folded);
+      summary.classList.toggle('hidden', !canFold || !folded || isPhone);
+      summary.classList.toggle('inline-flex', canFold && folded && !isPhone);
+      if (seamSummary) {
+        seamSummary.classList.toggle('hidden', !canFold || !folded || !isPhone);
+        seamSummary.classList.toggle('inline', canFold && folded && isPhone);
+      }
       if (banner) {
         banner.classList.toggle('border-b', !canFold);
         banner.classList.toggle('pb-2.5', !canFold);
@@ -4936,8 +5135,8 @@
 
       if (grid && grid.children.length === 0) {
         grid.innerHTML = NATO_ALPHABET.map(([letter, word]) => `
-          <div class="px-2 py-1 rounded-md bg-zinc-950 border border-zinc-800 flex items-center gap-1.5 font-mono text-[11px]">
-            <span class="font-black text-sky-300">${letter}</span>
+          <div class="px-1.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 flex items-center gap-1 font-mono text-[10.5px]">
+            <span class="font-black text-sky-300 shrink-0">${letter}</span>
             <span class="text-zinc-300 font-semibold truncate">${word}</span>
           </div>
         `).join('');
@@ -4993,7 +5192,8 @@
         const countEl = document.getElementById(`pw-count-${i}`);
         if (countEl) {
           const uniqueCount = new Set(cols[i].split('')).size;
-          countEl.textContent = `${uniqueCount} ltr${uniqueCount === 1 ? '' : 's'}`;
+          countEl.textContent = uniqueCount >= 6 ? `${uniqueCount} ✓` : `${uniqueCount} ltr${uniqueCount === 1 ? '' : 's'}`;
+          countEl.className = uniqueCount >= 6 ? 'text-[10px] text-emerald-400 font-bold' : 'text-[10px] text-zinc-500';
         }
       }
 
@@ -5105,11 +5305,16 @@
       const promptEl = document.getElementById('maze-step-prompt');
       const idPill = document.getElementById('maze-id-pill');
 
-      if (!selectedMaze) {
+      if (!selectedMaze || step === 'marker') {
         promptEl.textContent = 'Step 1: Tap Any Green Circle Marker';
         promptEl.className = 'text-xs font-extrabold uppercase tracking-wider text-emerald-400';
-        idPill.textContent = 'Maze: Unselected';
-        idPill.className = 'font-mono text-[11px] font-bold px-2.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700';
+        if (!selectedMaze) {
+          idPill.textContent = 'Maze: Unselected';
+          idPill.className = 'font-mono text-[11px] font-bold px-2.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700';
+        } else {
+          idPill.textContent = selectedMaze.label;
+          idPill.className = 'font-mono text-[11px] font-black px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        }
       } else {
         idPill.textContent = selectedMaze.label;
         idPill.className = 'font-mono text-[11px] font-black px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
@@ -5212,16 +5417,17 @@
             bgClass = 'bg-emerald-500/20 hover:bg-emerald-500/30 ';
           }
 
-          const showMarker = selectedMaze ? activeMarkerKeys.has(key) : allMarkerKeys.has(key);
+          const isPickingMarker = !selectedMaze || step === 'marker';
+          const showMarker = isPickingMarker ? allMarkerKeys.has(key) : activeMarkerKeys.has(key);
           const markerRing = showMarker
-            ? `<span class="absolute inset-1.5 rounded-full border-2 ${selectedMaze ? 'border-emerald-400/80' : 'border-emerald-400 bg-emerald-500/15 animate-pulse'} pointer-events-none"></span>`
+            ? `<span class="absolute inset-1.5 rounded-full border-2 ${isPickingMarker ? 'border-emerald-400 bg-emerald-500/15 animate-pulse' : 'border-emerald-400/80'} pointer-events-none"></span>`
             : '';
 
           let centerIcon = '<span class="w-1.5 h-1.5 rounded-full bg-zinc-700 pointer-events-none"></span>';
           if (isGoal) {
             centerIcon = '<span class="text-rose-400 font-black text-base leading-none drop-shadow pointer-events-none">▲</span>';
           } else if (isStart) {
-            centerIcon = '<span class="maze-start-dot w-3.5 h-3.5 bg-white rounded-xs shadow-md pointer-events-none"></span>';
+            centerIcon = '<span class="maze-start-dot w-3.5 h-3.5 bg-white rounded-sm shadow-md pointer-events-none"></span>';
           } else if (isOnPath) {
             centerIcon = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pointer-events-none"></span>';
           }
@@ -5311,7 +5517,7 @@
         resultBox.className = 'rounded-xl border border-sky-500/40 bg-sky-950/20 p-4';
         resultBox.innerHTML = `
           <div class="flex items-center gap-3 text-sky-200 text-xs sm:text-sm">
-            <span class="w-3 h-3 bg-white inline-block rounded-xs"></span>
+            <span class="maze-start-dot w-3 h-3 bg-white inline-block rounded-sm"></span>
             <span>Goal set at <strong>R${goal[0] + 1}, C${goal[1] + 1}</strong>. Now tap the <strong class="text-sky-300">White Square Starting Position</strong>.</span>
           </div>
         `;
@@ -5498,28 +5704,25 @@
         });
       });
 
-      // 1. Keypads 6 Columns HTML (Unique column symbols highlighted in bright amber)
+      // 1. Keypads 6 Columns HTML (Unique column symbols highlighted in bright amber — color alone, no badge)
       const keypadColsHtml = KEYPAD_COLUMNS.map((col, colIdx) => {
         const rows = col.map((symKey, rowIdx) => {
           const sym = KEYPAD_SYMBOLS[symKey];
           const isUnique = symColumnCounts[symKey] === 1;
-          const glyph = `<span class="w-9 h-9 flex items-center justify-center shrink-0">${renderKeypadSymbol(sym, 'w-9 h-9')}</span>`;
+          const glyph = `<span class="w-8 h-8 flex items-center justify-center shrink-0">${renderKeypadSymbol(sym, 'w-8 h-8')}</span>`;
           const rowCls = isUnique
             ? 'bg-amber-500/20 border-amber-400/70 ring-1 ring-amber-400/30'
             : 'bg-zinc-900 border-zinc-800';
           return `
-            <div class="flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-lg border ${rowCls}">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="font-mono text-[10px] ${isUnique ? 'text-amber-300 font-bold' : 'text-zinc-500'} w-3 shrink-0">${rowIdx + 1}</span>
-                ${glyph}
-                <span class="font-mono text-[11px] ${isUnique ? 'text-white font-bold' : 'text-zinc-400'} truncate">${sym.name}</span>
-              </div>
-              ${isUnique ? '<span class="shrink-0 px-1 py-0.2 rounded bg-amber-400 text-zinc-950 font-mono text-[8px] font-black uppercase">ONLY</span>' : ''}
+            <div class="flex items-center gap-1.5 px-1.5 py-1.5 rounded-lg border ${rowCls}">
+              <span class="font-mono text-[10px] ${isUnique ? 'text-amber-300 font-bold' : 'text-zinc-500'} w-3 shrink-0">${rowIdx + 1}</span>
+              ${glyph}
+              <span class="font-mono text-[11px] ${isUnique ? 'text-white font-bold' : 'text-zinc-400'} truncate">${sym.name}</span>
             </div>
           `;
         }).join('');
         return `
-          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-2.5 space-y-1.5">
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-2 space-y-1.5">
             <div class="text-center font-mono text-[11px] font-black uppercase text-zinc-300 pb-1 border-b border-zinc-800">
               Col ${colIdx + 1}
             </div>
@@ -5560,7 +5763,7 @@
         }).join('');
 
         return `
-          <svg xmlns="http://www.w3.org/2000/svg" width="144" height="124" viewBox="0 0 144 124" class="w-full h-32">
+          <svg xmlns="http://www.w3.org/2000/svg" width="144" height="124" viewBox="0 0 144 124" class="w-full h-24 sm:h-32">
             ${paths}
             ${nodes}
           </svg>
@@ -5569,14 +5772,14 @@
 
       const renderSimonTableVisual = (tableObj) => {
         return `
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-3 gap-1.5 sm:gap-3">
             ${[0, 1, 2].map((strikeNum) => `
-              <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-2.5 flex flex-col items-center gap-1">
-                <span class="font-mono text-[11px] font-black text-zinc-300 uppercase">
+              <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-1.5 sm:p-2.5 flex flex-col items-center gap-1">
+                <span class="font-mono text-[10px] sm:text-[11px] font-black text-zinc-300 uppercase">
                   ${strikeNum === 0 ? '0 Strikes' : strikeNum === 1 ? '1 Strike' : '2 Strikes'}
                 </span>
                 ${renderSimonPatchSvg(tableObj[strikeNum])}
-                <div class="w-full flex justify-between px-1 font-mono text-[9px] text-zinc-500 font-bold">
+                <div class="w-full flex justify-between px-0.5 sm:px-1 font-mono text-[9px] text-zinc-500 font-bold">
                   <span>FLASH</span><span>PRESS</span>
                 </div>
               </div>
@@ -5597,18 +5800,41 @@
           </div>
         `).join('');
 
-      // 4. Who's On First Step 2 Word Lists (All 28 sorted alphabetically)
-      const wofStep2Html = Object.keys(WOF_BUTTON_LISTS).sort().map((keyWord) => {
+      // 4. Who's On First Step 2 Word Lists (All 28 sorted alphabetically, self-word highlighted + A-Z filter)
+      const wofStep2Keys = Object.keys(WOF_BUTTON_LISTS).sort();
+      const wofStep2Letters = Array.from(new Set(wofStep2Keys.map((w) => w[0]))).sort();
+      const wofStep2FilterHtml = `
+        <button type="button" data-wof-guide-letter="ALL" class="px-2 py-0.5 rounded font-mono text-[10px] font-black bg-emerald-400 text-zinc-950 border border-emerald-300 transition cursor-pointer">ALL</button>
+        ${wofStep2Letters.map((ltr) => `
+          <button type="button" data-wof-guide-letter="${ltr}" class="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-zinc-950 text-zinc-400 hover:text-zinc-200 border border-zinc-800 transition cursor-pointer">${ltr}</button>
+        `).join('')}
+      `;
+      const wofStep2Html = wofStep2Keys.map((keyWord) => {
         const list = WOF_BUTTON_LISTS[keyWord];
+        const formattedList = list
+          .map((item) => item === keyWord ? `<strong class="text-emerald-300 font-black">${item}</strong>` : item)
+          .join(', ');
         return `
-          <div class="rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 flex flex-col sm:flex-row sm:items-baseline gap-1.5">
+          <div data-wof-guide-row="${keyWord[0]}" class="rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-2 flex flex-col sm:flex-row sm:items-baseline gap-1.5">
             <span class="font-mono text-xs font-black text-emerald-300 shrink-0 w-24">“${keyWord}”</span>
-            <span class="font-mono text-[11px] text-zinc-300 leading-relaxed">${list.join(', ')}</span>
+            <span class="font-mono text-[11px] text-zinc-300 leading-relaxed">${formattedList}</span>
           </div>
         `;
       }).join('');
 
-      // 5. Morse Code Table (Grouped by Starting Letter for Fast Scanning)
+      // 5. Morse Code Table (Grouped by Starting Letter + Unique Signature Letters Highlighted)
+      const morseLetterWordCounts = {};
+      MORSE_WORDS.forEach((m) => {
+        new Set(m.word.split('')).forEach((ch) => {
+          morseLetterWordCounts[ch] = (morseLetterWordCounts[ch] || 0) + 1;
+        });
+      });
+      const morseUniqueSigLetters = new Set(
+        Object.entries(morseLetterWordCounts)
+          .filter(([, count]) => count === 1)
+          .map(([ch]) => ch)
+      );
+
       const morseGroups = [
         {
           label: 'B Words',
@@ -5633,12 +5859,21 @@
             <span class="font-mono text-[10px] text-zinc-500">${g.hint}</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-            ${g.words.map((m) => `
-              <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-zinc-950 border border-zinc-800 font-mono text-xs">
-                <span class="font-black tracking-wider text-white"><span class="text-amber-400">${m.word[0]}</span>${m.word.slice(1)}</span>
-                <span class="text-emerald-300 font-bold shrink-0">${m.freq.replace(' MHz', '')}</span>
-              </div>
-            `).join('')}
+            ${g.words.map((m) => {
+              const wordHtml = m.word.split('').map((ch, idx) => {
+                if (morseUniqueSigLetters.has(ch)) {
+                  return `<span class="text-emerald-300 underline decoration-emerald-400/80 underline-offset-2">${ch}</span>`;
+                }
+                if (idx === 0) return `<span class="text-amber-400">${ch}</span>`;
+                return ch;
+              }).join('');
+              return `
+                <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-zinc-950 border border-zinc-800 font-mono text-xs">
+                  <span class="font-black tracking-wider text-white">${wordHtml}</span>
+                  <span class="text-emerald-300 font-bold shrink-0">${m.freq.replace(' MHz', '')}</span>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `).join('');
@@ -5653,10 +5888,11 @@
           </div>
         `).join('');
 
-      // 6. Complicated Wires 4x4 Grid (Matching User's Google Sheets Layout + Quick Filter Pills)
+      // 6. Complicated Wires 4x4 Grid (Responsive mobile-compact + full desktop labels)
       const cwGridRows = [
         {
           label: 'White',
+          shortLabel: 'White',
           hasRed: false,
           hasBlue: false,
           rowStyle: 'bg-zinc-100 text-zinc-950 font-black',
@@ -5664,6 +5900,7 @@
         },
         {
           label: 'Red',
+          shortLabel: 'Red',
           hasRed: true,
           hasBlue: false,
           rowStyle: 'bg-red-600 text-white font-black',
@@ -5671,6 +5908,7 @@
         },
         {
           label: 'Blue',
+          shortLabel: 'Blue',
           hasRed: false,
           hasBlue: true,
           rowStyle: 'bg-blue-600 text-white font-black',
@@ -5678,12 +5916,21 @@
         },
         {
           label: 'Red & Blue',
+          shortLabel: 'R + B',
           hasRed: true,
           hasBlue: true,
           rowStyle: 'bg-purple-600 text-white font-black',
           cells: ['Cut if Serial Even', 'Cut if Parallel Port', 'Cut if Serial Even', "Don't Cut"],
         },
       ];
+
+      const cwShortText = (txt) => {
+        if (txt === "Don't Cut") return 'No Cut';
+        if (txt === 'Cut if Serial Even') return 'Serial Even';
+        if (txt === 'Cut if Parallel Port') return 'Parallel';
+        if (txt === 'Cut if 2+ Batt') return '2+ Batt';
+        return txt;
+      };
 
       const formatCwCell = (txt) => {
         if (txt === 'Cut') return 'bg-emerald-500/20 text-emerald-300 font-black';
@@ -5703,11 +5950,15 @@
 
       const cwSheetRowsHtml = cwGridRows.map((r, rIdx) => `
         <tr class="border-t border-zinc-800 transition-opacity" data-cw-row="${rIdx}" data-has-red="${r.hasRed}" data-has-blue="${r.hasBlue}">
-          <td class="px-3 py-2.5 font-mono text-xs ${r.rowStyle}">${r.label}</td>
+          <td class="px-1.5 sm:px-3 py-2 sm:py-2.5 font-mono text-[11px] sm:text-xs ${r.rowStyle}">
+            <span class="sm:hidden">${r.shortLabel}</span>
+            <span class="hidden sm:inline">${r.label}</span>
+          </td>
           ${r.cells.map((c, cIdx) => {
             const isLed = cIdx >= 2;
             const isStar = cIdx % 2 === 1;
-            return `<td class="px-2.5 py-2.5 text-center font-mono text-xs border-l border-zinc-800 transition-all ${formatCwCell(c)}" data-cw-cell="1" data-has-red="${r.hasRed}" data-has-blue="${r.hasBlue}" data-has-led="${isLed}" data-has-star="${isStar}" data-ring="${cwCellRing(c)}">${c}</td>`;
+            const shortTxt = cwShortText(c);
+            return `<td class="px-1 sm:px-2.5 py-2 sm:py-2.5 text-center font-mono text-[10px] sm:text-xs leading-tight border-l border-zinc-800 transition-all ${formatCwCell(c)}" data-cw-cell="1" data-has-red="${r.hasRed}" data-has-blue="${r.hasBlue}" data-has-led="${isLed}" data-has-star="${isStar}" data-ring="${cwCellRing(c)}"><span class="sm:hidden">${shortTxt}</span><span class="hidden sm:inline">${c}</span></td>`;
           }).join('')}
         </tr>
       `).join('');
@@ -5719,7 +5970,7 @@
             ? 'bg-red-600 text-white border-red-400'
             : colKey === 'blue'
             ? 'bg-blue-600 text-white border-blue-400'
-            : 'bg-zinc-800 text-zinc-100 border-zinc-600';
+            : 'ws-black-header bg-zinc-800 text-zinc-100 border-zinc-600';
         const fillTheme =
           colKey === 'red'
             ? 'bg-red-500 text-white font-black'
@@ -5806,15 +6057,23 @@
           }
         }
         return `
-          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 space-y-2">
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 space-y-1.5">
             <div class="flex items-center justify-between font-mono text-xs">
               <span class="font-black text-zinc-200">Maze #${maze.id}</span>
               <span class="text-emerald-400 font-bold">
-                ● (${maze.markers[0][0] + 1},${maze.markers[0][1] + 1}) &amp; (${maze.markers[1][0] + 1},${maze.markers[1][1] + 1})
+                ● R${maze.markers[0][0] + 1},C${maze.markers[0][1] + 1} &amp; R${maze.markers[1][0] + 1},C${maze.markers[1][1] + 1}
               </span>
             </div>
-            <div class="grid grid-cols-6 grid-rows-6 aspect-square border-2 border-zinc-600 rounded-md overflow-hidden">
-              ${cells}
+            <div class="pl-4 grid grid-cols-6 text-center font-mono text-[9px] font-bold text-zinc-500">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+            </div>
+            <div class="flex items-stretch">
+              <div class="w-4 flex flex-col justify-around text-center font-mono text-[9px] font-bold text-zinc-500 pr-0.5">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+              </div>
+              <div class="grid grid-cols-6 grid-rows-6 flex-1 aspect-square border-2 border-zinc-600 rounded-md overflow-hidden">
+                ${cells}
+              </div>
             </div>
           </div>
         `;
@@ -6161,6 +6420,9 @@
                 </tbody>
               </table>
             </div>
+            <div class="text-[11px] font-mono text-zinc-400 px-1">
+              Note: <strong class="text-amber-300">CAR</strong> and <strong class="text-amber-300">FRK</strong> rules apply to <strong class="text-zinc-200">LIT indicators only</strong>.
+            </div>
 
             <!-- Held Button Strip Color Release Bar -->
             <div class="bg-amber-950/25 border border-amber-500/40 rounded-xl p-3 space-y-2">
@@ -6200,7 +6462,7 @@
               </div>
             </div>
             <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/50 font-mono text-[11px] font-bold text-amber-200">
-              ★ Highlighted = Appears ONLY in that 1 column
+              Highlighted = Appears ONLY in that 1 column
             </span>
           </div>
           <div class="p-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -6257,11 +6519,16 @@
                 ${wofAlphabeticalHtml}
               </div>
             </div>
-            <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400 mb-2.5">
-                Step 2 — Button Label → Press First Word Present on Module
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                  Step 2 — Button Label → Press First Word Present on Module
+                </div>
+                <div id="guide-wof-letter-filters" class="flex flex-wrap items-center gap-1">
+                  ${wofStep2FilterHtml}
+                </div>
               </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div id="guide-wof-step2-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 ${wofStep2Html}
               </div>
             </div>
@@ -6274,12 +6541,15 @@
             ${manualLinkBtn(11, 'Memory', 'memory')}
             <div>
               <h2 class="text-lg font-extrabold text-zinc-100">6. Memory</h2>
-              <p class="text-xs text-zinc-400">Record the <strong class="text-sky-300">position</strong> and <strong class="text-emerald-300">button label</strong> pressed at each stage</p>
+              <p class="text-xs text-zinc-400">Record <strong class="text-amber-300">Position + Label</strong> for Stages 1–2, and <strong class="text-emerald-300">Label only</strong> for Stages 3–4</p>
             </div>
           </div>
           <div class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-              <div class="font-mono font-black text-amber-400 uppercase border-b border-zinc-800 pb-1">Stage 1</div>
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-1">
+                <span class="font-mono font-black text-amber-400 uppercase">Stage 1</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 text-amber-300 border border-zinc-800">Pos + Label</span>
+              </div>
               <ul class="space-y-1.5 text-zinc-300">
                 <li>Display <strong class="text-white">1</strong> → <strong class="text-sky-300">2nd position</strong></li>
                 <li>Display <strong class="text-white">2</strong> → <strong class="text-sky-300">2nd position</strong></li>
@@ -6289,7 +6559,10 @@
             </div>
 
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-              <div class="font-mono font-black text-amber-400 uppercase border-b border-zinc-800 pb-1">Stage 2</div>
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-1">
+                <span class="font-mono font-black text-amber-400 uppercase">Stage 2</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 text-amber-300 border border-zinc-800">Pos + Label</span>
+              </div>
               <ul class="space-y-1.5 text-zinc-300">
                 <li>Display <strong class="text-white">1</strong> → <strong class="text-emerald-300">Label “4”</strong></li>
                 <li>Display <strong class="text-white">2</strong> → <strong class="text-sky-300">Same pos as Stage 1</strong></li>
@@ -6299,7 +6572,10 @@
             </div>
 
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-              <div class="font-mono font-black text-amber-400 uppercase border-b border-zinc-800 pb-1">Stage 3</div>
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-1">
+                <span class="font-mono font-black text-amber-400 uppercase">Stage 3</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 text-emerald-300 border border-zinc-800">Label Only</span>
+              </div>
               <ul class="space-y-1.5 text-zinc-300">
                 <li>Display <strong class="text-white">1</strong> → <strong class="text-emerald-300">Same label as Stage 2</strong></li>
                 <li>Display <strong class="text-white">2</strong> → <strong class="text-emerald-300">Same label as Stage 1</strong></li>
@@ -6309,7 +6585,10 @@
             </div>
 
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-              <div class="font-mono font-black text-amber-400 uppercase border-b border-zinc-800 pb-1">Stage 4</div>
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-1">
+                <span class="font-mono font-black text-amber-400 uppercase">Stage 4</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 text-emerald-300 border border-zinc-800">Label Only</span>
+              </div>
               <ul class="space-y-1.5 text-zinc-300">
                 <li>Display <strong class="text-white">1</strong> → <strong class="text-sky-300">Same pos as Stage 1</strong></li>
                 <li>Display <strong class="text-white">2</strong> → <strong class="text-sky-300">1st position</strong></li>
@@ -6319,7 +6598,10 @@
             </div>
 
             <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-3.5 space-y-2">
-              <div class="font-mono font-black text-amber-400 uppercase border-b border-zinc-800 pb-1">Stage 5</div>
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-1">
+                <span class="font-mono font-black text-amber-400 uppercase">Stage 5</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 text-zinc-400 border border-zinc-800">Final</span>
+              </div>
               <ul class="space-y-1.5 text-zinc-300">
                 <li>Display <strong class="text-white">1</strong> → <strong class="text-emerald-300">Same label as Stage 1</strong></li>
                 <li>Display <strong class="text-white">2</strong> → <strong class="text-emerald-300">Same label as Stage 2</strong></li>
@@ -6347,7 +6629,10 @@
               </div>
             </div>
             <div class="lg:col-span-7 space-y-3">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">16 Words &amp; Frequencies (MHz)</div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">16 Words &amp; Frequencies (MHz)</div>
+                <span class="font-mono text-[10px] text-zinc-400"><span class="text-emerald-300 underline decoration-emerald-400/80 underline-offset-2 font-black">Green</span> = unique to 1 word</span>
+              </div>
               <div class="space-y-3">
                 ${morseTableHtml}
               </div>
@@ -6374,20 +6659,29 @@
               <button type="button" id="guide-cw-filter-clear" class="hidden px-2 py-1 rounded-lg font-mono text-[11px] font-bold bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 transition cursor-pointer">Clear</button>
             </div>
           </div>
-          <div class="p-5 space-y-4">
+          <div class="p-3.5 sm:p-5 space-y-4">
             <div class="rounded-xl border border-zinc-800 overflow-x-auto bg-zinc-950">
-              <table id="guide-cw-table" class="w-full border-collapse">
+              <table id="guide-cw-table" class="w-full border-collapse table-fixed sm:table-auto">
                 <thead>
                   <tr>
-                    <th rowspan="2" class="px-3 py-2 bg-zinc-900 text-left font-mono text-xs text-zinc-400 border-b border-zinc-800">Wire Color</th>
-                    <th colspan="2" data-cw-head="led-off" class="py-2 text-center font-mono text-xs font-black uppercase bg-zinc-800 text-zinc-200 border-l border-zinc-700 transition-opacity">Light Off</th>
-                    <th colspan="2" data-cw-head="led-on" class="py-2 text-center font-mono text-xs font-black uppercase bg-yellow-400 text-zinc-950 border-l border-zinc-700 transition-opacity">Light On</th>
+                    <th rowspan="2" class="w-[58px] sm:w-auto px-1.5 sm:px-3 py-2 bg-zinc-900 text-left font-mono text-[11px] sm:text-xs text-zinc-400 border-b border-zinc-800">
+                      <span class="sm:hidden">Wire</span>
+                      <span class="hidden sm:inline">Wire Color</span>
+                    </th>
+                    <th colspan="2" data-cw-head="led-off" class="py-1.5 sm:py-2 text-center font-mono text-[11px] sm:text-xs font-black uppercase bg-zinc-800 text-zinc-200 border-l border-zinc-700 transition-opacity">
+                      <span class="sm:hidden">LED Off</span>
+                      <span class="hidden sm:inline">Light Off</span>
+                    </th>
+                    <th colspan="2" data-cw-head="led-on" class="py-1.5 sm:py-2 text-center font-mono text-[11px] sm:text-xs font-black uppercase bg-yellow-400 text-zinc-950 border-l border-zinc-700 transition-opacity">
+                      <span class="sm:hidden">LED On</span>
+                      <span class="hidden sm:inline">Light On</span>
+                    </th>
                   </tr>
-                  <tr class="bg-zinc-900/90 font-mono text-xs border-t border-zinc-800">
-                    <th data-cw-sub="0" class="py-1.5 text-center text-zinc-500 border-l border-zinc-800 transition-opacity">No Star</th>
-                    <th data-cw-sub="1" class="py-1.5 text-center text-amber-300 border-l border-zinc-800 transition-opacity">★ Star</th>
-                    <th data-cw-sub="2" class="py-1.5 text-center text-zinc-500 border-l border-zinc-800 transition-opacity">No Star</th>
-                    <th data-cw-sub="3" class="py-1.5 text-center text-amber-300 border-l border-zinc-800 transition-opacity">★ Star</th>
+                  <tr class="bg-zinc-900/90 font-mono text-[10px] sm:text-xs border-t border-zinc-800">
+                    <th data-cw-sub="0" class="py-1 sm:py-1.5 text-center text-zinc-500 border-l border-zinc-800 transition-opacity"><span class="sm:hidden">No ★</span><span class="hidden sm:inline">No Star</span></th>
+                    <th data-cw-sub="1" class="py-1 sm:py-1.5 text-center text-amber-300 border-l border-zinc-800 transition-opacity"><span class="sm:hidden">★</span><span class="hidden sm:inline">★ Star</span></th>
+                    <th data-cw-sub="2" class="py-1 sm:py-1.5 text-center text-zinc-500 border-l border-zinc-800 transition-opacity"><span class="sm:hidden">No ★</span><span class="hidden sm:inline">No Star</span></th>
+                    <th data-cw-sub="3" class="py-1 sm:py-1.5 text-center text-amber-300 border-l border-zinc-800 transition-opacity"><span class="sm:hidden">★</span><span class="hidden sm:inline">★ Star</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -6657,6 +6951,26 @@
         });
       }
       applyGuideCwFilter();
+
+      // Wire up Guide Mode Who's On First Step 2 starting-letter filter
+      const guideWofFilters = document.getElementById('guide-wof-letter-filters');
+      if (guideWofFilters) {
+        guideWofFilters.querySelectorAll('[data-wof-guide-letter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosen = btn.dataset.wofGuideLetter;
+            guideWofFilters.querySelectorAll('[data-wof-guide-letter]').forEach((b) => {
+              const active = b.dataset.wofGuideLetter === chosen;
+              b.className = active
+                ? 'px-2 py-0.5 rounded font-mono text-[10px] font-black bg-emerald-400 text-zinc-950 border border-emerald-300 transition cursor-pointer'
+                : 'px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-zinc-950 text-zinc-400 hover:text-zinc-200 border border-zinc-800 transition cursor-pointer';
+            });
+            document.querySelectorAll('#guide-wof-step2-grid [data-wof-guide-row]').forEach((row) => {
+              const show = chosen === 'ALL' || row.dataset.wofGuideRow === chosen;
+              row.classList.toggle('hidden', !show);
+            });
+          });
+        });
+      }
     }
 
     function renderAll() {
@@ -6734,23 +7048,69 @@
         renderThemeSwitch();
       });
 
-      // Mobile Module Dropdown Drawer
+      // Mobile Module Dropdown Drawer (mutually exclusive with NATO drawer)
       document.getElementById('btn-toggle-mobile-modules').addEventListener('click', () => {
         state.ui.mobileModulesOpen = !state.ui.mobileModulesOpen;
+        if (state.ui.mobileModulesOpen && state.ui.natoOpen) {
+          state.ui.natoOpen = false;
+          renderNatoDrawer();
+        }
         renderMobileModulesDrawer();
       });
 
-      // Easy Mode / Guide Only Switch
-      document.getElementById('btn-mode-easy').addEventListener('click', () => {
-        state.ui.mode = 'easy';
-        try { localStorage.setItem('ktane-terminal-mode', 'easy'); } catch (_) {}
+      // Easy Mode / Guide Only Switch (preserving current module scroll position)
+      const getCurrentVisibleModuleSlug = () => {
+        if (window.scrollY <= 40) return null;
+        const headerEl = document.getElementById('top-edgework');
+        const readingLine = (headerEl ? headerEl.offsetHeight : 0) + 32;
+        const prefix = state.ui.mode === 'guide' ? 'guide-' : 'module-';
+        const workspace = document.getElementById(state.ui.mode === 'guide' ? 'guide-only-workspace' : 'easy-mode-workspace');
+        if (!workspace) return null;
+        const sections = Array.from(workspace.querySelectorAll(`section[id^="${prefix}"]`));
+        let bestSlug = null;
+        let bestScore = Infinity;
+        for (const sec of sections) {
+          const rect = sec.getBoundingClientRect();
+          // Prefer a section currently crossing the reading line, otherwise closest above/below
+          if (rect.top <= readingLine && rect.bottom > readingLine) {
+            return sec.id.slice(prefix.length);
+          }
+          const dist = Math.abs(rect.top - readingLine);
+          if (dist < bestScore) {
+            bestScore = dist;
+            bestSlug = sec.id.slice(prefix.length);
+          }
+        }
+        return bestSlug;
+      };
+
+      const switchModePreservingModule = (nextMode) => {
+        if (state.ui.mode === nextMode) return;
+        const currentSlug = getCurrentVisibleModuleSlug();
+        state.ui.mode = nextMode;
+        try { localStorage.setItem('ktane-terminal-mode', nextMode); } catch (_) {}
         renderModeSwitch();
+        if (currentSlug) {
+          const targetId = `${nextMode === 'guide' ? 'guide-' : 'module-'}${currentSlug}`;
+          const targetEl = document.getElementById(targetId);
+          const headerEl = document.getElementById('top-edgework');
+          if (targetEl) {
+            const headerOffset = headerEl ? headerEl.offsetHeight + 16 : 16;
+            const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+              top: Math.max(0, elementPosition - headerOffset),
+              behavior: 'auto',
+            });
+          }
+        }
+      };
+
+      document.getElementById('btn-mode-easy').addEventListener('click', () => {
+        switchModePreservingModule('easy');
       });
 
       document.getElementById('btn-mode-guide').addEventListener('click', () => {
-        state.ui.mode = 'guide';
-        try { localStorage.setItem('ktane-terminal-mode', 'guide'); } catch (_) {}
-        renderModeSwitch();
+        switchModePreservingModule('guide');
       });
 
       // Fold / Unfold Edgework Drawer (active when < lg / 2-row layout)
@@ -6780,7 +7140,39 @@
 
       document.getElementById('btn-toggle-nato-mobile').addEventListener('click', () => {
         state.ui.natoOpen = !state.ui.natoOpen;
+        if (state.ui.natoOpen && state.ui.mobileModulesOpen) {
+          state.ui.mobileModulesOpen = false;
+          renderMobileModulesDrawer();
+        }
         renderNatoDrawer();
+      });
+
+      // Close NATO & Mobile Module drawers on Escape or tapping outside the sticky header
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (state.ui.mobileModulesOpen) {
+            state.ui.mobileModulesOpen = false;
+            renderMobileModulesDrawer();
+          }
+          if (state.ui.natoOpen) {
+            state.ui.natoOpen = false;
+            renderNatoDrawer();
+          }
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const headerEl = document.getElementById('top-edgework');
+        if (headerEl && !headerEl.contains(e.target)) {
+          if (state.ui.mobileModulesOpen) {
+            state.ui.mobileModulesOpen = false;
+            renderMobileModulesDrawer();
+          }
+          if (state.ui.natoOpen) {
+            state.ui.natoOpen = false;
+            renderNatoDrawer();
+          }
+        }
       });
 
       const serialInput = document.getElementById('serial-input');
@@ -6833,10 +7225,28 @@
       });
 
       document.getElementById('btn-button-reset').addEventListener('click', () => {
-        state.theButton.color = 'blue';
-        state.theButton.label = 'ABORT';
+        state.theButton.color = null;
+        state.theButton.label = null;
         state.theButton.stripColor = null;
         renderTheButton();
+      });
+
+      // Inline Bomb Params controls inside The Button card
+      document.getElementById('btn-local-bat-dec').addEventListener('click', () => {
+        state.edgework.batteries = Math.max(0, state.edgework.batteries - 1);
+        renderAll();
+      });
+      document.getElementById('btn-local-bat-inc').addEventListener('click', () => {
+        state.edgework.batteries = Math.min(12, state.edgework.batteries + 1);
+        renderAll();
+      });
+      document.getElementById('btn-local-car').addEventListener('click', () => {
+        state.edgework.indicators.CAR = isIndicatorLit('CAR') ? 'off' : 'lit';
+        renderAll();
+      });
+      document.getElementById('btn-local-frk').addEventListener('click', () => {
+        state.edgework.indicators.FRK = isIndicatorLit('FRK') ? 'off' : 'lit';
+        renderAll();
       });
 
       document.getElementById('btn-keypad-clear').addEventListener('click', () => {
@@ -6881,6 +7291,15 @@
           state.whosOnFirst.displayFilter = '';
           wofDisplaySearch.value = '';
           renderWhosOnFirst();
+        } else if (e.key === 'Enter') {
+          const q = state.whosOnFirst.displayFilter.trim().toUpperCase();
+          const match = WOF_DISPLAY_MAP.find((item) => item.word.includes(q));
+          if (match) {
+            e.preventDefault();
+            state.whosOnFirst.displayWord = match.word;
+            renderWhosOnFirst();
+            wofButtonSearch.focus();
+          }
         }
       });
 
@@ -6894,6 +7313,14 @@
           state.whosOnFirst.buttonFilter = '';
           wofButtonSearch.value = '';
           renderWhosOnFirst();
+        } else if (e.key === 'Enter') {
+          const q = state.whosOnFirst.buttonFilter.trim().toUpperCase();
+          const match = Object.keys(WOF_BUTTON_LISTS).sort().find((w) => w.includes(q));
+          if (match) {
+            e.preventDefault();
+            state.whosOnFirst.buttonWord = match;
+            renderWhosOnFirst();
+          }
         }
       });
 
@@ -6936,15 +7363,32 @@
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           commitMorseBuffer();
+        } else if (e.key === 'Backspace' && state.morseCode.buffer.length === 0 && state.morseCode.letters.length > 0) {
+          e.preventDefault();
+          state.morseCode.letters.pop();
+          renderMorseCode();
         } else if (e.key === 'Escape') {
           if (state.morseCode.autoCommitTimer) {
             clearTimeout(state.morseCode.autoCommitTimer);
             state.morseCode.autoCommitTimer = null;
           }
+          resetMorseCountdownBar();
           state.morseCode.buffer = '';
           morseInput.value = '';
           renderMorseCode();
         }
+      });
+
+      document.getElementById('btn-morse-auto-toggle').addEventListener('click', () => {
+        state.morseCode.autoCommitEnabled = !state.morseCode.autoCommitEnabled;
+        if (!state.morseCode.autoCommitEnabled && state.morseCode.autoCommitTimer) {
+          clearTimeout(state.morseCode.autoCommitTimer);
+          state.morseCode.autoCommitTimer = null;
+          resetMorseCountdownBar();
+        } else if (state.morseCode.autoCommitEnabled && state.morseCode.buffer.length > 0) {
+          scheduleMorseAutoCommit();
+        }
+        renderMorseCode();
       });
 
       document.getElementById('btn-morse-dot').addEventListener('click', () => {
@@ -6966,10 +7410,15 @@
       });
 
       document.getElementById('btn-morse-bksp').addEventListener('click', () => {
-        state.morseCode.buffer = state.morseCode.buffer.slice(0, -1);
-        morseInput.value = state.morseCode.buffer;
-        renderMorseCode();
-        scheduleMorseAutoCommit();
+        if (state.morseCode.buffer.length > 0) {
+          state.morseCode.buffer = state.morseCode.buffer.slice(0, -1);
+          morseInput.value = state.morseCode.buffer;
+          renderMorseCode();
+          scheduleMorseAutoCommit();
+        } else if (state.morseCode.letters.length > 0) {
+          state.morseCode.letters.pop();
+          renderMorseCode();
+        }
       });
 
       document.getElementById('btn-morse-commit').addEventListener('click', () => {
@@ -6981,6 +7430,7 @@
           clearTimeout(state.morseCode.autoCommitTimer);
           state.morseCode.autoCommitTimer = null;
         }
+        resetMorseCountdownBar();
         state.morseCode.buffer = '';
         state.morseCode.letters = [];
         morseInput.value = '';
@@ -7035,14 +7485,25 @@
         renderWireSequences();
       });
 
-      // Passwords column inputs
+      // Passwords column inputs (auto-deduplicate letters & Enter advances 1st -> 3rd -> 4th -> 2nd -> 5th)
+      const pwTabOrder = ['pw-col-0', 'pw-col-2', 'pw-col-3', 'pw-col-1', 'pw-col-4'];
       document.querySelectorAll('.pw-input').forEach((input) => {
         input.addEventListener('input', (e) => {
           const idx = parseInt(e.target.dataset.pwIdx, 10);
-          const cleaned = e.target.value.toUpperCase().replace(/[^A-Z]/g, '');
+          const lettersOnly = e.target.value.toUpperCase().replace(/[^A-Z]/g, '');
+          const cleaned = Array.from(new Set(lettersOnly.split(''))).join('');
           e.target.value = cleaned;
           state.passwords.cols[idx] = cleaned;
           renderPasswords();
+        });
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const curPos = pwTabOrder.indexOf(input.id);
+            const nextId = pwTabOrder[(curPos + 1) % pwTabOrder.length];
+            const nextEl = document.getElementById(nextId);
+            if (nextEl) nextEl.focus();
+          }
         });
       });
 
@@ -7069,11 +7530,42 @@
         renderNeedyKnob();
       });
 
-      document.getElementById('btn-reset-bomb').addEventListener('click', () => {
+      const resetBombBtn = document.getElementById('btn-reset-bomb');
+      let resetBombArmed = false;
+      let resetBombTimer = null;
+
+      const disarmResetBomb = () => {
+        resetBombArmed = false;
+        if (resetBombTimer) {
+          clearTimeout(resetBombTimer);
+          resetBombTimer = null;
+        }
+        if (resetBombBtn) {
+          resetBombBtn.textContent = 'Reset Bomb';
+          resetBombBtn.className = 'px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 text-rose-300 border border-rose-500/40 text-xs font-bold tracking-wide uppercase transition cursor-pointer';
+        }
+      };
+
+      document.addEventListener('click', (e) => {
+        if (resetBombArmed && resetBombBtn && !resetBombBtn.contains(e.target)) {
+          disarmResetBomb();
+        }
+      });
+
+      resetBombBtn.addEventListener('click', () => {
+        if (!resetBombArmed) {
+          resetBombArmed = true;
+          resetBombBtn.textContent = 'Confirm Reset?';
+          resetBombBtn.className = 'px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 active:scale-95 text-white border border-rose-400 text-xs font-extrabold tracking-wide uppercase transition cursor-pointer shadow-lg shadow-rose-950/50';
+          resetBombTimer = setTimeout(disarmResetBomb, 3500);
+          return;
+        }
+        disarmResetBomb();
         if (state.morseCode.autoCommitTimer) {
           clearTimeout(state.morseCode.autoCommitTimer);
           state.morseCode.autoCommitTimer = null;
         }
+        resetMorseCountdownBar();
         state.edgework.serialText = '';
         state.edgework.serialOddOverride = null;
         state.edgework.serialVowelOverride = null;
@@ -7084,8 +7576,8 @@
         serialInput.value = '';
 
         state.simpleWires.wires = [];
-        state.theButton.color = 'blue';
-        state.theButton.label = 'ABORT';
+        state.theButton.color = null;
+        state.theButton.label = null;
         state.theButton.stripColor = null;
         state.keypads.selected = [];
         state.simonSays.strikes = 0;
@@ -7147,6 +7639,60 @@
         });
         updateBackToTop();
       }
+
+      // Scroll-spy active highlight for quick-jump bar & mobile module dropdown
+      const updateScrollSpy = () => {
+        const headerEl = document.getElementById('top-edgework');
+        const readingLine = (headerEl ? headerEl.offsetHeight : 0) + 40;
+        const prefix = state.ui.mode === 'guide' ? 'guide-' : 'module-';
+        const workspace = document.getElementById(state.ui.mode === 'guide' ? 'guide-only-workspace' : 'easy-mode-workspace');
+        if (!workspace) return;
+        const sections = Array.from(workspace.querySelectorAll(`section[id^="${prefix}"]`));
+        let activeSlug = 'simple-wires';
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          activeSlug = 'needys';
+        } else if (window.scrollY > 20) {
+          let bestDist = Infinity;
+          for (const sec of sections) {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top <= readingLine && rect.bottom > readingLine) {
+              activeSlug = sec.id.slice(prefix.length);
+              break;
+            }
+            const dist = Math.abs(rect.top - readingLine);
+            if (dist < bestDist) {
+              bestDist = dist;
+              activeSlug = sec.id.slice(prefix.length);
+            }
+          }
+        }
+        const activeJump = `#module-${activeSlug}`;
+        let activeLabel = 'Simple Wires';
+        document.querySelectorAll('.jump-btn').forEach((btn) => {
+          const isMatch = btn.dataset.jump === activeJump;
+          const isNeedy = btn.dataset.jump === '#module-needys';
+          if (isMatch) activeLabel = btn.textContent.trim();
+          btn.classList.toggle('bg-amber-400', isMatch && !isNeedy);
+          btn.classList.toggle('text-zinc-950', isMatch);
+          btn.classList.toggle('border-amber-300', isMatch && !isNeedy);
+          btn.classList.toggle('bg-rose-400', isMatch && isNeedy);
+          btn.classList.toggle('border-rose-300', isMatch && isNeedy);
+          btn.classList.toggle('shadow-sm', isMatch);
+          btn.classList.toggle('bg-amber-500/15', !isMatch && !isNeedy);
+          btn.classList.toggle('text-amber-300', !isMatch && !isNeedy);
+          btn.classList.toggle('border-amber-500/40', !isMatch && !isNeedy);
+          btn.classList.toggle('bg-rose-500/15', !isMatch && isNeedy);
+          btn.classList.toggle('text-rose-300', !isMatch && isNeedy);
+          btn.classList.toggle('border-rose-500/40', !isMatch && isNeedy);
+        });
+        const mobileLbl = document.getElementById('mobile-active-module-label');
+        if (mobileLbl) mobileLbl.textContent = activeLabel;
+      };
+      window.addEventListener('scroll', updateScrollSpy, { passive: true });
+      window.addEventListener('resize', updateScrollSpy, { passive: true });
+      document.getElementById('btn-mode-easy').addEventListener('click', () => setTimeout(updateScrollSpy, 20));
+      document.getElementById('btn-mode-guide').addEventListener('click', () => setTimeout(updateScrollSpy, 20));
+      updateScrollSpy();
     });
   </script>
   <script data-goatcounter="https://devoidsv.goatcounter.com/count"
