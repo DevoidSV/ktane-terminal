@@ -257,6 +257,31 @@
       border-radius: 9999px;
       flex-shrink: 0 !important;
     }
+    /* Bulletproof round Button preview (always 1:1 circle, never pill/oval) */
+    #visual-big-button {
+      width: 5.5rem !important;
+      height: 5.5rem !important;
+      min-width: 5.5rem !important;
+      max-width: 5.5rem !important;
+      min-height: 5.5rem !important;
+      max-height: 5.5rem !important;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px !important;
+      flex-shrink: 0 !important;
+      box-sizing: border-box !important;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      #visual-big-button {
+        width: 6.25rem !important;
+        height: 6.25rem !important;
+        min-width: 6.25rem !important;
+        max-width: 6.25rem !important;
+        min-height: 6.25rem !important;
+        max-height: 6.25rem !important;
+      }
+    }
+
     @keyframes morseCountdown {
       from { width: 100%; }
       to { width: 0%; }
@@ -986,7 +1011,7 @@
                 <span class="text-[11px] text-zinc-500">Tap to remove</span>
               </div>
 
-              <div id="keypad-selected-tray" class="grid grid-cols-4 gap-2 min-h-[68px]">
+              <div id="keypad-selected-tray" class="grid grid-cols-2 gap-2.5 min-h-[178px]">
                 <!-- Populated dynamically by JS -->
               </div>
             </div>
@@ -1611,7 +1636,7 @@
         </div>
 
         <div class="p-5">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             
             <!-- Left: 1-Tap 3x3 Color x Letter Grid (7 cols) -->
             <div class="lg:col-span-7 bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-3">
@@ -3292,10 +3317,10 @@
             </div>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="inline-set-odd" class="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-mono text-xs font-extrabold transition cursor-pointer">
+            <button type="button" id="inline-set-odd" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 hover:border-amber-400/70 font-mono text-xs font-bold transition cursor-pointer">
               Last Digit is ODD (1, 3, 5, 7, 9)
             </button>
-            <button type="button" id="inline-set-even" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 font-mono text-xs font-bold transition cursor-pointer">
+            <button type="button" id="inline-set-even" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 hover:border-amber-400/70 font-mono text-xs font-bold transition cursor-pointer">
               Last Digit is EVEN (0, 2, 4, 6, 8)
             </button>
           </div>
@@ -3341,10 +3366,13 @@
 
       const btnColorObj = BUTTON_COLORS.find((c) => c.id === color) || null;
       const visualBtn = document.getElementById('visual-big-button');
+      const btnTextCls = label === 'DETONATE'
+        ? 'text-[10px] sm:text-xs tracking-normal'
+        : 'text-xs sm:text-sm tracking-wider';
       if (btnColorObj) {
-        visualBtn.className = `w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 flex items-center justify-center text-center font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-lg transition-all select-none px-2 ${btnColorObj.bg}`;
+        visualBtn.className = `rounded-full border-4 flex items-center justify-center text-center font-extrabold ${btnTextCls} uppercase shadow-lg transition-all select-none px-1.5 shrink-0 ${btnColorObj.bg}`;
       } else {
-        visualBtn.className = 'w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-dashed border-zinc-700 bg-zinc-900 text-zinc-500 flex items-center justify-center text-center font-extrabold text-xs sm:text-sm tracking-wider uppercase transition-all select-none px-2';
+        visualBtn.className = `rounded-full border-4 border-dashed border-zinc-700 bg-zinc-900 text-zinc-500 flex items-center justify-center text-center font-extrabold ${btnTextCls} uppercase transition-all select-none px-1.5 shrink-0`;
       }
       visualBtn.textContent = !label ? '?' : label === 'OTHER' ? '—' : label;
 
@@ -3586,7 +3614,7 @@
         const symKey = selected[slotIdx];
         if (!symKey) {
           return `
-            <div class="h-20 rounded-xl border border-dashed border-zinc-800 flex items-center justify-center text-zinc-600 font-mono text-xs">
+            <div class="min-h-[84px] rounded-xl border border-dashed border-zinc-800 flex items-center justify-center text-zinc-600 font-mono text-xs">
               #${slotIdx + 1}
             </div>
           `;
@@ -3599,10 +3627,10 @@
             type="button"
             data-remove-sym="${symKey}"
             title="Remove ${sym.name}"
-            class="h-20 rounded-xl bg-zinc-900 border border-amber-500/50 text-amber-300 hover:bg-rose-950/40 hover:border-rose-500/60 hover:text-rose-200 flex flex-col items-center justify-center p-1 transition cursor-pointer"
+            class="min-w-0 min-h-[84px] rounded-xl bg-zinc-900 border border-amber-500/50 text-amber-300 hover:bg-rose-950/40 hover:border-rose-500/60 hover:text-rose-200 flex flex-col items-center justify-center gap-1 py-2.5 px-2 transition cursor-pointer"
           >
             ${glyphHtml}
-            <span class="text-[9px] font-mono mt-0.5 truncate w-full text-center">${sym.name}</span>
+            <span class="text-[11px] font-mono leading-tight text-center w-full truncate">${sym.name}</span>
           </button>
         `;
       }).join('');
@@ -3636,12 +3664,12 @@
           const glyphHtml = renderKeypadSymbol(sym, 'w-11 h-11');
 
           return `
-            <div class="flex flex-col items-center p-1.5 rounded-xl bg-zinc-950 border border-emerald-500/50 text-white">
-              <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-zinc-950 font-mono text-[10px] font-black mb-1">
+            <div class="min-w-0 flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-xl bg-zinc-950 border border-emerald-500/50 text-white">
+              <span class="px-2 py-0.5 rounded bg-emerald-500 text-zinc-950 font-mono text-[10px] font-black">
                 ${stepIdx + 1}
               </span>
               <div class="text-emerald-300">${glyphHtml}</div>
-              <span class="text-[9.5px] font-mono text-zinc-300 mt-1 text-center leading-tight w-full">${sym.name}</span>
+              <span class="text-[11px] font-mono text-zinc-300 text-center leading-tight w-full truncate">${sym.name}</span>
             </div>
           `;
         }).join('');
@@ -3654,7 +3682,7 @@
             </span>
             <span class="font-mono text-[11px] text-emerald-300">Col #${solution.matchingCols[0].idx + 1}</span>
           </div>
-          <div class="grid grid-cols-4 gap-2">
+          <div class="grid grid-cols-2 gap-2.5">
             ${orderCards}
           </div>
         `;
@@ -3744,10 +3772,10 @@
             <div class="text-sm font-bold text-zinc-100 mt-0.5">Does the Serial Number contain a vowel (A, E, I, O, U)?</div>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="inline-simon-vowel-yes" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-mono text-xs font-extrabold transition cursor-pointer">
+            <button type="button" id="inline-simon-vowel-yes" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 hover:border-amber-400/70 font-mono text-xs font-bold transition cursor-pointer">
               YES — Contains Vowel
             </button>
-            <button type="button" id="inline-simon-vowel-no" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 font-mono text-xs font-bold transition cursor-pointer">
+            <button type="button" id="inline-simon-vowel-no" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 hover:border-amber-400/70 font-mono text-xs font-bold transition cursor-pointer">
               NO — No Vowel
             </button>
           </div>
@@ -4865,10 +4893,10 @@
             </div>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="inline-cw-even" class="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-mono text-xs font-extrabold transition cursor-pointer">
+            <button type="button" id="inline-cw-even" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 hover:border-amber-400/70 font-mono text-xs font-bold transition cursor-pointer">
               Serial Last Digit is EVEN (Cut S)
             </button>
-            <button type="button" id="inline-cw-odd" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 font-mono text-xs font-bold transition cursor-pointer">
+            <button type="button" id="inline-cw-odd" class="px-3.5 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-600 hover:border-amber-400/70 font-mono text-xs font-bold transition cursor-pointer">
               Serial Last Digit is ODD (Skip S)
             </button>
           </div>
@@ -7641,9 +7669,13 @@
       }
 
       // Scroll-spy active highlight for quick-jump bar & mobile module dropdown
+      // Uses visible viewport coverage below the sticky header so highlights switch immediately
       const updateScrollSpy = () => {
         const headerEl = document.getElementById('top-edgework');
-        const readingLine = (headerEl ? headerEl.offsetHeight : 0) + 40;
+        const viewTop = headerEl ? headerEl.offsetHeight : 0;
+        const viewBottom = window.innerHeight;
+        const viewHeight = Math.max(1, viewBottom - viewTop);
+        const focusY = viewTop + viewHeight * 0.35;
         const prefix = state.ui.mode === 'guide' ? 'guide-' : 'module-';
         const workspace = document.getElementById(state.ui.mode === 'guide' ? 'guide-only-workspace' : 'easy-mode-workspace');
         if (!workspace) return;
@@ -7652,16 +7684,17 @@
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
           activeSlug = 'needys';
         } else if (window.scrollY > 20) {
-          let bestDist = Infinity;
+          let bestScore = -1;
           for (const sec of sections) {
             const rect = sec.getBoundingClientRect();
-            if (rect.top <= readingLine && rect.bottom > readingLine) {
-              activeSlug = sec.id.slice(prefix.length);
-              break;
-            }
-            const dist = Math.abs(rect.top - readingLine);
-            if (dist < bestDist) {
-              bestDist = dist;
+            const visiblePx = Math.max(0, Math.min(rect.bottom, viewBottom) - Math.max(rect.top, viewTop));
+            if (visiblePx <= 0) continue;
+            const visibleShare = visiblePx / Math.max(1, Math.min(rect.height, viewHeight));
+            const centerDist = Math.abs((rect.top + rect.bottom) / 2 - focusY) / viewHeight;
+            // Prioritize whichever module fills more of its visible share (with gentle tie-break toward upper-middle viewport)
+            const score = visibleShare * 2 + (visiblePx / viewHeight) - centerDist * 0.25;
+            if (score > bestScore) {
+              bestScore = score;
               activeSlug = sec.id.slice(prefix.length);
             }
           }
@@ -7673,15 +7706,19 @@
           const isNeedy = btn.dataset.jump === '#module-needys';
           if (isMatch) activeLabel = btn.textContent.trim();
           btn.classList.toggle('bg-amber-400', isMatch && !isNeedy);
+          btn.classList.toggle('hover:bg-amber-300', isMatch && !isNeedy);
           btn.classList.toggle('text-zinc-950', isMatch);
           btn.classList.toggle('border-amber-300', isMatch && !isNeedy);
           btn.classList.toggle('bg-rose-400', isMatch && isNeedy);
+          btn.classList.toggle('hover:bg-rose-300', isMatch && isNeedy);
           btn.classList.toggle('border-rose-300', isMatch && isNeedy);
           btn.classList.toggle('shadow-sm', isMatch);
           btn.classList.toggle('bg-amber-500/15', !isMatch && !isNeedy);
+          btn.classList.toggle('hover:bg-amber-500/25', !isMatch && !isNeedy);
           btn.classList.toggle('text-amber-300', !isMatch && !isNeedy);
           btn.classList.toggle('border-amber-500/40', !isMatch && !isNeedy);
           btn.classList.toggle('bg-rose-500/15', !isMatch && isNeedy);
+          btn.classList.toggle('hover:bg-rose-500/25', !isMatch && isNeedy);
           btn.classList.toggle('text-rose-300', !isMatch && isNeedy);
           btn.classList.toggle('border-rose-500/40', !isMatch && isNeedy);
         });
